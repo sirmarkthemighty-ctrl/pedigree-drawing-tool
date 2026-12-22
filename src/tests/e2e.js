@@ -37,7 +37,7 @@ window.__pedigreeTests = async () => {
   ok('cousin marriage: layout rules', !check(d), check(d));
   l = lay(d);
   ok('cousin partners stand together', l.couples.find((c) => c.id === cu.id).liftY === null);
-  ok('cannot link twice, or to a parent', !linkPartners(d, 'p1', cousin) && !linkPartners(d, 'p1', parentsOf(d, 'p1').a));
+  ok('cannot link twice, or to a grandparent', !linkPartners(d, 'p1', cousin) && !linkPartners(d, 'p1', parentsOf(d, parentsOf(d, 'p1').b).a));
   d.people.p1.adopted = 'in';
   ok('adopted-in child is not a blood relative', !isConsang(d, cu));
 
@@ -224,6 +224,20 @@ window.__pedigreeTests = async () => {
     ok('example family opens and is valid', !throws(() => parseDoc(JSON.stringify(buildExample()))) && !check(buildExample()));
   }
 
+  // parent and child, brother and sister
+  for (const [sex, k] of [['F', 'a'], ['M', 'b']]) for (const at of [0, 1, 2]) for (const other of [0, 1]) {
+    const g = buildFamily({ ...none, sex, brothers: 1, sisters: 1, pUncles: 1, mAunts: 1 }), pu = parentsOf(g, 'p1'), kid = pu.children[at], up = pu[k];
+    if (other) { addPartner(g, kid); addChild(g, kid, 'M'); }
+    const name = `${k === 'a' ? 'father' : 'mother'} and child ${at}${other ? ' with another partner' : ''}`, was = pu.children.join();
+    ok(`${name}: can be linked`, linkPartners(g, kid, up));
+    const u = unionsOf(g, up).slice(-1)[0], c = addChild(g, kid, 'F', u.id), L = lay(g), cp = L.couples.find((x) => x.id === u.id), hit = Object.entries(L.pos).filter(([p, q]) => p !== up && p !== kid && cp.pts.slice(1).some((e, i) => { const [x0, y0] = cp.pts[i]; return q.x + 19 > Math.min(x0, e[0]) && q.x - 19 < Math.max(x0, e[0]) && q.y + 19 > Math.min(y0, e[1]) && q.y - 19 < Math.max(y0, e[1]); }));
+    ok(`${name}: rows, line, F and reopening`, !check(g) && L.pos[kid].gen === L.pos[up].gen + 1 && L.pos[c].gen === L.pos[kid].gen + 1 && isConsang(g, u) && kinName(g, u, TEXT.en) === 'parent and child' && kinCoef(g, up, kid) === 1 / 4 && !hit.length && pu.children.join() === was && !throws(() => parseDoc(JSON.stringify(g))), [check(g), hit.join()].join());
+  }
+  {
+    const g = buildFamily({ ...none, brothers: 2, sisters: 2 }), sibs = parentsOf(g, 'p1').children, row = () => { const L = lay(g); return sibs.slice().sort((a, b) => L.pos[a].x - L.pos[b].x).join(); }, was = row();
+    linkPartners(g, sibs[0], sibs[1]); ok('brother and sister as partners keep the birth order', row() === was && !check(g));
+    linkPartners(g, sibs[1], sibs[4]); addChild(g, sibs[4], 'M'); ok('also when they do not stand side by side', row() === was && !check(g), row() + check(g));
+  }
   // partners who are relatives
   {
     const want = { c1: ['2,2', 1 / 16], c2: ['3,3', 1 / 64], cc: ['2,3', 1 / 32], pc: ['2,3', 1 / 32], ua: ['1,2', 1 / 8], nn: ['1,2', 1 / 8] }, wrong = [];
@@ -388,6 +402,18 @@ window.__pedigreeTests = async () => {
       ok('edited text is drawn', $(`[data-text="name|${id}"]`).textContent === 'Zed' && !$('[data-text-edit]'));
       await press({ key: 'F2' }); set($('[data-text-edit] input'), 'No'); await tick(); await press({ key: 'Escape', on: $('[data-text-edit] input') });
       ok('Escape leaves the text', $(`[data-text="name|${id}"]`).textContent === 'Zed'); $('[data-tool=undo]').click(); await tick(); ok('the edit is one undo step', !$(`[data-text="name|${id}"]`));
+    }
+    {
+      await press({ key: 'b', code: 'KeyB' }); await press({ key: 'Enter', on: $('[data-quick-age]') }); $('[data-quick]') && $('[data-quick]').requestSubmit(); await new Promise((x) => setTimeout(x, 1200));
+      const me = $('.person.sel').getAttribute('data-person'), mid = (x) => { const q = $(`[data-person="${x}"] .halo`).getBoundingClientRect(); return { clientX: q.left + q.width / 2, clientY: q.top + q.height / 2 }; };
+      const bro = all('.canvas [data-person]').map((x) => x.getAttribute('data-person')).sort((a, b) => b.slice(1) - a.slice(1))[0], dad = all('.canvas [data-person]').map((x) => x.getAttribute('data-person')).find((x) => $(`[data-person="${x}"]`).getAttribute('aria-label').startsWith('I-1,'));
+      const drag = async (to, drop) => { const h = $('[data-plus=partner]') || $('[data-plus=sib]'), go = (type, o) => h.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 9, pointerType: 'mouse', ...o })); go('pointerdown', mid(me)); go('pointermove', to); await tick(); const w = $('[data-pull-word]') ? $('[data-pull-word]').textContent : ''; if (drop) go('pointerup', to); else go('pointercancel', to); await tick(); return w; };
+      ok('pulling a line onto a grandparent is refused', (await drag(mid(dad), true)) === TEXT.en.pullNo && !$('.line.sel'));
+      ok('letting go in empty space does nothing', (await drag({ clientX: 5, clientY: 5 }, true)) === '' && !$('[data-pull]'));
+      ok('pulling a line to a brother shows consanguineous', (await drag(mid(bro), true)) === 'Consanguineous: siblings');
+      ok('dropping it makes them partners, F = 1/4', $('.line.sel') && $('[data-f]').textContent.includes('1/4'), $('[data-f]') && $('[data-f]').textContent);
+      while (n() > was) { $('[data-tool=undo]').click(); await tick(); }
+      $(`[data-person="${me}"]`).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await tick();
     }
     await press({ key: '?' }); ok('? lists the shortcuts', $('[data-keys-on]')); $('[data-keys-on]').click(); await tick(); await press({ key: 'Escape', on: $('[data-keys-on]') }); await new Promise((x) => setTimeout(x, 300));
     await press({ key: 'b', code: 'KeyB' }); ok('letter keys can be switched off', n() === was);
