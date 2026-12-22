@@ -29,6 +29,7 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 :root { --ease: cubic-bezier(.22, 1, .36, 1); }
 [role="dialog"], .toast, .menu { animation: fade .22s ease both; }
 [role="dialog"] > div { animation: rise .32s var(--ease) both; }
+.appear { animation: fade .25s ease; } /* no fill: it would keep the menus inside behind the drawing */
 .side { animation: side-in .36s var(--ease) both; }
 [data-leaving] { pointer-events: none; }
 [data-leaving] * { pointer-events: none; }

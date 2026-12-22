@@ -53,7 +53,7 @@ const TEXT = {
     conditions: 'Affected by', addCond: 'Add condition', addCondPh: 'e.g. breast cancer', onset: 'Age at diagnosis', add: 'Add', maxCond: 'Up to 8 conditions per pedigree', removeCond: 'Remove condition from the pedigree',
     gene: 'Gene status', none: 'None', carrier: 'Carrier', presym: 'Presymptomatic', notes: 'Notes', notesPh: 'Cause of death, test result',
     more: 'More', role: 'Role', proband: 'Proband', makeProband: 'Set as proband', consultand: 'Consultand', adopted: 'Adoption', in: 'Adopted in', out: 'Adopted out', count: 'Number of people in this symbol',
-    order: 'Birth order', earlier: 'Born earlier', later: 'Born later', zyg: 'Twin type', mz: 'Identical', dz: 'Fraternal',
+    order: 'Birth order', orderQ: 'Ages also put living brothers and sisters in order.', earlier: 'Born earlier', later: 'Born later', zyg: 'Twin type', mz: 'Identical', dz: 'Fraternal',
     withP: 'Partner', pStatus: 'Partner status', together: 'Married', cohab: 'Living together', sep: 'Separated', div: 'Divorced', ties: 'Relationship with another person', tieHint: { any: 'Tap the person they have this relationship with:', abuse: 'Tap the person who is harmed by' }, close: 'Close', fused: 'Very close', distant: 'Distant', conflict: 'Conflict', closeConflict: 'Close but in conflict', cutoff: 'Cut off', abuse: 'Abuse', abuseBy: 'Abuse by this person', by: 'by', tieDel: 'Remove relationship', household: 'Household', homes: 'Lives in', newHome: 'New household', homeHint: 'Circle the people in this home, or tap each one', homeName: 'Household name', homeN: (n) => `Home ${n}`, chosen: (n) => `${n} selected`, homeK: 'People living in the same home', consang: 'Consanguineous', childless: 'No children', choice: 'By choice', infertile: 'Infertile', linkP: 'Link to a person already drawn',
     clear: 'Clear details', del: 'Delete', delMore: (n) => `Delete (${n} people)`, removed: (n) => (n === 1 ? 'Deleted 1 person' : `Deleted ${n} people`), linkBad: 'These two cannot be linked as partners',
     quick: 'New pedigree', quickSub: 'Enter the family size. You can change everything later.', patient: 'Patient (proband)', brothers: 'Brothers', sisters: 'Sisters', sons: 'Sons', daughters: 'Daughters',
@@ -67,10 +67,10 @@ const TEXT = {
     kin: { '0,1': 'parent and child', '1,1': 'siblings', '1,2': 'uncle/aunt and niece/nephew', '2,2': '1st cousins', '2,3': '1st cousins once removed', '3,3': '2nd cousins', '3,4': '2nd cousins once removed', '4,4': '3rd cousins' }, related: 'related',
     dxAt: 'dx', yr: 'y', dAt: 'd.',
     tabs: { fam: 'Family', health: 'Health', more: 'More' }, menu: 'Menu', next: 'Next', nextP: 'Next person', prevP: 'Previous person', added: 'Added', plus: { parents: 'Add parents', partner: 'Add partner', sib: 'Add brother or sister', child: 'Add child' }, shortDx: 'Short disease names on the drawing (e.g. DM 50)', dxK: 'Diagnosed (number = age at diagnosis)',
-    mFile: 'File', mHome: 'Home', mFindHl: 'Find and select', findBtn: 'Find', font: 'Font', fonts: { '': 'Standard', arial: 'Arial', times: 'Times New Roman', sarabun: 'TH Sarabun New' }, textCol: 'Text colour', sizeT: 'Text size', sizes: { s: 'Small', '': 'Standard', l: 'Large', xl: 'Extra large' }, find: 'Find a person', findPh: 'Name, number, condition, relationship', findNo: 'No one found', findN: (n) => (n === 1 ? '1 person' : `${n} people`), hl: 'Highlight', hlNote: 'On this screen only. Prints and images stay complete.', hlDx: 'People with or carrying', hlBlood: (x) => `Blood relatives of ${x}`, hlOff: 'Show everyone', hlNone: 'Add a condition or select a person first.', copy: 'Copy image', copied: 'Image copied. It includes names and notes.', copiedShare: 'Shareable image copied, without private details.', copyFail: 'This browser did not allow copying. Use Print / image instead.', note: 'Text note', noteHint: 'Tap where the note should go', noteDel: 'Delete note', noteNew: 'New note', select: 'Select several', selAll: 'Select everyone', selAdd: 'Shift+click', selHint: 'Tap people, or drag a box around them', selNoneYet: 'No one selected yet', selNote: 'Undo reverses each change for the whole group.', selDel: 'The proband cannot be deleted.', selRow: 'Several people', symCol: 'Symbol colour', textBtn: 'Text', symBtn: 'Symbol', textColQ: 'For all text on the diagram', symColQ: 'For the selected person', look: 'Font, size and colour', colors: { '': 'Black', grey: 'Grey', red: 'Red', orange: 'Orange', green: 'Green', teal: 'Teal', blue: 'Blue', purple: 'Purple' }, mEdit: 'Edit', mView: 'View', mHelp: 'Help', pickFirst: 'Select a person first', dxBtn: 'Condition', tieBtn: 'Relationship', otherDx: 'Another condition…', dxOf: 'Tap to mark or unmark', lineTo: 'Then tap the other person',
+    mFile: 'File', mHome: 'Home', mFindHl: 'Find and select', findBtn: 'Find', font: 'Font', fonts: { '': 'Standard', arial: 'Arial', times: 'Times New Roman', sarabun: 'TH Sarabun New' }, textCol: 'Text colour', sizeT: 'Text size', sizes: { s: 'Small', '': 'Standard', l: 'Large', xl: 'Extra large' }, find: 'Find a person', findPh: 'Name, number, condition, relationship', findNo: 'No one found', findN: (n) => (n === 1 ? '1 person' : `${n} people`), hl: 'Highlight', hlNote: 'On this screen only. Prints and images stay complete.', hlDx: 'People with or carrying', hlBlood: (x) => `Blood relatives of ${x}`, hlOff: 'Show everyone', hlNone: 'Add a condition or select a person first.', copy: 'Copy image', copied: 'Image copied. It includes names and notes.', copiedShare: 'Shareable image copied, without private details.', copyFail: 'This browser did not allow copying. Use Print / image instead.', note: 'Text note', noteHint: 'Tap where the note should go', noteDel: 'Delete note', noteNew: 'New note', select: 'Select several', selAll: 'Select everyone', selAdd: 'Shift+click', selHint: 'Tap people, or drag a box around them', selNoneYet: 'No one selected yet', selNote: 'Undo reverses each change for the whole group.', selDel: 'The proband cannot be deleted.', selRow: 'Several people', selectBtn: 'Select', copyBtn: 'Copy', printBtn: 'Print', groupQ: 'What you change here applies to everyone selected', forN: (n) => `For the ${n} selected`, symCol: 'Symbol colour', textBtn: 'Text', symBtn: 'Symbol', textColQ: 'For all text on the diagram', symColQ: 'For the selected person', look: 'Font, size and colour', colors: { '': 'Black', grey: 'Grey', red: 'Red', orange: 'Orange', green: 'Green', teal: 'Teal', blue: 'Blue', purple: 'Purple' }, mEdit: 'Edit', mView: 'View', mHelp: 'Help', pickFirst: 'Select a person first', dxBtn: 'Condition', tieBtn: 'Relationship', otherDx: 'Another condition…', dxOf: 'Tap to mark or unmark', lineTo: 'Then tap the other person',
     pullTo: 'or drag to a person to link as partners', pullNo: 'Cannot be linked as partners',
     editText: 'Edit text', autoText: 'Leave empty to use the automatic text.', condName: 'Condition',
-    sibBtn: 'Sibling', childBtn: 'Child', selNow: 'Selected', selNone: 'No one', partnerNew: 'New partner', partnerMore: 'Partner options', keysT: 'Keyboard shortcuts', keysNote: 'Letter keys act on the selected person and wait while you type in a box.', keysOn: 'Use letter keys', keysMenu: 'Show this list',
+    sibBtn: 'Sibling', childBtn: 'Child', selNow: 'Selected', partnerNew: 'New partner', partnerMore: 'Partner options', keysT: 'Keyboard shortcuts', keysNote: 'Letter keys act on the selected person and wait while you type in a box.', keysOn: 'Use letter keys', keysMenu: 'Show this list',
     kinQ: 'Partner is a relative', kinIs: "The partner is this person's", kinT: { c1: '1st cousin', c2: '2nd cousin', cc: "1st cousin's child", pc: "Parent's 1st cousin", ua: 'Uncle or aunt', nn: 'Niece or nephew', other: 'Other' }, kinMine: 'Related through this person’s', kinTheirs: 'Related through the partner’s', father: 'Father', mother: 'Mother', kinDraw: 'Draw the shared ancestors', kinHint: 'Shared ancestors are added to the drawing. Check that the lines match the history.', kinBad: 'These families cannot be joined this way, because their earlier generations are already drawn or a donor or adoption breaks the blood line', kinOr: 'If the relative is already on the drawing:', half: (x) => `half ${x}`, dbl: (x) => `double ${x}`, fCoef: 'Inbreeding coefficient (F) of their children', fNote: 'Estimate from the relatives drawn. Relatedness that is not drawn is not counted.',
     crash: 'Something went wrong', crashDo: 'Your drawing is kept in this tab. Reload to continue; the last change may be missing.', reload: 'Reload', legend: 'Legend', export: 'Print / image', review: 'Criteria', guide: 'Short guide', example: 'See an example', exPick: 'Examples', exOpen: 'Opens in place of the current drawing. Undo brings it back.', cases: { family: ['Made-up family', 'Breast and ovarian cancer over three generations, with relationships and a household'], victoria: ['Queen Victoria and haemophilia', 'History. X-linked inheritance: carrier mothers, affected sons in four royal families'], oedipus: ['Oedipus', 'Greek myth. Mother and son, and their four children'], thrones: ['Daenerys Targaryen and Jon Snow', 'Fiction. Aunt and nephew, after two generations of brother and sister marriages'], rudeus: ['Mushoku Tensei: Rudeus Greyrat', 'Fiction, with spoilers. Three partners, a second cousin, and a half-aunt and nephew'] }, version: 'Version', full: 'Full record', shareable: 'Shareable',
     shareHides: 'Leaves out names, notes, text notes, residence, ethnicity, sex at birth, occupation, smoking, alcohol, caregiver, reasons and years, relationship lines, households and the sheet heading. Ages from 90 are shown as 90+.', shareWarn: 'This is not full anonymisation: a family can still be recognised from its shape, ages or a rare disease. Check the preview first.', fullWarn: 'Includes everything entered, such as names, abuse and conflict.', paper: 'Paper', onePage: 'One page', manyPages: (n) => `${n} pages, larger`, pageOf: (a, b, r, c) => `Page ${a} of ${b} (row ${r}, column ${c})`, preview: 'Preview',
@@ -96,7 +96,7 @@ const TEXT = {
     conditions: 'เป็นโรค', addCond: 'เพิ่มโรค', addCondPh: 'เช่น มะเร็งเต้านม', onset: 'อายุที่วินิจฉัย', add: 'เพิ่ม', maxCond: 'ไม่เกิน 8 โรคต่อหนึ่งแผนผัง', removeCond: 'ลบโรคนี้ออกจากแผนผัง',
     gene: 'สถานะยีน', none: 'ไม่มี', carrier: 'พาหะ', presym: 'มียีน ยังไม่มีอาการ', notes: 'หมายเหตุ', notesPh: 'สาเหตุการเสียชีวิต ผลตรวจ',
     more: 'เพิ่มเติม', role: 'บทบาท', proband: 'Proband', makeProband: 'ตั้งเป็น proband', consultand: 'ผู้ขอคำปรึกษา', adopted: 'บุตรบุญธรรม', in: 'รับเข้ามา', out: 'ยกให้ผู้อื่น', count: 'จำนวนคนในสัญลักษณ์นี้',
-    order: 'ลำดับการเกิด', earlier: 'เลื่อนซ้าย', later: 'เลื่อนขวา', zyg: 'ชนิดแฝด', mz: 'แฝดเหมือน', dz: 'แฝดต่างไข่',
+    order: 'ลำดับการเกิด', orderQ: 'อายุที่กรอกจะช่วยเรียงพี่น้องที่ยังมีชีวิตให้ด้วย', earlier: 'เลื่อนซ้าย', later: 'เลื่อนขวา', zyg: 'ชนิดแฝด', mz: 'แฝดเหมือน', dz: 'แฝดต่างไข่',
     withP: 'คู่', pStatus: 'สถานะคู่', together: 'แต่งงาน', cohab: 'อยู่กินด้วยกัน', sep: 'แยกกันอยู่', div: 'หย่า', ties: 'ความสัมพันธ์กับบุคคลอื่น', tieHint: { any: 'แตะคนที่มีความสัมพันธ์นี้กับ', abuse: 'แตะผู้ที่ถูกกระทำโดย' }, close: 'ใกล้ชิด', fused: 'ใกล้ชิดมาก', distant: 'ห่างเหิน', conflict: 'ขัดแย้ง', closeConflict: 'ใกล้ชิดแต่ขัดแย้ง', cutoff: 'ตัดขาด', abuse: 'ทำร้าย', abuseBy: 'คนนี้เป็นผู้ทำร้าย', by: 'โดย', tieDel: 'ลบความสัมพันธ์', household: 'ครัวเรือน', homes: 'อาศัยอยู่ใน', newHome: 'เพิ่มครัวเรือน', homeHint: 'วาดวงรอบคนที่อยู่บ้านเดียวกัน หรือแตะทีละคน', homeName: 'ชื่อครัวเรือน', homeN: (n) => `บ้าน ${n}`, chosen: (n) => `เลือก ${n} คน`, homeK: 'คนที่อยู่บ้านเดียวกัน', consang: 'แต่งงานในเครือญาติ', childless: 'ไม่มีบุตร', choice: 'โดยตั้งใจ', infertile: 'มีบุตรยาก', linkP: 'เชื่อมกับคนที่อยู่ในแผนผังแล้ว',
     clear: 'ล้างข้อมูล', del: 'ลบ', delMore: (n) => `ลบ (${n} คน)`, removed: (n) => `ลบแล้ว ${n} คน`, linkBad: 'เชื่อมสองคนนี้เป็นคู่กันไม่ได้',
     quick: 'สร้างพงศาวลีใหม่', quickSub: 'ใส่จำนวนคนในครอบครัว แก้ไขภายหลังได้ทั้งหมด', patient: 'ผู้ป่วย (proband)', brothers: 'พี่/น้องชาย', sisters: 'พี่/น้องสาว', sons: 'ลูกชาย', daughters: 'ลูกสาว',
@@ -110,10 +110,10 @@ const TEXT = {
     kin: { '0,1': 'พ่อ/แม่กับลูก', '1,1': 'พี่น้อง', '1,2': 'ลุงป้าน้าอากับหลาน', '2,2': 'ลูกพี่ลูกน้อง', '2,3': '1st cousins once removed', '3,3': '2nd cousins', '3,4': '2nd cousins once removed', '4,4': '3rd cousins' }, related: 'เป็นญาติกัน',
     dxAt: 'วินิจฉัย', yr: 'ปี', dAt: 'เสียชีวิต',
     tabs: { fam: 'ครอบครัว', health: 'สุขภาพ', more: 'อื่น ๆ' }, menu: 'เมนู', next: 'ถัดไป', nextP: 'คนถัดไป', prevP: 'คนก่อนหน้า', added: 'เพิ่มแล้ว', plus: { parents: 'เพิ่มพ่อแม่', partner: 'เพิ่มคู่', sib: 'เพิ่มพี่น้อง', child: 'เพิ่มลูก' }, shortDx: 'ใช้ชื่อโรคแบบย่อในแผนผัง (เช่น DM 50)', dxK: 'ได้รับการวินิจฉัย (ตัวเลข = อายุที่วินิจฉัย)',
-    mFile: 'ไฟล์', mHome: 'หน้าแรก', mFindHl: 'ค้นหาและเลือก', findBtn: 'ค้นหา', font: 'แบบอักษร', fonts: { '': 'มาตรฐาน', arial: 'Arial', times: 'Times New Roman', sarabun: 'TH Sarabun New' }, textCol: 'สีข้อความ', sizeT: 'ขนาดตัวอักษร', sizes: { s: 'เล็ก', '': 'มาตรฐาน', l: 'ใหญ่', xl: 'ใหญ่มาก' }, find: 'ค้นหาบุคคล', findPh: 'ชื่อ หมายเลข โรค ความสัมพันธ์', findNo: 'ไม่พบ', findN: (n) => `${n} คน`, hl: 'เน้น', hlNote: 'เฉพาะบนหน้าจอ ภาพและงานพิมพ์ยังครบทุกคน', hlDx: 'ผู้ที่เป็นโรคหรือเป็นพาหะ', hlBlood: (x) => `ญาติทางสายเลือดของ ${x}`, hlOff: 'แสดงทุกคน', hlNone: 'เพิ่มโรคหรือเลือกบุคคลก่อน', copy: 'คัดลอกภาพ', copied: 'คัดลอกภาพแล้ว มีชื่อและหมายเหตุอยู่ด้วย', copiedShare: 'คัดลอกภาพสำหรับแบ่งปันแล้ว ไม่มีข้อมูลส่วนตัว', copyFail: 'เบราว์เซอร์นี้ไม่อนุญาตให้คัดลอก ใช้ พิมพ์ / รูปภาพ แทน', note: 'ข้อความอิสระ', noteHint: 'แตะตำแหน่งที่ต้องการวางข้อความ', noteDel: 'ลบข้อความ', noteNew: 'ข้อความใหม่', select: 'เลือกหลายคน', selAll: 'เลือกทุกคน', selAdd: 'Shift+คลิก', selHint: 'แตะทีละคน หรือลากกรอบล้อมรอบ', selNoneYet: 'ยังไม่ได้เลือก', selNote: 'เลิกทำ จะย้อนการเปลี่ยนแปลงของทั้งกลุ่ม', selDel: 'ลบ proband ไม่ได้', selRow: 'หลายคน', symCol: 'สีสัญลักษณ์', textBtn: 'ข้อความ', symBtn: 'สัญลักษณ์', textColQ: 'ใช้กับข้อความทั้งหมดบนแผนผัง', symColQ: 'ใช้กับบุคคลที่เลือก', look: 'แบบอักษร ขนาด และสี', colors: { '': 'ดำ', grey: 'เทา', red: 'แดง', orange: 'ส้ม', green: 'เขียว', teal: 'เขียวอมฟ้า', blue: 'น้ำเงิน', purple: 'ม่วง' }, mEdit: 'แก้ไข', mView: 'มุมมอง', mHelp: 'วิธีใช้', pickFirst: 'เลือกบุคคลก่อน', dxBtn: 'โรค', tieBtn: 'ความสัมพันธ์', otherDx: 'โรคอื่น…', dxOf: 'แตะเพื่อเลือกหรือยกเลิก', lineTo: 'จากนั้นแตะอีกคน',
+    mFile: 'ไฟล์', mHome: 'หน้าแรก', mFindHl: 'ค้นหาและเลือก', findBtn: 'ค้นหา', font: 'แบบอักษร', fonts: { '': 'มาตรฐาน', arial: 'Arial', times: 'Times New Roman', sarabun: 'TH Sarabun New' }, textCol: 'สีข้อความ', sizeT: 'ขนาดตัวอักษร', sizes: { s: 'เล็ก', '': 'มาตรฐาน', l: 'ใหญ่', xl: 'ใหญ่มาก' }, find: 'ค้นหาบุคคล', findPh: 'ชื่อ หมายเลข โรค ความสัมพันธ์', findNo: 'ไม่พบ', findN: (n) => `${n} คน`, hl: 'เน้น', hlNote: 'เฉพาะบนหน้าจอ ภาพและงานพิมพ์ยังครบทุกคน', hlDx: 'ผู้ที่เป็นโรคหรือเป็นพาหะ', hlBlood: (x) => `ญาติทางสายเลือดของ ${x}`, hlOff: 'แสดงทุกคน', hlNone: 'เพิ่มโรคหรือเลือกบุคคลก่อน', copy: 'คัดลอกภาพ', copied: 'คัดลอกภาพแล้ว มีชื่อและหมายเหตุอยู่ด้วย', copiedShare: 'คัดลอกภาพสำหรับแบ่งปันแล้ว ไม่มีข้อมูลส่วนตัว', copyFail: 'เบราว์เซอร์นี้ไม่อนุญาตให้คัดลอก ใช้ พิมพ์ / รูปภาพ แทน', note: 'ข้อความอิสระ', noteHint: 'แตะตำแหน่งที่ต้องการวางข้อความ', noteDel: 'ลบข้อความ', noteNew: 'ข้อความใหม่', select: 'เลือกหลายคน', selAll: 'เลือกทุกคน', selAdd: 'Shift+คลิก', selHint: 'แตะทีละคน หรือลากกรอบล้อมรอบ', selNoneYet: 'ยังไม่ได้เลือก', selNote: 'เลิกทำ จะย้อนการเปลี่ยนแปลงของทั้งกลุ่ม', selDel: 'ลบ proband ไม่ได้', selRow: 'หลายคน', selectBtn: 'เลือก', copyBtn: 'คัดลอก', printBtn: 'พิมพ์', groupQ: 'การเปลี่ยนแปลงตรงนี้มีผลกับทุกคนที่เลือก', forN: (n) => `สำหรับ ${n} คนที่เลือก`, symCol: 'สีสัญลักษณ์', textBtn: 'ข้อความ', symBtn: 'สัญลักษณ์', textColQ: 'ใช้กับข้อความทั้งหมดบนแผนผัง', symColQ: 'ใช้กับบุคคลที่เลือก', look: 'แบบอักษร ขนาด และสี', colors: { '': 'ดำ', grey: 'เทา', red: 'แดง', orange: 'ส้ม', green: 'เขียว', teal: 'เขียวอมฟ้า', blue: 'น้ำเงิน', purple: 'ม่วง' }, mEdit: 'แก้ไข', mView: 'มุมมอง', mHelp: 'วิธีใช้', pickFirst: 'เลือกบุคคลก่อน', dxBtn: 'โรค', tieBtn: 'ความสัมพันธ์', otherDx: 'โรคอื่น…', dxOf: 'แตะเพื่อเลือกหรือยกเลิก', lineTo: 'จากนั้นแตะอีกคน',
     pullTo: 'หรือลากไปยังบุคคลเพื่อเชื่อมเป็นคู่', pullNo: 'เชื่อมเป็นคู่ไม่ได้',
     editText: 'แก้ไขข้อความ', autoText: 'เว้นว่างเพื่อใช้ข้อความอัตโนมัติ', condName: 'ชื่อโรค',
-    sibBtn: 'พี่น้อง', childBtn: 'ลูก', selNow: 'เลือกอยู่', selNone: 'ยังไม่เลือก', partnerNew: 'เพิ่มคู่', partnerMore: 'ตัวเลือกของคู่', keysT: 'ปุ่มลัด', keysNote: 'ปุ่มตัวอักษรใช้กับบุคคลที่เลือก และไม่ทำงานขณะพิมพ์ในช่อง', keysOn: 'ใช้ปุ่มตัวอักษร', keysMenu: 'แสดงรายการนี้',
+    sibBtn: 'พี่น้อง', childBtn: 'ลูก', selNow: 'เลือกอยู่', partnerNew: 'เพิ่มคู่', partnerMore: 'ตัวเลือกของคู่', keysT: 'ปุ่มลัด', keysNote: 'ปุ่มตัวอักษรใช้กับบุคคลที่เลือก และไม่ทำงานขณะพิมพ์ในช่อง', keysOn: 'ใช้ปุ่มตัวอักษร', keysMenu: 'แสดงรายการนี้',
     kinQ: 'คู่เป็นญาติกัน', kinIs: 'คู่มีความเกี่ยวข้องเป็น', kinT: { c1: 'ลูกพี่ลูกน้อง (1st cousin)', c2: '2nd cousin', cc: 'ลูกของลูกพี่ลูกน้อง', pc: 'ลูกพี่ลูกน้องของพ่อ/แม่', ua: 'ลุง ป้า น้า อา', nn: 'หลาน (ลูกของพี่น้อง)', other: 'อื่น ๆ' }, kinMine: 'เป็นญาติผ่านทางฝ่ายบุคคลนี้', kinTheirs: 'เป็นญาติผ่านทางฝ่ายคู่', father: 'พ่อ', mother: 'แม่', kinDraw: 'วาดบรรพบุรุษร่วม', kinHint: 'ระบบจะเพิ่มบรรพบุรุษร่วมในแผนผัง โปรดตรวจว่าเส้นตรงกับประวัติ', kinBad: 'เชื่อมสองครอบครัวแบบนี้ไม่ได้ เพราะวาดรุ่นก่อนหน้าไว้แล้ว หรือมีผู้บริจาคหรือการรับบุตรบุญธรรมคั่นสายเลือด', kinOr: 'หากญาติคนนี้อยู่ในแผนผังแล้ว', half: (x) => `${x} (half)`, dbl: (x) => `${x} (double)`, fCoef: 'สัมประสิทธิ์การผสมเลือดชิด (F) ของลูก', fNote: 'ประมาณจากญาติที่วาดไว้ ไม่นับความเป็นญาติที่ไม่ได้วาด',
     crash: 'เกิดข้อผิดพลาด', crashDo: 'แผนผังยังอยู่ในแท็บนี้ โหลดใหม่เพื่อทำต่อ การแก้ไขล่าสุดอาจหายไป', reload: 'โหลดใหม่', legend: 'คำอธิบาย', export: 'พิมพ์/รูปภาพ', review: 'เกณฑ์', guide: 'วิธีใช้ย่อ', example: 'ดูตัวอย่าง', exPick: 'ตัวอย่าง', exOpen: 'เปิดแทนแผนผังปัจจุบัน กดเลิกทำเพื่อเรียกคืนได้', cases: { family: ['ครอบครัวสมมติ', 'มะเร็งเต้านมและรังไข่ในสามรุ่น พร้อมความสัมพันธ์และครัวเรือน'], victoria: ['สมเด็จพระราชินีนาถวิกตอเรียกับโรคฮีโมฟีเลีย', 'ประวัติศาสตร์ การถ่ายทอดผ่านโครโมโซม X แม่เป็นพาหะ ลูกชายเป็นโรค ในสี่ราชวงศ์'], oedipus: ['Oedipus', 'เทพปกรณัมกรีก แม่กับลูกชาย และลูกสี่คนของทั้งคู่'], thrones: ['Daenerys Targaryen และ Jon Snow', 'เรื่องแต่ง ป้า/น้ากับหลาน หลังการแต่งงานระหว่างพี่น้องสองรุ่น'], rudeus: ['Mushoku Tensei: Rudeus Greyrat', 'เรื่องแต่ง มีการเปิดเผยเนื้อเรื่อง คู่สามคน ลูกพี่ลูกน้องชั้นที่สอง และอาต่างแม่กับหลานชาย'] }, version: 'รูปแบบ', full: 'ข้อมูลครบ', shareable: 'สำหรับเผยแพร่',
     shareHides: 'ตัดชื่อ หมายเหตุ ข้อความอิสระ ที่อยู่ เชื้อชาติ เพศกำเนิด อาชีพ บุหรี่ แอลกอฮอล์ ผู้ดูแล เหตุผลและปี เส้นความสัมพันธ์ ครัวเรือน และหัวกระดาษออก อายุตั้งแต่ 90 ปีแสดงเป็น 90+', shareWarn: 'ไม่ใช่การทำให้ระบุตัวตนไม่ได้โดยสมบูรณ์ ครอบครัวอาจยังถูกจำได้จากโครงสร้าง อายุ หรือโรคหายาก ตรวจตัวอย่างก่อนทุกครั้ง', fullWarn: 'มีข้อมูลทั้งหมดที่กรอก เช่น ชื่อ การทำร้าย และความขัดแย้ง', paper: 'กระดาษ', onePage: 'หน้าเดียว', manyPages: (n) => `${n} หน้า ขนาดใหญ่ขึ้น`, pageOf: (a, b, r, c) => `หน้า ${a} จาก ${b} (แถว ${r} คอลัมน์ ${c})`, preview: 'ตัวอย่าง',
@@ -856,7 +856,7 @@ function Panel({ t, lang, doc, lay, id, act, grow, fresh, setFresh, tab, setTab,
           </div>}
 
         <div className="space-y-4" data-more>
-            {pu && pu.children.length > 1 && <div role="group" aria-label={t.order}><Label>{t.order}</Label><div className="flex gap-1.5">{[[-1, I.left, t.earlier], [1, I.right, t.later]].map(([n, ic, l]) => <button key={n} onClick={() => act((d) => moveSibling(d, id, n))} className={`${BTN} h-9 px-3`}><Icon d={ic} className="w-3.5 h-3.5" />{l}</button>)}</div></div>}
+            {pu && pu.children.length > 1 && <div role="group" aria-label={t.order}><Label>{t.order}</Label><div className="flex gap-1.5">{[[-1, I.left, t.earlier], [1, I.right, t.later]].map(([n, ic, l]) => <button key={n} onClick={() => act((d) => moveSibling(d, id, n))} className={`${BTN} h-9 px-3`}><Icon d={ic} className="w-3.5 h-3.5" />{l}</button>)}</div><p className="mt-1.5 text-[11px] text-slate-600">{t.orderQ}</p></div>}
             {p.twin && <Seg label={t.zyg} value={p.zyg} options={[['mz', t.mz], ['dz', t.dz], ['', t.U]]} onChange={(v) => act((d) => Object.values(d.people).forEach((x) => { if (x.twin === p.twin) x.zyg = v; }))} />}
             <div role="group" aria-label={t.role}><Label>{t.role}</Label><div className="flex flex-wrap gap-1.5">
               <button disabled={id === doc.proband} onClick={() => act((d) => { d.proband = id; })} className={`${BTN} h-9 px-3`}>{t.makeProband}</button>
@@ -948,12 +948,20 @@ function HighlightList({ t, doc, lay, id, hl, setHl }) {
     </div>
   );
 }
-// Changes for everyone chosen; each is one undo step
+// Changes for everyone chosen, from the panel or the toolbar; each is one undo step
+const groupOf = (doc, ids, act) => {
+  const born = ids.filter((x) => isBorn(doc.people[x])), setAll = (k, v, l = ids) => act((d) => { l.forEach((x) => { d.people[x][k] = v; }); });
+  return {
+    born, setAll, dead: born.length > 0 && born.every((x) => doc.people[x].status === 'dead'),
+    color: ids.length && ids.every((x) => doc.people[x].color === doc.people[ids[0]].color) ? doc.people[ids[0]].color : null,
+    has: (c) => ids.filter((x) => c in doc.people[x].aff).length,
+    mark: (c, on) => act((d) => { markMany(d, ids, c, on); }),
+    addDx: (k) => act((d) => { ids.forEach((x) => addDxTo(d, x, '', k)); }),
+  };
+};
 function GroupPanel({ t, doc, lay, ids, act, dark, onAll, onHome, onClose }) {
-  const born = ids.filter((x) => isBorn(doc.people[x])), n = ids.length, all = (f, l = ids) => l.length > 0 && l.every((x) => f(doc.people[x]));
+  const { born, setAll, dead, color, has: hasDx, mark, addDx } = groupOf(doc, ids, act), n = ids.length;
   const gone = useMemo(() => removeMany(cloneDoc(doc), ids), [doc, ids.join()]);
-  const color = n && ids.every((x) => doc.people[x].color === doc.people[ids[0]].color) ? doc.people[ids[0]].color : null;
-  const setAll = (k, v, l = ids) => act((d) => { l.forEach((x) => { d.people[x][k] = v; }); });
   const rest = DX_CODES.filter((k) => !doc.conditions.some((c) => c.code === k));
   return (
     <section data-group aria-label={t.selRow} className={SIDE}>
@@ -961,10 +969,10 @@ function GroupPanel({ t, doc, lay, ids, act, dark, onAll, onHome, onClose }) {
       <div className="flex-1 overflow-y-auto p-4 space-y-5">
         <div className="space-y-2"><p className="text-xs text-slate-600">{n ? ids.map((x) => placeName(lay, x)).join(', ') : t.selNoneYet}</p><p className="text-xs text-slate-600">{t.selHint}</p><button data-sel-all onClick={onAll} className={`${BTN} min-h-[34px] px-3`}>{t.selAll}</button></div>
         {n > 0 && <>
-          {born.length > 0 && <Seg label={t.status} value={all((p) => p.status === 'alive', born) ? 'alive' : all((p) => p.status === 'dead', born) ? 'dead' : ''} options={['alive', 'dead'].map((k) => [k, t[k]])} onChange={(v) => setAll('status', v, born)} />}
+          {born.length > 0 && <Seg label={t.status} value={dead ? 'dead' : born.every((x) => doc.people[x].status === 'alive') ? 'alive' : ''} options={['alive', 'dead'].map((k) => [k, t[k]])} onChange={(v) => setAll('status', v, born)} />}
           <div role="group" aria-label={t.conditions}><Label>{t.conditions}</Label><div className="flex flex-wrap gap-1.5">
-            {doc.conditions.map((c) => { const has = ids.filter((x) => c.id in doc.people[x].aff).length, on = has === n; return <Toggle key={c.id} data-group-dx={c.code || c.id} on={on} onClick={() => act((d) => { markMany(d, ids, c.id, !on); })}>{c.name}{has > 0 && !on ? ` ${has}/${n}` : ''}</Toggle>; })}
-            {doc.conditions.length < MAX_CONDITIONS && rest.map((k) => <Toggle key={k} data-group-dx={k} on={false} onClick={() => act((d) => { ids.forEach((x) => addDxTo(d, x, '', k)); })}>{t.dx[k]}</Toggle>)}
+            {doc.conditions.map((c) => { const has = hasDx(c.id), on = has === n; return <Toggle key={c.id} data-group-dx={c.code || c.id} on={on} onClick={() => mark(c.id, !on)}>{c.name}{has > 0 && !on ? ` ${has}/${n}` : ''}</Toggle>; })}
+            {doc.conditions.length < MAX_CONDITIONS && rest.map((k) => <Toggle key={k} data-group-dx={k} on={false} onClick={() => addDx(k)}>{t.dx[k]}</Toggle>)}
           </div></div>
           <div><Label>{t.symCol}</Label><Colors t={t} name={t.symCol} value={color} dark={dark} onChange={(v) => setAll('color', v)} /></div>
           <div className="flex flex-wrap gap-1.5 pt-1"><button data-group-home onClick={onHome} className={`${BTN} h-10 px-3`}><Icon d={I.home} className="w-3.5 h-3.5" />{t.household}</button>
@@ -987,12 +995,16 @@ function LookModal({ t, doc, lay, id, act, setField, dark, onClose }) {
     </Modal>
   );
 }
-// The toolbar acts on the selected person; without one those buttons wait
-function Ribbon({ t, doc, lay, id, act, grow, onKin, startLink, save, keys, setField, startTie, onHealth, household, review, met, print, undo, redo, menu, setMenu, dark, lang, find, hl, setHl, copy, note, noting, select, selecting }) {
+// Undo and text stay on the left. With no one chosen, the general tools show their names on the right; with someone chosen those shrink
+// to pictures and the person tools stand between, always in the same places. For several people, only what works on a group is shown.
+function Ribbon({ t, doc, lay, id, ids, wait, act, grow, onKin, startLink, save, keys, setField, startTie, onHealth, household, review, met, print, undo, redo, menu, setMenu, dark, lang, find, hl, setHl, copy, note, noting, select, selecting }) {
   const large = window.innerWidth >= 1500; // names beside the pictures when there is room
   const roomy = window.innerWidth >= 800; // smaller windows find these in the Home menu
-  const p = id && doc.people[id], born = p && (p.status === 'alive' || p.status === 'dead'), off = !p, why = off ? { title: t.pickFirst } : {};
-  const tip = (label, key) => (off ? t.pickFirst : keys ? `${label} (${key.toUpperCase()})` : label);
+  const g = ids && ids.length ? groupOf(doc, ids, act) : null, some = !!g || !!id, named = large || !some;
+  const tight = some && window.innerWidth < 1280, tiny = some && window.innerWidth < 1000; // the menus hold what is left out
+  const p = id && doc.people[id], born = p && isBorn(p), off = !p || wait, still = off && !g, why = off ? { title: t.pickFirst } : {};
+  const dead = g ? g.dead : !!p && p.status === 'dead', color = g ? g.color : p ? p.color : '';
+  const tip = (label, key) => (off && !g ? t.pickFirst : keys ? `${label} (${key.toUpperCase()})` : label);
   const add = (k) => <Tool key={k} icon={addIcon(doc, off ? null : id, k)} label={t[k]} data-rib={k} disabled={off || !canAdd(doc, id, k)} title={tip(t[k], ADD[k][0])} onClick={() => grow(k, id)} />;
   // brother, sister, twin and son, daughter, pregnancy are one button each
   const several = (key, label, list) => (
@@ -1007,30 +1019,21 @@ function Ribbon({ t, doc, lay, id, act, grow, onKin, startLink, save, keys, setF
       <Group label={t.mEdit}>
         <Tool bare icon={<Icon d={I.undo} />} label={t.undo} data-tool="undo" title={`${t.undo} (Ctrl+Z)`} disabled={!undo} onClick={undo} />
         <Tool bare icon={<Icon d={I.redo} />} label={t.redo} data-tool="redo" title={`${t.redo} (Ctrl+Y)`} disabled={!redo} onClick={redo} />
-        <Tool bare icon={<Icon d={I.disk} />} label={t.save} data-tool="save" title={`${t.save} (Ctrl+S)`} onClick={save} />
-        <Tool bare icon={<Icon d={I.print} />} label={t.export} data-tool="export" title={`${t.export} (Ctrl+P)`} onClick={print} />
-        <Tool bare icon={<Icon d={I.copy} />} label={t.copy} data-tool="copy" title={`${t.copy} (Ctrl+C)`} onClick={copy} />
       </Group>
-      {roomy && <Group label={t.mHome}>
-        <Drop k="font" menu={menu} setMenu={setMenu} button={(b) => <button data-tool="font" aria-label={`${t.font}: ${t.fonts[doc.look.font]}`} title={t.font} className="h-8 w-28 mx-1 px-2 rounded-md border border-slate-300 bg-white hover:bg-slate-50 flex items-center justify-between gap-1 text-xs text-slate-800" {...b}><span className="truncate" style={{ fontFamily: FACE[doc.look.font] }}>{t.fonts[doc.look.font]}</span><Icon d={I.down} className="w-3 h-3 shrink-0" /></button>}>
+      {roomy && !tiny && <Group label={t.mHome}>
+        <Drop k="font" menu={menu} setMenu={setMenu} button={(b) => <button data-tool="font" aria-label={`${t.font}: ${t.fonts[doc.look.font]}`} title={t.font} className="h-8 w-24 mx-1 px-2 rounded-md border border-slate-300 bg-white hover:bg-slate-50 flex items-center justify-between gap-1 text-xs text-slate-800" {...b}><span className="truncate" style={{ fontFamily: FACE[doc.look.font] }}>{t.fonts[doc.look.font]}</span><Icon d={I.down} className="w-3 h-3 shrink-0" /></button>}>
           {FONTS.map((f) => <MenuItem key={f} data-font={f || 'plain'} on={doc.look.font === f} onClick={() => { setMenu(''); setLook(act, 'font', f); }}><span className="text-sm font-normal" style={{ fontFamily: FACE[f] }}>{t.fonts[f]}</span></MenuItem>)}
           <div className="mt-1 px-1.5 pt-2 pb-1 border-t border-slate-200"><p className="text-[11px] text-slate-600 mb-1">{t.sizeT}</p><div role="group" aria-label={t.sizeT} className="grid grid-cols-4 gap-1">{Object.keys(SIZES).map((s) => <button key={s} type="button" data-size={s || 'm'} aria-label={t.sizes[s]} title={t.sizes[s]} aria-pressed={doc.look.size === s} onClick={() => setLook(act, 'size', s)} className={`h-10 rounded-lg border font-semibold leading-none text-slate-700 ${doc.look.size === s ? 'border-indigo-600 bg-indigo-50' : 'border-slate-200 hover:bg-slate-100'}`} style={{ fontSize: 13 * SIZES[s] }}>A</button>)}</div></div>
         </Drop>
         <Drop k="textcol" menu={menu} setMenu={setMenu} button={(b) => <Tool down icon={<span className="w-5 h-5 flex flex-col items-center justify-between leading-none"><b className="text-sm leading-none">A</b><i className="w-4 h-1 rounded-sm" style={{ background: tint(doc.look.color, dark) }} /></span>} label={t.textBtn} aria-label={t.textCol} title={t.textCol} data-tool="textcol" {...b} />}>
           <p className="px-1.5 pt-1 pb-1.5 text-[11px] text-slate-600">{t.textColQ}</p><Colors t={t} name={t.textCol} value={doc.look.color} dark={dark} onChange={(v) => { setMenu(''); setLook(act, 'color', v); }} />
         </Drop>
-        <Drop k="symcol" menu={off ? '' : menu} setMenu={setMenu} button={(b) => <Tool down icon={<span className="w-5 h-5 flex items-center justify-center"><i className="w-4 h-4 border-[3px] rounded-sm" style={{ borderColor: off ? 'currentColor' : tint(p.color, dark) }} /></span>} label={t.symBtn} aria-label={t.symCol} title={off ? t.pickFirst : t.symCol} data-tool="symcol" disabled={off} {...b} />}>
-          {p && <><p className="px-1.5 pt-1 pb-1.5 text-[11px] text-slate-600">{t.symColQ}</p><Colors t={t} name={t.symCol} value={p.color} dark={dark} onChange={(v) => { setMenu(''); setField(id, 'color', v); }} /></>}
-        </Drop>
       </Group>}
-      <Group label={t.mFindHl}>
-        <Drop k="find" menu={menu} setMenu={setMenu} wideBox button={(b) => <Tool bare={!large} icon={<Icon d={I.find} />} label={large ? t.findBtn : t.find} aria-label={t.find} title={`${t.find} (Ctrl+F)`} data-tool="find" {...b} />}><FindList t={t} lang={lang} doc={doc} lay={lay} onPick={(x) => { setMenu(''); find(x); }} /></Drop>
-        <Drop k="hl" menu={menu} setMenu={setMenu} wideBox button={(b) => <Tool bare={!large} down={large} icon={<Icon d={I.hl} />} label={t.hl} on={hl ? true : undefined} data-tool="hl" {...b} />}><HighlightList t={t} doc={doc} lay={lay} id={id} hl={hl} setHl={(v) => { setMenu(''); setHl(v); }} /></Drop>
-        <Tool bare={!large} icon={<Icon d={I.select} />} label={t.select} on={selecting ? true : undefined} data-tool="select" onClick={select} />
-        <Tool bare={!large} icon={<Icon d={I.note} />} label={t.note} on={noting ? true : undefined} data-tool="note" onClick={note} />
-      </Group>
+      {some && <div key={g ? 'several' : 'one'} data-person-tools className="appear flex flex-wrap items-center">
+        <span data-who className="w-16 h-10 mx-1 rounded-md flex flex-col items-center justify-center gap-1 leading-none text-center bg-indigo-50 text-indigo-700"><b className="text-sm leading-none">{g ? ids.length : placeName(lay, id)}</b><span className="text-[10px] font-semibold leading-none">{t.selNow}</span></span>
+        <div className="relative flex items-center">
+          <div className={`flex items-center ${g ? 'invisible' : ''}`} aria-hidden={!!g}>
       <Group label={t.addRel}>
-        <span data-who className={`w-[68px] h-10 mr-1 rounded-md flex flex-col items-center justify-center gap-1 leading-none text-center ${off ? 'text-slate-500' : 'bg-indigo-50 text-indigo-700'}`}><b className="text-sm leading-none">{off ? '–' : placeName(lay, id)}</b><span className="text-[10px] font-semibold leading-none">{off ? t.selNone : t.selNow}</span></span>
         {add('parents')}
         {add('partner')}
         <Drop k="partner" menu={off ? '' : menu} setMenu={setMenu} wideBox button={(b) => <Tool bare down label={t.partnerMore} data-tool="partner" disabled={off || !born} {...why} {...b} />}>
@@ -1045,25 +1048,49 @@ function Ribbon({ t, doc, lay, id, act, grow, onKin, startLink, save, keys, setF
         {several('child', t.childBtn, ['son', 'daughter', 'pregnancy'])}
       </Group>
       <Group label={t.sex}>{['M', 'F', 'U'].map((x) => <Tool key={x} bare icon={mini(x)} label={`${t.sex}: ${t[x]}`} data-rib={'sex' + x} on={p ? p.sex === x : undefined} disabled={off} {...why} onClick={() => setField(id, 'sex', x)} />)}</Group>
+          </div>
+          {g && <p className="absolute inset-0 px-3 flex items-center border-r border-slate-200 text-[11px] text-slate-600">{t.groupQ}</p>}
+        </div>
       <Group label={t.tabs.health}>
-        <Tool icon={<Icon d="M5 5h14v14H5z|M3 21L21 3" />} label={t.dead} data-rib="dead" on={p ? p.status === 'dead' : undefined} disabled={!born} title={tip(t.dead, 'x')} onClick={() => setField(id, 'status', p.status === 'dead' ? 'alive' : 'dead')} />
-        <Drop k="dx" menu={off ? '' : menu} setMenu={setMenu} wideBox button={(b) => <Tool down icon={<Swatch i={0} n={4} />} label={t.dxBtn} data-tool="dx" disabled={off} {...why} {...b} />}>
-          {p && <div className="space-y-2.5">
-            <p className="text-[11px] text-slate-600">{t.dxOf}</p>
-            {doc.conditions.length > 0 && <div className="flex flex-wrap gap-1.5">{doc.conditions.map((c, i) => { const on = c.id in p.aff; return <button key={c.id} data-rib-dx={c.code || c.id} aria-pressed={on} onClick={() => { act((d) => { markDx(d, id, c.id, 'aff'); }); if (!on) onHealth(id); }} className={`${chip} inline-flex items-center gap-2 max-w-full ${on ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}`}><Swatch i={i} n={doc.conditions.length} size={14} /><span className="min-w-0 break-words">{c.name}</span></button>; })}</div>}
-            {!full && <div className="flex flex-wrap gap-1.5">{rest.map((k) => <button key={k} data-rib-dx={k} onClick={() => { act((d) => { addDxTo(d, id, '', k); }); onHealth(id); }} className={`${chip} border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700`}>{t.dx[k]}</button>)}</div>}
-            {full ? <p className="text-[11px] text-slate-500">{t.maxCond}</p> : <MenuItem ic={I.plus} onClick={() => { setMenu(''); onHealth(id, true); }}>{t.otherDx}</MenuItem>}
+        <Tool icon={<Icon d="M5 5h14v14H5z|M3 21L21 3" />} label={t.dead} data-rib="dead" on={dead} disabled={g ? !g.born.length : off || !born} title={tip(t.dead, 'x')} onClick={() => (g ? g.setAll('status', dead ? 'alive' : 'dead', g.born) : setField(id, 'status', dead ? 'alive' : 'dead'))} />
+        <Drop k="dx" menu={still ? '' : menu} setMenu={setMenu} wideBox button={(b) => <Tool down icon={<Swatch i={0} n={4} />} label={t.dxBtn} data-tool="dx" disabled={still} title={still ? t.pickFirst : t.dxBtn} {...b} />}>
+          {!still && <div className="space-y-2.5">
+            <p className="text-[11px] text-slate-600">{g ? t.forN(ids.length) : t.dxOf}</p>
+            {doc.conditions.length > 0 && <div className="flex flex-wrap gap-1.5">{doc.conditions.map((c, i) => { const has = g ? g.has(c.id) : 0, on = g ? has === ids.length : c.id in p.aff; return <button key={c.id} data-rib-dx={c.code || c.id} aria-pressed={on} onClick={() => { if (g) { g.mark(c.id, !on); return; } act((d) => { markDx(d, id, c.id, 'aff'); }); if (!on) onHealth(id); }} className={`${chip} inline-flex items-center gap-2 max-w-full ${on ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}`}><Swatch i={i} n={doc.conditions.length} size={14} /><span className="min-w-0 break-words">{c.name}{has > 0 && !on ? ` ${has}/${ids.length}` : ''}</span></button>; })}</div>}
+            {!full && <div className="flex flex-wrap gap-1.5">{rest.map((k) => <button key={k} data-rib-dx={k} onClick={() => { if (g) { g.addDx(k); return; } act((d) => { addDxTo(d, id, '', k); }); onHealth(id); }} className={`${chip} border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700`}>{t.dx[k]}</button>)}</div>}
+            {full ? <p className="text-[11px] text-slate-500">{t.maxCond}</p> : !g && <MenuItem ic={I.plus} onClick={() => { setMenu(''); onHealth(id, true); }}>{t.otherDx}</MenuItem>}
           </div>}
         </Drop>
+        <Drop k="symcol" menu={still ? '' : menu} setMenu={setMenu} button={(b) => <Tool down icon={<span className="w-5 h-5 flex items-center justify-center"><i className="w-4 h-4 border-[3px] rounded-sm" style={{ borderColor: still || color === null ? 'currentColor' : tint(color, dark) }} /></span>} label={t.symBtn} aria-label={t.symCol} title={still ? t.pickFirst : t.symCol} data-tool="symcol" disabled={still} {...b} />}>
+          {!still && <><p className="px-1.5 pt-1 pb-1.5 text-[11px] text-slate-600">{g ? t.forN(ids.length) : t.symColQ}</p><Colors t={t} name={t.symCol} value={color} dark={dark} onChange={(v) => { setMenu(''); if (g) g.setAll('color', v); else setField(id, 'color', v); }} /></>}
+        </Drop>
       </Group>
-      <Group label={t.homes}>
+        {!g && <Group label={t.tieBtn}>
         <Drop k="tie" menu={off ? '' : menu} setMenu={setMenu} button={(b) => <Tool down icon={<Icon d="M2 12l3-4 4 8 4-8 4 8 3-4" />} label={t.tieBtn} data-tool="tie" disabled={off} {...why} {...b} />}>
           <p className="px-2.5 py-1 text-[11px] text-slate-600">{t.lineTo}</p>
           {TIES.map((k) => <button key={k} data-rib-tie={k} onClick={() => { setMenu(''); startTie(k); }} className="w-full min-h-[34px] px-2.5 rounded-md flex items-center gap-2.5 text-left text-xs font-semibold text-slate-700 hover:bg-slate-100"><TieIcon type={k} dark={dark} />{k === 'abuse' ? t.abuseBy : t[k]}</button>)}
         </Drop>
-        <Tool icon={<Icon d={I.home} />} label={t.household} data-tool="household" onClick={household} />
-        <span className="relative"><Tool icon={<Icon d={I.flag} />} label={t.review} data-tool="review" aria-label={`${t.rTitle}: ${met}`} onClick={review} />{met > 0 && <span data-met className="absolute top-0 right-0 min-w-[16px] h-4 px-1 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center pointer-events-none">{met}</span>}</span>
+        </Group>}
+      </div>}
+      {!tiny && <div data-general className="ml-auto flex flex-wrap items-center">
+        {!tight && <Group label={t.mFile}>
+        <Tool bare={!named} icon={<Icon d={I.disk} />} label={t.save} data-tool="save" title={`${t.save} (Ctrl+S)`} onClick={save} />
+        <Tool bare={!named} icon={<Icon d={I.print} />} label={named ? t.printBtn : t.export} aria-label={t.export} data-tool="export" title={`${t.export} (Ctrl+P)`} onClick={print} />
+        <Tool bare={!named} icon={<Icon d={I.copy} />} label={named ? t.copyBtn : t.copy} aria-label={t.copy} data-tool="copy" title={`${t.copy} (Ctrl+C)`} onClick={copy} />
+        </Group>}
+        {!tight && <>
+      <Group label={t.mFindHl}>
+        <Drop k="find" menu={menu} setMenu={setMenu} wideBox button={(b) => <Tool bare={!named} icon={<Icon d={I.find} />} label={named ? t.findBtn : t.find} aria-label={t.find} title={`${t.find} (Ctrl+F)`} data-tool="find" {...b} />}><FindList t={t} lang={lang} doc={doc} lay={lay} onPick={(x) => { setMenu(''); find(x); }} /></Drop>
+        <Drop k="hl" menu={menu} setMenu={setMenu} wideBox button={(b) => <Tool bare={!named} down={named} icon={<Icon d={I.hl} />} label={t.hl} on={hl ? true : undefined} data-tool="hl" {...b} />}><HighlightList t={t} doc={doc} lay={lay} id={id} hl={hl} setHl={(v) => { setMenu(''); setHl(v); }} /></Drop>
+        <Tool bare={!named} icon={<Icon d={I.select} />} label={named ? t.selectBtn : t.select} aria-label={t.select} on={selecting ? true : undefined} data-tool="select" onClick={select} />
+        <Tool bare={!named} icon={<Icon d={I.note} />} label={t.note} on={noting ? true : undefined} data-tool="note" onClick={note} />
       </Group>
+        </>}
+      <Group label={t.homes}>
+        <Tool bare={tight} icon={<Icon d={I.home} />} label={t.household} data-tool="household" onClick={household} />
+        <span className="relative"><Tool bare={tight} icon={<Icon d={I.flag} />} label={t.review} data-tool="review" aria-label={`${t.rTitle}: ${met}`} onClick={review} />{met > 0 && <span data-met className="absolute top-0 right-0 min-w-[16px] h-4 px-1 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center pointer-events-none">{met}</span>}</span>
+      </Group>
+      </div>}
     </div>
   );
 }
@@ -1437,12 +1464,22 @@ function App() {
   const say = (text) => setToast({ text, k: Date.now() });
   useEffect(() => { if (!toast) return undefined; const id = setTimeout(() => setToast(null), 5000); return () => clearTimeout(id); }, [toast]);
   // One change = one undo step; typing in the same box (same tag) counts as one change
+  // Once an age is typed, brothers and sisters take their birth order, as part of the same undo step
+  const aged = useRef(null);
+  const settle = () => {
+    const id = aged.current, d = cloneDoc(live.current.doc), u = id && d.people[id] && parentsOf(d, id);
+    aged.current = null;
+    if (u && orderByAge(d, u)) { live.current = { ...live.current, doc: d }; setH(live.current); }
+  };
+  useEffect(() => { if (!aged.current) return undefined; const w = setTimeout(settle, 900); return () => clearTimeout(w); }, [h]);
   const act = (fn, tag, msg) => {
+    if (aged.current && !(tag && live.current.tag === tag)) settle();
     const cur = live.current, d = cloneDoc(cur.doc), r = fn(d);
     if (r === false) return false;
     const join = tag && cur.tag === tag;
     live.current = { past: join ? cur.past : [...cur.past.slice(-99), cur.doc], doc: d, next: [], tag: tag || null };
     setH(live.current);
+    aged.current = Object.keys(d.people).find((x) => cur.doc.people[x] && cur.doc.people[x].age !== d.people[x].age) || null;
     dirty.current = true;
     if (typeof r === 'string') setSel(r); else if (r === null) setSel(null);
     if (msg) say(msg);
@@ -1467,8 +1504,8 @@ function App() {
   // Draws the ancestors that two partners share; asks for the age of a partner added with them
   const onKin = (id, uid, kind, mine, theirs) => { let r; if (act((d) => { r = joinKin(d, id, uid, kind, mine, theirs); return r ? undefined : false; })) setFresh(r.added ? [r.added] : []); else say(t.kinBad); };
   const load = (d) => { act(() => {}); live.current = { ...live.current, doc: refit(d) }; setH(live.current); setLink(null); setHome(null); setGroup(null); setHl(null); setPlacing(false); };
-  const undo = () => { const c = live.current; if (c.past.length) { dirty.current = true; setToast(null); setLink(null); setHome(null); setH({ past: c.past.slice(0, -1), doc: c.past[c.past.length - 1], next: [c.doc, ...c.next], tag: null }); } };
-  const redo = () => { const c = live.current; if (c.next.length) { dirty.current = true; setLink(null); setHome(null); setH({ past: [...c.past, c.doc], doc: c.next[0], next: c.next.slice(1), tag: null }); } };
+  const undo = () => { aged.current = null; const c = live.current; if (c.past.length) { dirty.current = true; setToast(null); setLink(null); setHome(null); setH({ past: c.past.slice(0, -1), doc: c.past[c.past.length - 1], next: [c.doc, ...c.next], tag: null }); } };
+  const redo = () => { aged.current = null; const c = live.current; if (c.next.length) { dirty.current = true; setLink(null); setHome(null); setH({ past: [...c.past, c.doc], doc: c.next[0], next: c.next.slice(1), tag: null }); } };
   const setField = (id, k, v) => act((d) => { d.people[id][k] = v; if (k === 'status' && TRIANGLE[v]) d.people[id].count = 1; }, ['age', 'name', 'notes', 'eth', 'place', 'reason', 'job'].includes(k) ? `${id}.${k}` : null);
   const setUnion = (id, k, v) => act((d) => { d.unions[id][k] = v; });
 
@@ -1483,11 +1520,12 @@ function App() {
       // the letter itself, or its place on the keyboard when the layout is Thai
       const k = /^[a-z]$/i.test(e.key) ? e.key.toLowerCase() : /^Key[A-Z]$/.test(e.code || '') ? e.code[3].toLowerCase() : '';
       if ((e.ctrlKey || e.metaKey) && !e.altKey) {
-        const go = { s: saveFile, o: () => file.current.click(), p: () => setDlg('export'), f: () => { if (wide) setMenu('find'); else setDlg('find'); }, ...(typing || String(window.getSelection()) ? {} : { c: copyImage }), ...(typing ? {} : { a: pickAll, z: e.shiftKey ? redo : undo, y: redo }) }[k];
+        const go = { s: saveFile, o: () => file.current.click(), p: () => setDlg('export'), f: () => { if (document.querySelector('[data-tool=find]')) setMenu('find'); else setDlg('find'); }, ...(typing || String(window.getSelection()) ? {} : { c: copyImage }), ...(typing ? {} : { a: pickAll, z: e.shiftKey ? redo : undo, y: redo }) }[k];
         if (go) { e.preventDefault(); setMenu(''); if (!e.repeat || k === 'z' || k === 'y') go(); }
         return;
       }
       if (placing && e.key === 'Enter' && !/^(BUTTON|INPUT|TEXTAREA)$/.test(e.target.tagName)) { e.preventDefault(); view.current.note(); return; }
+      if (group && keys && k === 'x' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat) { const g = groupOf(doc, chosen, act); if (g.born.length) { e.preventDefault(); g.setAll('status', g.dead ? 'alive' : 'dead', g.born); } return; }
       if (typing || e.ctrlKey || e.metaKey || e.altKey || e.repeat || busy) return;
       if (e.key === 'F2') { e.preventDefault(); setMenu(''); if (picked) view.current.edit(picked); else say(t.pickFirst); return; }
       if (e.key === '?') { e.preventDefault(); setMenu(''); setDlg('keys'); return; }
@@ -1567,8 +1605,8 @@ function App() {
   const menus = !wide ? NONE : [
     ['file', t.mFile, [['newF', I.file, t.newF, () => setDlg('new')], ['open', I.open, t.open, () => file.current.click(), { hint: 'Ctrl+O' }], ['save', I.disk, t.save, saveFile, { hint: 'Ctrl+S' }], [], ['details', I.edit, t.details, () => setDlg('details')], ['export', I.print, t.export, () => setDlg('export'), { hint: 'Ctrl+P' }]]],
     ['home', t.mHome, [...FONTS.map((f) => ['font-' + (f || 'plain'), '', <span className="text-sm font-normal" style={{ fontFamily: FACE[f] }}>{t.fonts[f]}</span>, () => setLook(act, 'font', f), { on: doc.look.font === f }]), [], ['look', I.edit, t.look, () => setDlg('look')], ['note', I.note, t.note, putNote]]],
-    ['edit', t.mEdit, [['undo', I.undo, t.undo, undo, { hint: 'Ctrl+Z', disabled: !h.past.length }], ['redo', I.redo, t.redo, redo, { hint: 'Ctrl+Y', disabled: !h.next.length }], [], ['find', I.find, t.find, () => setMenu('find'), { hint: 'Ctrl+F' }], ['copy', I.copy, t.copy, copyImage, { hint: 'Ctrl+C' }], ['select', I.select, t.select, pickGroup], ['selAll', '', t.selAll, pickAll, { hint: 'Ctrl+A' }], [], ['clear', I.x, t.clear, () => act((d) => { clearPerson(d, picked); }), { disabled: !picked }], ['del', I.trash, goneN > 1 ? t.delMore(goneN) : t.del, () => act((d) => { removePerson(d, picked); return null; }, null, t.removed(goneN)), { disabled: !goneN }]]],
-    ['view', t.mView, [['zoomIn', I.plus, t.zoomIn, () => view.current.zoom(1.25)], ['zoomOut', I.minus, t.zoomOut, () => view.current.zoom(0.8)], ['fit', I.fit, t.fit, () => view.current.fitAll()], ['hl', I.hl, t.hl, () => setMenu('hl')], [], ['names', '', t.showNames, () => setShowNames(!showNames), { on: showNames }], ['rel', '', t.showRel, flag('ped-show-rel', setShowRel, showRel), { on: showRel }], ['short', '', t.shortDx, flag('ped-short', setShort, short), { on: short }]]],
+    ['edit', t.mEdit, [['undo', I.undo, t.undo, undo, { hint: 'Ctrl+Z', disabled: !h.past.length }], ['redo', I.redo, t.redo, redo, { hint: 'Ctrl+Y', disabled: !h.next.length }], [], ['find', I.find, t.find, () => (document.querySelector('[data-tool=find]') ? setMenu('find') : setDlg('find')), { hint: 'Ctrl+F' }], ['copy', I.copy, t.copy, copyImage, { hint: 'Ctrl+C' }], ['select', I.select, t.select, pickGroup], ['selAll', '', t.selAll, pickAll, { hint: 'Ctrl+A' }], [], ['clear', I.x, t.clear, () => act((d) => { clearPerson(d, picked); }), { disabled: !picked }], ['del', I.trash, goneN > 1 ? t.delMore(goneN) : t.del, () => act((d) => { removePerson(d, picked); return null; }, null, t.removed(goneN)), { disabled: !goneN }]]],
+    ['view', t.mView, [['zoomIn', I.plus, t.zoomIn, () => view.current.zoom(1.25)], ['zoomOut', I.minus, t.zoomOut, () => view.current.zoom(0.8)], ['fit', I.fit, t.fit, () => view.current.fitAll()], ['hl', I.hl, t.hl, () => (document.querySelector('[data-tool=hl]') ? setMenu('hl') : setDlg('hl'))], ['household', I.home, t.household, () => editHome(null)], ['review', I.flag, t.review, () => setDlg('review')], [], ['names', '', t.showNames, () => setShowNames(!showNames), { on: showNames }], ['rel', '', t.showRel, flag('ped-show-rel', setShowRel, showRel), { on: showRel }], ['short', '', t.shortDx, flag('ped-short', setShort, short), { on: short }]]],
     ['help', t.mHelp, [['guide', I.info, t.guide, () => setDlg('guide')], ['keys', I.edit, t.keysT, () => setDlg('keys'), { hint: '?' }], ['key', I.menu, t.key, () => setDlg('key')], ['example', I.image, t.example, () => setDlg('examples')]]],
   ];
   const files = [['newF', I.file, () => setDlg('new')], ['open', I.open, () => file.current.click()], ['save', I.save, saveFile], ['details', I.edit, () => setDlg('details')], ['look', I.image, () => setDlg('look')], ['find', I.find, () => setDlg('find')], ['hl', I.hl, () => setDlg('hl')], ['copy', I.copy, copyImage], ['note', I.note, putNote], ['select', I.select, pickGroup]];
@@ -1591,7 +1629,7 @@ function App() {
           </div>
         </header>
         <input ref={file} type="file" accept=".json,application/json" className="hidden" onChange={openFile} aria-hidden="true" tabIndex={-1} />
-        {wide ? <div className="pt-2"><Ribbon t={t} doc={doc} lay={lay} onKin={onKin} startLink={() => setLink({ from: picked })} save={saveFile} keys={keys} lang={lang} find={(x) => { if (busy && !placing) pick(x); else { setPlacing(false); setSel(x); } }} hl={lit ? hl : null} setHl={setHl} copy={copyImage} note={putNote} noting={placing} select={pickGroup} selecting={!!group} id={busy ? null : picked} act={act} grow={grow} setField={setField} startTie={(type) => setLink({ from: picked, type })} onHealth={(x, other) => { setSel(x); setTab('health'); if (other) setTimeout(() => { const e = document.querySelector('[data-cond]'); if (e) e.focus(); }, 60); }} household={() => editHome(null)} review={() => setDlg('review')} met={met} print={() => setDlg('export')} undo={h.past.length ? undo : null} redo={h.next.length ? redo : null} menu={menu} setMenu={setMenu} dark={dark} /></div> :
+        {wide ? <div className="pt-2"><Ribbon t={t} doc={doc} lay={lay} onKin={onKin} startLink={() => setLink({ from: picked })} save={saveFile} keys={keys} lang={lang} find={(x) => { if (busy && !placing) pick(x); else { setPlacing(false); setSel(x); } }} hl={lit ? hl : null} setHl={setHl} copy={copyImage} note={putNote} noting={placing} select={pickGroup} selecting={!!group} id={group ? null : picked} ids={group ? chosen : null} wait={busy && !group} act={act} grow={grow} setField={setField} startTie={(type) => setLink({ from: picked, type })} onHealth={(x, other) => { setSel(x); setTab('health'); if (other) setTimeout(() => { const e = document.querySelector('[data-cond]'); if (e) e.focus(); }, 60); }} household={() => editHome(null)} review={() => setDlg('review')} met={met} print={() => setDlg('export')} undo={h.past.length ? undo : null} redo={h.next.length ? redo : null} menu={menu} setMenu={setMenu} dark={dark} /></div> :
         <div className="flex items-center gap-1 md:gap-1.5 px-3 py-2" role="toolbar" aria-label={t.title}>
           <span data-menu-box className="relative flex-1 min-w-0 md:hidden">
             {tool('menu', I.menu, () => setMenu(menu ? '' : 'phone'), { 'aria-expanded': !!menu, 'aria-haspopup': 'true' })}

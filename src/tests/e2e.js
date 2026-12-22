@@ -242,12 +242,18 @@ window.__pedigreeTests = async () => {
     { const g = buildRudeus(), by = (n) => Object.keys(g.people).find((x) => g.people[x].name === n), us = unionsOf(g, 'p1');
       ok('Rudeus: valid, three partners, Eris a second cousin (F = 1/64)', !throws(() => parseDoc(JSON.stringify(g))) && !check(g) && us.length === 3 && kinCoef(g, 'p1', by('Eris')) === 1 / 64 && !kinship(g, 'p1', by('Roxy')), [check(g), kinCoef(g, 'p1', by('Eris'))].join());
       const au = unionsOf(g, by('Aisha'))[0]; ok('Ars and Aisha: half aunt and nephew, F = 9/128', kinName(g, au, TEXT.en) === 'half aunt and nephew' && kinCoef(g, au.a, au.b) === 9 / 128, `${kinName(g, au, TEXT.en)} ${kinCoef(g, au.a, au.b)}`);
+      { const l = lay(g), x = (n) => l.pos[by(n)].x; ok('Rudeus: siblings in birth order', x('Rudeus') < x('Norn') && x('Ars') < x('Christina') && x('Lara') < x('Lily') && x('Lucie') < x('Sieghart')); }
       ok('Aisha is a half-sister', sharedCount(g, 'p1', by('Aisha')) === 1 && sharedCount(g, 'p1', by('Norn')) === 2); }
     for (const [n, g] of [['Rudeus', buildRudeus()], ...[3, 4, 5].map((k) => { const d = newDoc('M'); for (let i = 0; i < k; i++) { const q = addPartner(d, 'p1'), u = unionsOf(d, 'p1').slice(-1)[0]; u.children.push(mkPerson(d, 'M'), mkPerson(d, 'F')); if (!q) break; } return [`${k} partners`, d]; })]) {
       const l = layout(g, {}), xs = {}; let same = '';
       Object.values(g.unions).filter((u) => u.children.length).forEach((u) => { const q = l.pos[u.a], w = l.pos[u.b], v = (q.x + w.x) / 2 + l.geo[u.id].dx; (xs[q.gen] = xs[q.gen] || []).forEach((z) => { if (Math.abs(z - v) < 8) same += `${u.id} `; }); xs[q.gen].push(v); });
       ok(`${n}: each couple has its own line to the children`, !same, same);
     }
+    { const d = buildFamily({ sex: 'F', brothers: 1, sisters: 1, sons: 0, daughters: 0, grandparents: true, pUncles: 1, pAunts: 0, mUncles: 0, mAunts: 1 }), u = parentsOf(d, 'p1'), pu = parentsOf(d, fatherMother(d, u)[0]), f = fatherMother(d, u)[0], unc = pu.children.find((x) => x !== f), at = (x) => layout(d, {}).pos[x].x;
+      d.people[f].age = '60'; d.people[unc].age = '50'; orderByAge(d, pu); ok('an uncle younger than the father stands on his right', at(f) < at(unc) && !check(d));
+      d.people[unc].age = '70'; ok('new ages change the order', orderByAge(d, pu) && at(unc) < at(f) && !orderByAge(d, pu));
+      d.people[unc].status = 'dead'; d.people[unc].age = '20'; ok('age at death does not', !orderByAge(d, pu));
+      moveSibling(d, unc, 1); ok('order set by hand is kept in the file', parseDoc(JSON.stringify(d)).unions[pu.id].ordered && at(f) < at(unc)); }
     { const g = buildOedipus(), u = Object.values(g.unions)[1];
       ok('Oedipus: valid, mother and son, F = 1/4', !throws(() => parseDoc(JSON.stringify(g))) && !check(g) && kinName(g, u, TEXT.en) === 'mother and son' && kinCoef(g, u.a, u.b) === 1 / 4, [check(g), kinCoef(g, u.a, u.b)].join()); }
     { const g = buildExample(), ids = Object.keys(g.people), l0 = layout(g, {});
@@ -335,6 +341,8 @@ window.__pedigreeTests = async () => {
   let seed = 7; const kinds = Object.keys(KIN);
   const rnd = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % n; };
   const bad = {}; let slow = 0;
+  // left to right in birth order wherever it is known
+  const inOrder = (d) => { const l = lay(d); return Object.values(d.unions).every((u) => u.children.every((a, i) => u.children.slice(i + 1).every((b) => l.pos[a].gen !== l.pos[b].gen || !orderKnown(d, u, a, b) || (d.people[a].twin && d.people[a].twin === d.people[b].twin) || l.pos[a].x < l.pos[b].x))); };
   for (let k = 0; k < 120; k++) {
     const f = newDoc(rnd(2) ? 'M' : 'F');
     for (let i = 0; i < 6 + rnd(22); i++) {
@@ -345,6 +353,7 @@ window.__pedigreeTests = async () => {
     const t0 = performance.now(), r = check(f);
     slow = Math.max(slow, performance.now() - t0);
     if (r) bad[r] = (bad[r] || 0) + 1;
+    { const c = cloneDoc(f); Object.values(c.people).forEach((p, i) => { p.nudge = 0; p.age = (i * 7 + k) % 3 ? String(5 + ((i * 37 + k * 11) % 80)) : ''; }); Object.values(c.unions).forEach((u, i) => { orderByAge(c, u); u.ordered = (i + k) % 4 === 0; }); const w = check(c); if (w) bad['ages: ' + w] = 1; if (!inOrder(c)) bad.birthOrder = (bad.birthOrder || 0) + 1; }
     // households picked at random: members inside, everyone else outside
     const all0 = Object.keys(f.people);
     if (k % 3 === 0) {
@@ -430,6 +439,21 @@ window.__pedigreeTests = async () => {
     $('[data-tool=dx]').click(); $('[data-tool=undo]').click(); await tick(); $('[data-tool=undo]').click(); await tick();
     $('[data-menu-bar=edit]').click(); await tick(); $('[data-menu-item=undo]').click(); await tick();
     ok('Edit menu undoes and closes', !$('[data-menu]')); $('[data-tool=redo]').click(); await tick();
+    {
+      const el = (x) => $(`.canvas [data-person="${x}"]`), me = $('.person.sel').getAttribute('data-person'), other = all('.canvas [data-person]').map((x) => x.getAttribute('data-person')).find((x) => x !== me);
+      ok('general tools and person tools', $('[data-rib=dead]') && $('[data-tool=save]'));
+      const enter = async (x) => { el(x).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await tick(); };
+      $('[data-tool=select]').click(); await tick(); await enter(other);
+      if ($('[data-group]')) {
+        const dm = () => all('.canvas .person.sel').filter((x) => x.getAttribute('aria-label').includes('Diabetes')).length;
+        ok('toolbar counts the group', $('[data-who]').textContent.startsWith('2') && !$('[data-tool=tie]'));
+        $('[data-tool=dx]').click(); await tick(); $('.menu [data-rib-dx=dm]').click(); await tick(); ok('toolbar marks a condition for the whole group', dm() === 2);
+        $('[data-tool=undo]').click(); await tick(); ok('one undo takes it back for everyone', dm() === 0);
+        $('[data-group] [aria-label=Close]').click(); await tick();
+      } else ok('Select makes a group', false);
+      ok('no one chosen: person tools are away', !$('[data-person-tools]') && $('[data-tool=find]').textContent.includes('Find'));
+      await enter(me);
+    }
     $('[data-tool=tie]').click(); await tick(); $('[data-rib-tie=close]').click(); await tick();
     ok('while a line is being drawn the person tools wait', $('[data-tool=sib]').disabled && $('.canvas.linking'));
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await tick();
