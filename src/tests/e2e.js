@@ -368,6 +368,24 @@ window.__pedigreeTests = async () => {
   ok('120 random families keep every layout rule', !Object.keys(bad).length, JSON.stringify(bad));
   ok('layout is quick', slow < 400, slow);
 
+  {
+    const rd = (x, d = newDoc('F')) => readEntry(x, d), dx = (e) => e.dx.map((q) => `${q.code || q.name}:${q.car ? 'car' : q.onset}`).join(), is = (x, want, d) => { const e = rd(x, d), got = e.err ? `!${e.err}` : `${e.rel.k}${e.rel.side ?? ''}${e.rel.sex || ''}|${e.dead ? 'd' : ''}${e.age}|${dx(e)}|${e.left.join('/')}`; ok(`quick entry reads: ${x}`, got === want, got); };
+    is('mother 61 breast 48', 'parent1F|61|breast:48|'); is('Mum 61, breast ca 48, DM', 'parent1F|61|breast:48,dm:|'); is('father d 72 mi 60', 'parent0M|d72|chd:60|');
+    is('father died of stroke 70', 'parent0M|d70|stroke:|'); is('dad died at 66, colon cancer 60', 'parent0M|d66|bowel:60|'); is('mgm d. 66 ovarian 64', 'gparent1F|d66|ovary:64|');
+    is('maternal aunt 58 ovarian cancer 55', 'psib1F|58|ovary:55|'); is("mother's brother 60", 'psib1M|60||'); is('uncle paternal 70 htn dm50', 'psib0M|70|htn:,dm:50|'); is('aunt 50', '!side');
+    is('sister 34 no breast cancer', 'sib F|34||no breast cancer'.replace(' ', '')); is('sister 34 no diabetes or htn, asthma', 'sibF|34|asthma:|no diabetes or htn'); is('brother possible thalassemia', 'sibM|||possible thalassemia');
+    is('brother 41y carrier thalassemia', 'sibM|41|thal:car|'); is('son 3mo', 'childM|3 mo||'); is('son 10 thal carrier', 'childM|10|thal:car|'); is('daughter 7 lupus 5', 'childF|7|lupus:5|');
+    is('mother 1950', '!word'); is('cousin 40', '!start'); is('brother in law 40', '!start'); is('mother 61 father 65', '!word'); is('mother 61 48', '!word'); is("wife's father 60", '!start'); is('mother-in-law 60', '!start'); is('mother brca1 61', 'parent1F|61||');
+    is('แม่ 61 มะเร็งเต้านม 48', 'parent1F|61|breast:48|'); is('แม่อายุ61ปีเป็นเบาหวานตอนอายุ50', 'parent1F|61|dm:50|'); is('พ่อเสียชีวิต 72 เบาหวาน 55', 'parent0M|d72|dm:55|'); is('ป้าฝ่ายแม่ ๕๘ มะเร็งรังไข่', 'psib1F|58|ovary:|'); is('ตา 80', 'gparent1M|80||'); is('ยาย ตาย 80', 'gparent1F|d80||'); is('ลุง 60', '!side'); is('น้องชาย 20 ไม่เป็นเบาหวาน', 'sibM|20||ไม่เป็น เบาหวาน');
+    const d = buildFamily({ sex: 'F', brothers: 1, sisters: 0, sons: 0, daughters: 0, grandparents: true, pUncles: 0, pAunts: 0, mUncles: 0, mAunts: 0 }), n0 = Object.keys(d.people).length, put = (x) => readEntries(x, d).map((e) => putEntry(d, e));
+    d.people.p1.age = '38';
+    const [m, b, a, b2] = put('mother 61 breast 48; brother 41; maternal aunt 58 ovary 55; brother 30');
+    ok('quick entry fills in who is drawn and adds the others', !m.made && !b.made && a.made && b2.made && Object.keys(d.people).length === n0 + 2 && d.people[m.id].aff[d.conditions[0].id] === '48' && !check(d), [m.made, b.made, a.made, b2.made]);
+    ok('quick entry keeps birth order', parentsOf(d, 'p1').children.join() === [b.id, 'p1', b2.id].join());
+    ok('quick entry puts an elder sister first', (() => { const q = put('older sister')[0].id, u = parentsOf(d, 'p1'); return u.children.indexOf(q) < u.children.indexOf('p1'); })());
+    ok('quick entry works from one person', (() => { const q = newDoc('F'); readEntries('mgf d 80; husband 40; son 10; paternal half brother 20', q).forEach((e) => putEntry(q, e)); return !check(q) && Object.values(q.people).length === 9; })());
+  }
+
   const keys = (o) => (o && typeof o === 'object' ? Object.keys(o).map((k) => k + ':' + keys(o[k])).join() : typeof o);
   ok('EN and TH have the same strings', keys(TEXT.en) === keys(TEXT.th));
   ok('Thai text wraps', wrapText('มะเร็งเต้านมและมะเร็งรังไข่ในครอบครัว').length > 1);
@@ -496,14 +514,15 @@ window.__pedigreeTests = async () => {
     ok('Partner menu draws a cousin and closes', n() > was + 1 && !$('[data-menu]') && $('[data-f]')); $('[data-tool=undo]').click(); await tick();
     $('[data-tab=fam]').click(); await tick();
   }
-  $('[data-tie-type=conflict]').click(); await tick();
+  const tie = async (k) => { $('[data-tool=tie]').click(); await tick(); $(`[data-rib-tie=${k}]`).click(); await tick(); };
+  await tie('conflict');
   const other = all('[data-person]').find((x) => !x.classList.contains('sel'));
   other.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await tick();
   ok('relationship added from the panel', $('[data-tie-row]') && $('.canvas [data-tie=conflict]') && $('#sheet').textContent.includes('Conflict'));
   for (const k of TIES) {
     all('[data-person]').find((x) => x.classList.contains('sel')) || all('[data-person]')[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await tick();
     const who = all('[data-person]').filter((x) => !x.classList.contains('sel'))[TIES.indexOf(k) + 1];
-    $(`[data-tie-type=${k}]`).click(); await tick();
+    await tie(k);
     who.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await tick(); await tick();
     ok(`adding "${k}" on screen`, $(`.canvas [data-tie=${k}]`));
     if (!$('.canvas')) return out;
@@ -525,5 +544,20 @@ window.__pedigreeTests = async () => {
   ok('print preview shows the full record first', $('[data-preview]').textContent.includes('Home 1') && $('#sheet').textContent.includes('Home 1'));
   [...$('[role=dialog]').querySelectorAll('button')].find((x) => x.textContent === 'Shareable').click(); await tick();
   ok('shareable version is what gets printed', !$('[data-preview]').textContent.includes('Home 1') && !$('#sheet').textContent.includes('Home 1') && !$('#sheet [data-tie]'));
+  await new Promise((x) => setTimeout(x, 0)); $('[role=dialog] [aria-label=Close]').click(); await new Promise((x) => setTimeout(x, 300));
+  {
+    ok('unsaved changes show a dot', $('[data-unsaved]') && $('[data-save-state]').textContent.includes('Not saved'));
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: '/', code: 'Slash', bubbles: true, cancelable: true })); await tick();
+    const people0 = () => { const m = $('.canvas [data-person=p1]').getAttribute('aria-label'); return /\d+\s*y/.test(m); };
+    const box = () => $('[data-entry] input'), n = all('.canvas [data-person]').length;
+    ok('/ opens quick entry with the cursor in it', box() && document.activeElement === box());
+    type(box(), 'aunt 58 ovary 55'); await tick(); ok('an aunt needs a side', $('[data-entry-add]').disabled && $('[data-entry-side="1"]')); $('[data-entry-side="1"]').click(); await tick();
+    ok('choosing the side completes the line', box().value === 'maternal aunt 58 ovary 55' && !$('[data-entry-add]').disabled && $('[data-entry-read]').textContent.includes('Ovarian cancer 55'), box().value);
+    { const v = box().value; type(box(), 'patient 99'); await tick(); ok('quick entry says when it changes a recorded age', $('[data-entry-read]').textContent.includes('to 99') || !people0()); type(box(), v); await tick(); }
+    $('[data-entry]').requestSubmit(); await tick(); ok('Enter adds the relative and clears the line', box().value === '' && all('.canvas [data-person]').length === n + 1 && $('[data-bar]').textContent.includes('Added'));
+    $('[data-tool=undo]').click(); await tick(); ok('one undo takes the entry back', all('.canvas [data-person]').length === n);
+    const mk = URL.createObjectURL; URL.createObjectURL = () => mk.call(URL, new Blob([])); $('[data-tool=save]') ? $('[data-tool=save]').click() : window.dispatchEvent(new KeyboardEvent('keydown', { key: 's', ctrlKey: true, bubbles: true })); await tick(); URL.createObjectURL = mk;
+    ok('saving takes the dot away', !$('[data-unsaved]') && $('[data-save-state]').textContent.includes('Saved to file'));
+  }
   return out;
 };
