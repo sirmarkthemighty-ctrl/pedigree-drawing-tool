@@ -355,7 +355,8 @@ window.__pedigreeTests = async () => {
   {
     const n = () => all('.canvas [data-person]').length, was = n();
     ok('computer: one toolbar and a menu bar', all('[role=toolbar]').length === 1 && all('[data-menu-bar]').length === 4);
-    $('[data-rib=sister]').click(); await tick();
+    ok('toolbar names the selected person', /^[IVX]+-\d+/.test($('[data-who]').textContent));
+    $('[data-tool=sib]').click(); await tick(); $('[data-rib=sister]').click(); await tick();
     ok('toolbar adds a relative of the selected person', n() === was + 1 && $('[data-quick-age]'));
     $('[data-tool=undo]').click(); await tick();
     $('[data-tool=dx]').click(); await tick(); $('[data-rib-dx=dm]').click(); await tick();
@@ -366,9 +367,33 @@ window.__pedigreeTests = async () => {
     $('[data-menu-bar=edit]').click(); await tick(); $('[data-menu-item=undo]').click(); await tick();
     ok('Edit menu undoes and closes', !$('[data-menu]')); $('[data-tool=redo]').click(); await tick();
     $('[data-tool=tie]').click(); await tick(); $('[data-rib-tie=close]').click(); await tick();
-    ok('while a line is being drawn the person tools wait', $('[data-rib=sister]').disabled && $('.canvas.linking'));
+    ok('while a line is being drawn the person tools wait', $('[data-tool=sib]').disabled && $('.canvas.linking'));
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await tick();
-    ok('Escape goes back to the person', !$('[data-rib=sister]').disabled && n() === was);
+    ok('Escape goes back to the person', !$('[data-tool=sib]').disabled && n() === was);
+    const press = async (o) => { const e = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...o }); (o.on || window).dispatchEvent(e); await tick(); return e.defaultPrevented; };
+    for (const [key, code] of [['b', 'KeyB'], ['ห', 'KeyS'], ['N', 'KeyN'], ['d', 'KeyD'], ['g', 'KeyG'], ['t', 'KeyT']]) {
+      const stopped = await press({ key, code });
+      ok(`key ${code} adds a relative, also on a Thai keyboard`, stopped && n() > was);
+      ok(`key ${code}: letters typed in the age box do not add people`, await (async () => { const m = n(); await press({ key: 'b', code: 'KeyB', on: $('[data-quick-age]') }); return n() === m; })());
+      while (n() > was) { $('[data-tool=undo]').click(); await tick(); }
+    }
+    await press({ key: 'x', code: 'KeyX' }); ok('key X marks deceased', $('[data-rib=dead]').getAttribute('aria-pressed') === 'true'); await press({ key: 'z', ctrlKey: true });
+    ok('Ctrl+Z undoes', $('[data-rib=dead]').getAttribute('aria-pressed') === 'false');
+    ok('Ctrl+P opens Print / image', (await press({ key: 'p', ctrlKey: true })) && $('[data-export=png]')); await press({ key: 'Escape', on: $('[data-export=png]') }); await new Promise((x) => setTimeout(x, 300));
+    { const mk = URL.createObjectURL; let saved = 0; URL.createObjectURL = (b) => { saved++; return mk.call(URL, new Blob([])); }; await press({ key: 's', ctrlKey: true, on: $('.canvas') }); URL.createObjectURL = mk; ok('Ctrl+S saves the file', saved === 1); }
+    {
+      const id = $('.person.sel').getAttribute('data-person'), set = (e, v) => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(e, v); e.dispatchEvent(new Event('input', { bubbles: true })); };
+      ok('texts on the drawing say what they show', $(`[data-text="id|${id}"]`) && !document.querySelector('#sheet [data-text]'));
+      await press({ key: 'F2' }); const e = $('[data-text-edit] input'); ok('F2 edits the text on the drawing', !!e); set(e, 'Zed'); await tick(); $('[data-text-edit]').requestSubmit(); await tick();
+      ok('edited text is drawn', $(`[data-text="name|${id}"]`).textContent === 'Zed' && !$('[data-text-edit]'));
+      await press({ key: 'F2' }); set($('[data-text-edit] input'), 'No'); await tick(); await press({ key: 'Escape', on: $('[data-text-edit] input') });
+      ok('Escape leaves the text', $(`[data-text="name|${id}"]`).textContent === 'Zed'); $('[data-tool=undo]').click(); await tick(); ok('the edit is one undo step', !$(`[data-text="name|${id}"]`));
+    }
+    await press({ key: '?' }); ok('? lists the shortcuts', $('[data-keys-on]')); $('[data-keys-on]').click(); await tick(); await press({ key: 'Escape', on: $('[data-keys-on]') }); await new Promise((x) => setTimeout(x, 300));
+    await press({ key: 'b', code: 'KeyB' }); ok('letter keys can be switched off', n() === was);
+    await press({ key: '?' }); $('[data-keys-on]').click(); await tick(); await press({ key: 'Escape', on: $('[data-keys-on]') }); await new Promise((x) => setTimeout(x, 300));
+    $('[data-tab=fam]').click(); $('[data-tool=partner]').click(); await tick(); $('[data-menu] [data-kin-draw]').click(); await tick();
+    ok('Partner menu draws a cousin and closes', n() > was + 1 && !$('[data-menu]') && $('[data-f]')); $('[data-tool=undo]').click(); await tick();
     $('[data-tab=fam]').click(); await tick();
   }
   $('[data-tie-type=conflict]').click(); await tick();

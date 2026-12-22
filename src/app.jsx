@@ -6,7 +6,7 @@ const I = {
   check: 'M5 12l5 5L20 7', down: 'M6 9l6 6 6-6', menu: 'M4 6h16|M4 12h16|M4 18h16', undo: 'M3 7v6h6|M3 13a9 9 0 1 0 3-7.7L3 8', redo: 'M21 7v6h-6|M21 13a9 9 0 1 1-3-7.7L21 8',
   plus: 'M12 5v14|M5 12h14', minus: 'M5 12h14', fit: 'M8 3H5a2 2 0 0 0-2 2v3|M21 8V5a2 2 0 0 0-2-2h-3|M3 16v3a2 2 0 0 0 2 2h3|M16 21h3a2 2 0 0 0 2-2v-3',
   x: 'M18 6 6 18|M6 6l12 12', open: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
-  save: 'M12 3v12|M7 10l5 5 5-5|M5 21h14', image: 'M3 5h18v14H3z|M3 16l5-5 4 4 3-3 6 6', print: 'M6 9V3h12v6|M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2|M6 14h12v7H6z',
+  disk: 'M5 3h11l4 4v14H4V4a1 1 0 0 1 1-1z|M8 3v5h7V3|M8 21v-7h8v7', save: 'M12 3v12|M7 10l5 5 5-5|M5 21h14', image: 'M3 5h18v14H3z|M3 16l5-5 4 4 3-3 6 6', print: 'M6 9V3h12v6|M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2|M6 14h12v7H6z',
   info: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20|M12 16v-4|M12 8h.01', edit: 'M12 20h9|M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z', file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z|M14 2v6h6',
   sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8|M12 2v2|M12 20v2|M4.9 4.9l1.4 1.4|M17.7 17.7l1.4 1.4|M2 12h2|M20 12h2|M6.3 17.7l-1.4 1.4|M19.1 4.9l-1.4 1.4', moon: 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z',
   flag: 'M5 21V4|M5 4h13l-3 4.5L18 13H5', tidy: 'M4 5h16|M4 19h16|M8 9v6|M12 9v6|M16 9v6', swap: 'M7 4L3 8l4 4|M3 8h14|M17 12l4 4-4 4|M21 16H7',
@@ -66,6 +66,8 @@ const TEXT = {
     dxAt: 'dx', yr: 'y', dAt: 'd.',
     tabs: { fam: 'Family', health: 'Health', more: 'More' }, menu: 'Menu', next: 'Next', nextP: 'Next person', prevP: 'Previous person', added: 'Added', plus: { parents: 'Add parents', partner: 'Add partner', sib: 'Add brother or sister', child: 'Add child' }, shortDx: 'Short disease names on the drawing (e.g. DM 50)', dxK: 'Diagnosed (number = age at diagnosis)',
     mFile: 'File', mEdit: 'Edit', mView: 'View', mHelp: 'Help', pickFirst: 'Select a person first', dxBtn: 'Condition', tieBtn: 'Relationship', otherDx: 'Another condition…', dxOf: 'Tap to mark or unmark', lineTo: 'Then tap the other person',
+    editText: 'Edit text', autoText: 'Leave empty to use the automatic text.', condName: 'Condition',
+    sibBtn: 'Sibling', childBtn: 'Child', selNow: 'Selected', selNone: 'No one', partnerNew: 'New partner', partnerMore: 'Partner options', keysT: 'Keyboard shortcuts', keysNote: 'Letter keys act on the selected person and wait while you type in a box.', keysOn: 'Use letter keys', keysMenu: 'Show this list',
     kinQ: 'Partner is a relative', kinIs: "The partner is this person's", kinT: { c1: '1st cousin', c2: '2nd cousin', cc: "1st cousin's child", pc: "Parent's 1st cousin", ua: 'Uncle or aunt', nn: 'Niece or nephew', other: 'Other' }, kinMine: 'Related through this person’s', kinTheirs: 'Related through the partner’s', father: 'Father', mother: 'Mother', kinDraw: 'Draw the shared ancestors', kinHint: 'Shared ancestors are added to the drawing. Check that the lines match the history.', kinBad: 'These families cannot be joined this way, because their earlier generations are already drawn or a donor or adoption breaks the blood line', kinOr: 'If the relative is already on the drawing:', half: (x) => `half ${x}`, dbl: (x) => `double ${x}`, fCoef: 'Inbreeding coefficient (F) of their children', fNote: 'Estimate from the relatives drawn. Relatedness that is not drawn is not counted.',
     crash: 'Something went wrong', crashDo: 'Your drawing is kept in this tab. Reload to continue; the last change may be missing.', reload: 'Reload', legend: 'Legend', export: 'Print / image', review: 'Criteria', guide: 'Short guide', example: 'See an example', exampleT: 'Made-up family', version: 'Version', full: 'Full record', shareable: 'Shareable',
     shareHides: 'Leaves out names, notes, residence, ethnicity, sex at birth, occupation, smoking, alcohol, caregiver, reasons and years, relationship lines, households and the sheet heading. Ages from 90 are shown as 90+.', shareWarn: 'This is not full anonymisation: a family can still be recognised from its shape, ages or a rare disease. Check the preview first.', fullWarn: 'Includes everything entered, such as names, abuse and conflict.', paper: 'Paper', onePage: 'One page', manyPages: (n) => `${n} pages, larger`, pageOf: (a, b, r, c) => `Page ${a} of ${b} (row ${r}, column ${c})`, preview: 'Preview',
@@ -78,7 +80,7 @@ const TEXT = {
     rule: { fhs: 'Hereditary breast cancer (FHS-7)', lynch: 'Lynch syndrome (Amsterdam II)', heart: 'Early heart disease in the family' },
     ruleDo: { fhs: 'One positive answer is enough to consider referral for genetic risk assessment. Tested in women in primary care in Brazil.', lynch: 'Three or more relatives with a Lynch-related cancer, one a first-degree relative of the other two, over two generations, one diagnosed before 50. Exclude familial adenomatous polyposis and confirm by pathology. Consider genetics referral.', heart: 'First-degree relative affected before 55 (male) or 65 (female). A risk-enhancing factor when estimating cardiovascular risk. Only coronary heart disease is checked.' },
     fhsQ: { 1: 'First-degree relative with breast or ovarian cancer', 3: 'Man with breast cancer', 4: 'Woman with both breast and ovarian cancer', 5: 'Woman with breast cancer before 50', 6: 'Two or more relatives with breast or ovarian cancer', 7: 'Two or more relatives with breast or colorectal cancer' },
-    steps: [['Start', 'Enter the family size in New. Parents and grandparents are drawn for you.'], ['Add people', 'Tap a person, then a + beside them, or choose a relative (toolbar on a computer, Family tab on a phone). Type the age straight away.'], ['Partner is a relative', 'Under Family, open Partner is a relative and choose how. The shared ancestors are drawn, and the inbreeding coefficient (F) is estimated.'], ['Record illness', 'Open Health, choose a condition and type the age at diagnosis. Next person moves on.'], ['Edit a line', 'Tap a partner line, a relationship line or the edge of a household.'], ['Move someone', 'Tap a person, then drag them sideways. Use two fingers to zoom.'], ['Keep it', 'Press Save to keep a file. Use Print / image to share, and choose Shareable to hide private details.']],
+    steps: [['Start', 'Enter the family size in New. Parents and grandparents are drawn for you.'], ['Add people', 'Tap a person, then a + beside them, or choose a relative (toolbar on a computer, Family tab on a phone). Type the age straight away.'], ['Partner is a relative', 'Open the arrow beside Partner on the toolbar (Family tab on a phone) and choose how. The shared ancestors are drawn, and the inbreeding coefficient (F) is estimated.'], ['Record illness', 'Open Health, choose a condition and type the age at diagnosis. Next person moves on.'], ['Edit text on the drawing', 'Click a number, name, age, diagnosis or note and type. On a phone, tap the person first, then the text.'], ['Edit a line', 'Tap a partner line, a relationship line or the edge of a household.'], ['Move someone', 'Tap a person, then drag them sideways. Use two fingers to zoom.'], ['Keep it', 'Press Save to keep a file. Use Print / image to share, and choose Shareable to hide private details.']],
   },
   th: {
     title: 'พงศาวลี', newF: 'สร้างใหม่', open: 'เปิด', save: 'บันทึก', image: 'รูปภาพ', print: 'พิมพ์', details: 'รายละเอียด', key: 'สัญลักษณ์', undo: 'เลิกทำ', redo: 'ทำซ้ำ',
@@ -105,6 +107,8 @@ const TEXT = {
     dxAt: 'วินิจฉัย', yr: 'ปี', dAt: 'เสียชีวิต',
     tabs: { fam: 'ครอบครัว', health: 'สุขภาพ', more: 'อื่น ๆ' }, menu: 'เมนู', next: 'ถัดไป', nextP: 'คนถัดไป', prevP: 'คนก่อนหน้า', added: 'เพิ่มแล้ว', plus: { parents: 'เพิ่มพ่อแม่', partner: 'เพิ่มคู่', sib: 'เพิ่มพี่น้อง', child: 'เพิ่มลูก' }, shortDx: 'ใช้ชื่อโรคแบบย่อในแผนผัง (เช่น DM 50)', dxK: 'ได้รับการวินิจฉัย (ตัวเลข = อายุที่วินิจฉัย)',
     mFile: 'ไฟล์', mEdit: 'แก้ไข', mView: 'มุมมอง', mHelp: 'วิธีใช้', pickFirst: 'เลือกบุคคลก่อน', dxBtn: 'โรค', tieBtn: 'ความสัมพันธ์', otherDx: 'โรคอื่น…', dxOf: 'แตะเพื่อเลือกหรือยกเลิก', lineTo: 'จากนั้นแตะอีกคน',
+    editText: 'แก้ไขข้อความ', autoText: 'เว้นว่างเพื่อใช้ข้อความอัตโนมัติ', condName: 'ชื่อโรค',
+    sibBtn: 'พี่น้อง', childBtn: 'ลูก', selNow: 'เลือกอยู่', selNone: 'ยังไม่เลือก', partnerNew: 'เพิ่มคู่', partnerMore: 'ตัวเลือกของคู่', keysT: 'ปุ่มลัด', keysNote: 'ปุ่มตัวอักษรใช้กับบุคคลที่เลือก และไม่ทำงานขณะพิมพ์ในช่อง', keysOn: 'ใช้ปุ่มตัวอักษร', keysMenu: 'แสดงรายการนี้',
     kinQ: 'คู่เป็นญาติกัน', kinIs: 'คู่มีความเกี่ยวข้องเป็น', kinT: { c1: 'ลูกพี่ลูกน้อง (1st cousin)', c2: '2nd cousin', cc: 'ลูกของลูกพี่ลูกน้อง', pc: 'ลูกพี่ลูกน้องของพ่อ/แม่', ua: 'ลุง ป้า น้า อา', nn: 'หลาน (ลูกของพี่น้อง)', other: 'อื่น ๆ' }, kinMine: 'เป็นญาติผ่านทางฝ่ายบุคคลนี้', kinTheirs: 'เป็นญาติผ่านทางฝ่ายคู่', father: 'พ่อ', mother: 'แม่', kinDraw: 'วาดบรรพบุรุษร่วม', kinHint: 'ระบบจะเพิ่มบรรพบุรุษร่วมในแผนผัง โปรดตรวจว่าเส้นตรงกับประวัติ', kinBad: 'เชื่อมสองครอบครัวแบบนี้ไม่ได้ เพราะวาดรุ่นก่อนหน้าไว้แล้ว หรือมีผู้บริจาคหรือการรับบุตรบุญธรรมคั่นสายเลือด', kinOr: 'หากญาติคนนี้อยู่ในแผนผังแล้ว', half: (x) => `${x} (half)`, dbl: (x) => `${x} (double)`, fCoef: 'สัมประสิทธิ์การผสมเลือดชิด (F) ของลูก', fNote: 'ประมาณจากญาติที่วาดไว้ ไม่นับความเป็นญาติที่ไม่ได้วาด',
     crash: 'เกิดข้อผิดพลาด', crashDo: 'แผนผังยังอยู่ในแท็บนี้ โหลดใหม่เพื่อทำต่อ การแก้ไขล่าสุดอาจหายไป', reload: 'โหลดใหม่', legend: 'คำอธิบาย', export: 'พิมพ์/รูปภาพ', review: 'เกณฑ์', guide: 'วิธีใช้ย่อ', example: 'ดูตัวอย่าง', exampleT: 'ครอบครัวสมมติ', version: 'รูปแบบ', full: 'ข้อมูลครบ', shareable: 'สำหรับเผยแพร่',
     shareHides: 'ตัดชื่อ หมายเหตุ ที่อยู่ เชื้อชาติ เพศกำเนิด อาชีพ บุหรี่ แอลกอฮอล์ ผู้ดูแล เหตุผลและปี เส้นความสัมพันธ์ ครัวเรือน และหัวกระดาษออก อายุตั้งแต่ 90 ปีแสดงเป็น 90+', shareWarn: 'ไม่ใช่การทำให้ระบุตัวตนไม่ได้โดยสมบูรณ์ ครอบครัวอาจยังถูกจำได้จากโครงสร้าง อายุ หรือโรคหายาก ตรวจตัวอย่างก่อนทุกครั้ง', fullWarn: 'มีข้อมูลทั้งหมดที่กรอก เช่น ชื่อ การทำร้าย และความขัดแย้ง', paper: 'กระดาษ', onePage: 'หน้าเดียว', manyPages: (n) => `${n} หน้า ขนาดใหญ่ขึ้น`, pageOf: (a, b, r, c) => `หน้า ${a} จาก ${b} (แถว ${r} คอลัมน์ ${c})`, preview: 'ตัวอย่าง',
@@ -117,7 +121,7 @@ const TEXT = {
     rule: { fhs: 'มะเร็งเต้านมทางพันธุกรรม (FHS-7)', lynch: 'กลุ่มอาการลินช์ (Amsterdam II)', heart: 'โรคหัวใจก่อนวัยในครอบครัว' },
     ruleDo: { fhs: 'เข้าเกณฑ์เพียงข้อเดียวก็ควรพิจารณาส่งประเมินความเสี่ยงทางพันธุกรรม ศึกษาในผู้หญิงในหน่วยปฐมภูมิ ประเทศบราซิล', lynch: 'ญาติอย่างน้อย 3 คนเป็นมะเร็งที่เกี่ยวกับลินช์ โดยคนหนึ่งเป็นญาติสายตรงลำดับแรกของอีกสองคน อย่างน้อย 2 รุ่น และมีผู้ได้รับการวินิจฉัยก่อนอายุ 50 ปี ต้องแยก familial adenomatous polyposis และยืนยันด้วยผลพยาธิวิทยา พิจารณาส่งปรึกษาพันธุศาสตร์', heart: 'ญาติสายตรงลำดับแรกเป็นโรคก่อนอายุ 55 ปี (ชาย) หรือ 65 ปี (หญิง) เป็นปัจจัยเพิ่มความเสี่ยงเมื่อประเมินความเสี่ยงโรคหัวใจและหลอดเลือด ตรวจเฉพาะโรคหลอดเลือดหัวใจ' },
     fhsQ: { 1: 'ญาติสายตรงลำดับแรกเป็นมะเร็งเต้านมหรือรังไข่', 3: 'ผู้ชายเป็นมะเร็งเต้านม', 4: 'ผู้หญิงเป็นทั้งมะเร็งเต้านมและรังไข่', 5: 'ผู้หญิงเป็นมะเร็งเต้านมก่อนอายุ 50 ปี', 6: 'ญาติ 2 คนขึ้นไปเป็นมะเร็งเต้านมหรือรังไข่', 7: 'ญาติ 2 คนขึ้นไปเป็นมะเร็งเต้านมหรือลำไส้ใหญ่' },
-    steps: [['เริ่มต้น', 'กด สร้างใหม่ แล้วใส่จำนวนคนในครอบครัว ระบบวาดพ่อแม่และปู่ย่าตายายให้'], ['เพิ่มคน', 'แตะที่บุคคล แล้วแตะ + ข้างตัว หรือเลือกญาติ (แถบเครื่องมือบนคอมพิวเตอร์ แท็บ ครอบครัว บนโทรศัพท์) จากนั้นพิมพ์อายุได้ทันที'], ['คู่เป็นญาติกัน', 'ในแท็บ ครอบครัว เปิด คู่เป็นญาติกัน แล้วเลือกความเกี่ยวข้อง ระบบวาดบรรพบุรุษร่วมและประมาณค่า F ให้'], ['บันทึกโรค', 'เปิดแท็บ สุขภาพ เลือกโรค แล้วพิมพ์อายุที่วินิจฉัย แตะ คนถัดไป เพื่อทำต่อ'], ['แก้ไขเส้น', 'แตะเส้นคู่ เส้นความสัมพันธ์ หรือขอบของครัวเรือน'], ['ย้ายตำแหน่ง', 'แตะที่บุคคล แล้วลากไปด้านข้าง ใช้สองนิ้วเพื่อซูม'], ['เก็บงาน', 'กด บันทึก เพื่อเก็บไฟล์ ใช้ พิมพ์/รูปภาพ เพื่อส่งต่อ และเลือก สำหรับเผยแพร่ เพื่อซ่อนข้อมูลส่วนตัว']],
+    steps: [['เริ่มต้น', 'กด สร้างใหม่ แล้วใส่จำนวนคนในครอบครัว ระบบวาดพ่อแม่และปู่ย่าตายายให้'], ['เพิ่มคน', 'แตะที่บุคคล แล้วแตะ + ข้างตัว หรือเลือกญาติ (แถบเครื่องมือบนคอมพิวเตอร์ แท็บ ครอบครัว บนโทรศัพท์) จากนั้นพิมพ์อายุได้ทันที'], ['คู่เป็นญาติกัน', 'กดลูกศรข้างปุ่ม คู่ บนแถบเครื่องมือ (แท็บ ครอบครัว บนโทรศัพท์) แล้วเลือกความเกี่ยวข้อง ระบบวาดบรรพบุรุษร่วมและประมาณค่า F ให้'], ['บันทึกโรค', 'เปิดแท็บ สุขภาพ เลือกโรค แล้วพิมพ์อายุที่วินิจฉัย แตะ คนถัดไป เพื่อทำต่อ'], ['แก้ไขข้อความบนแผนผัง', 'คลิกที่หมายเลข ชื่อ อายุ โรค หรือหมายเหตุ แล้วพิมพ์ บนโทรศัพท์ให้แตะบุคคลก่อน แล้วแตะข้อความ'], ['แก้ไขเส้น', 'แตะเส้นคู่ เส้นความสัมพันธ์ หรือขอบของครัวเรือน'], ['ย้ายตำแหน่ง', 'แตะที่บุคคล แล้วลากไปด้านข้าง ใช้สองนิ้วเพื่อซูม'], ['เก็บงาน', 'กด บันทึก เพื่อเก็บไฟล์ ใช้ พิมพ์/รูปภาพ เพื่อส่งต่อ และเลือก สำหรับเผยแพร่ เพื่อซ่อนข้อมูลส่วนตัว']],
   },
 };
 // A typed name that means one of the common conditions gets its code, so the criteria can use it
@@ -139,30 +143,30 @@ const isLoss = (s) => s === 'sb' || s === 'sab' || s === 'top' || s === 'ect';
 const withUnit = (v, t) => (/^\d+\+?$/.test(v.trim()) ? `${v.trim()}\u00A0${t.yr}` : v.trim());
 const withAge = (c, p) => [c.abbr || c.name, p.aff[c.id].trim().replace(/\s+/g, '\u00A0')].filter(Boolean).join('\u00A0');
 function labelLines(doc, p, t, showNames, relLang) {
-  const out = [];
-  const add = (s) => { if (s) out.push(...wrapText(s)); };
+  const out = [], from = out.from = []; // from: the field that each line shows, for editing on the drawing
+  const add = (s, field = '') => { if (s) wrapText(s).forEach((x) => { out.push(x); from.push(field); }); };
   if (relLang) add(relationTo(doc, p.id, relLang));
-  if (showNames) add(p.name);
+  if (showNames) add(p.name, 'name');
   if (p.birth) add(p.birth);
-  if (p.status === 'dead') add(`${t.dAt} ${p.age ? withUnit(p.age, t) : ''}`.trim());
-  else if (isLoss(p.status)) add(`${{ sb: 'SB', sab: 'SAB', top: 'TOP', ect: 'ECT' }[p.status]} ${p.age}`.trim());
-  else if (p.status === 'preg') add(p.age);
-  else if (p.age) add(withUnit(p.age, t));
+  if (p.status === 'dead') add(`${t.dAt} ${p.age ? withUnit(p.age, t) : ''}`.trim(), 'age');
+  else if (isLoss(p.status)) add(`${{ sb: 'SB', sab: 'SAB', top: 'TOP', ect: 'ECT' }[p.status]} ${p.age}`.trim(), 'age');
+  else if (p.status === 'preg') add(p.age, 'age');
+  else if (p.age) add(withUnit(p.age, t), 'age');
   if (doc.conditions.some((c) => c.abbr)) {
     const has = doc.conditions.filter((c) => c.id in p.aff), car = doc.conditions.filter((c) => c.id in p.car);
-    if (has.length) add(`dx ${has.map((c) => withAge(c, p)).join(', ')}`);
+    if (has.length) add(`dx ${has.map((c) => withAge(c, p)).join(', ')}`, 'dx');
     if (car.length) add(`${t.carrierOf} ${car.map((c) => c.abbr).join(', ')}`);
   } else {
-    doc.conditions.forEach((c) => { if (c.id in p.aff) add(`${t.dxAt} ${c.name} ${withUnit(p.aff[c.id], t)}`.trim()); });
+    doc.conditions.forEach((c) => { if (c.id in p.aff) add(`${t.dxAt} ${c.name} ${withUnit(p.aff[c.id], t)}`.trim(), 'dx'); });
     doc.conditions.forEach((c) => { if (c.id in p.car) add(`${t.carrierOf} ${c.name}`); });
   }
-  add(p.notes);
-  if (p.childless && !unionsOf(doc, p.id).length) add(p.reason);
-  add(p.job);
+  add(p.notes, 'notes');
+  if (p.childless && !unionsOf(doc, p.id).length) add(p.reason, 'reason');
+  add(p.job, 'job');
   if (p.smoke === 'ex' || p.smoke === 'now') add(t[p.smoke]);
   if (p.drink === 'yes' || p.drink === 'harm') add(p.drink === 'yes' ? t.yes : `${t.drink}: ${t.harm}`);
   if (p.carer) add(t.carer);
-  add(p.place);
+  add(p.place, 'place');
   if (p.childless && !unionsOf(doc, p.id).length) out.push(''); // room for the mark under the symbol
   return out;
 }
@@ -263,18 +267,18 @@ const TieIcon = ({ type, dark }) => <svg viewBox="-26 -9 52 18" className="w-11 
 const HOME_LINE = (dark) => (dark ? '#94a3b8' : '#475569');
 
 const homePath = (m) => m.loops.map((l) => { const mid = l.map((p, k) => { const q = l[(k + 1) % l.length]; return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; }); return `M${mid[l.length - 1].map((v) => v.toFixed(1)).join(' ')}` + l.map((p, k) => `Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${mid[k][0].toFixed(1)} ${mid[k][1].toFixed(1)}`).join('') + 'Z'; }).join('');
-function Home({ m, t, dark, paper, name, brief }) {
+function Home({ m, t, dark, paper, name, brief, edit }) {
   const d = homePath(m);
   return (
     <g data-home={m.id}>
       {!name && <path d={d} fill={HOME_LINE(dark)} fillOpacity=".08" fillRule="evenodd" stroke={HOME_LINE(dark)} strokeWidth="1.8" strokeDasharray="7 5" />}
-      {name && <text x={m.at[0]} y={m.at[1]} opacity={m.o} fontSize={brief ? 17 : 11} fontWeight="700" fill={HOME_LINE(dark)} stroke={paper} strokeWidth="3" paintOrder="stroke">{m.name || t.homeN(m.n + 1)}</text>}
+      {name && <text x={m.at[0]} y={m.at[1]} opacity={m.o} fontSize={brief ? 17 : 11} fontWeight="700" fill={HOME_LINE(dark)} stroke={paper} strokeWidth="3" paintOrder="stroke" data-text={edit ? `home|${m.id}` : undefined}>{m.name || t.homeN(m.n + 1)}</text>}
     </g>
   );
 }
 
 const couplePath = (c) => { const r = SYM / 2; return c.liftY != null ? `M${c.l.x + 7} ${c.liftY}H${c.r.x - 7}` : `M${c.l.x + (c.l.y === c.r.y ? r + 6 : 0)} ${c.l.y}L${c.r.x - (c.l.y === c.r.y ? r + 6 : 0)} ${c.r.y}`; };
-function Couple({ c, doc, lay, ink, t, brief }) {
+function Couple({ c, doc, lay, ink, t, brief, edit }) {
   const r = SYM / 2, out = [];
   const dash = c.u.status === 'cohab' ? '6 5' : undefined;
   const lines = (d, dashed) => out.push(<path key={'l' + out.length} d={d} strokeDasharray={dashed ? dash : undefined} />);
@@ -295,7 +299,7 @@ function Couple({ c, doc, lay, ink, t, brief }) {
   if (c.u.childless && !c.u.children.length) {
     const e = my + 32;
     lines(`M${c.dx} ${my}V${e}M${c.dx - 9} ${e}H${c.dx + 9}${c.u.childless === 'infertile' ? `M${c.dx - 9} ${e + 5}H${c.dx + 9}` : ''}`);
-    if (!brief) wrapText(c.u.reason || '', 13).forEach((x, i) => out.push(<text key={'cl' + i} x={c.dx} y={e + 18 + i * 11} fontSize="10" textAnchor="middle" fill={ink} stroke="none">{x}</text>));
+    if (!brief) wrapText(c.u.reason || '', 13).forEach((x, i) => out.push(<text key={'cl' + i} x={c.dx} y={e + 18 + i * 11} fontSize="10" textAnchor="middle" fill={ink} stroke="none" data-text={edit ? `reason|${c.id}` : undefined}>{x}</text>));
   }
   if (k) {
     lines(`M${c.dx} ${my + (c.consang && c.liftY == null ? 2.5 : 0)}V${k.barY}`);
@@ -316,11 +320,11 @@ function Couple({ c, doc, lay, ink, t, brief }) {
   // the relationship is written above the line
   const kinText = c.consang && (c.u.degree || kinName(doc, c.u, t));
   const years = [c.u.year && `${t.m_} ${c.u.year}`, c.u.endYear && (c.u.status === 'sep' || c.u.status === 'div') && `${t[c.u.status + '_']} ${c.u.endYear}`].filter(Boolean);
-  const kinLines = [...(kinText ? wrapText(kinText, 11) : []), ...years], up = c.u.status === 'sep' || c.u.status === 'div' ? 12 : 7;
+  const kinN = kinText ? wrapText(kinText, 11) : [], kinLines = [...kinN, ...years], up = c.u.status === 'sep' || c.u.status === 'div' ? 12 : 7;
   return (
     <g stroke={ink} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={c.o < 1 ? c.o : undefined}>
       {out}
-      {!brief && kinLines.map((s, i) => <text key={'r' + i} x={c.dx} y={my - up - (kinLines.length - 1 - i) * 11} textAnchor="middle" fontSize="10" fill={ink} stroke="none">{s}</text>)}
+      {!brief && kinLines.map((s, i) => <text key={'r' + i} x={c.dx} y={my - up - (kinLines.length - 1 - i) * 11} textAnchor="middle" fontSize="10" fill={ink} stroke="none" data-text={edit ? `${i < kinN.length ? 'degree' : 'years'}|${c.id}` : undefined}>{s}</text>)}
     </g>
   );
 }
@@ -332,14 +336,14 @@ function Drawing({ doc, lay, labels, t, ink, paper, uid, sel, fresh, onPick, onL
     <g fontFamily={FONT}>
       {lay.homes.map((m) => <Home key={m.id} m={m} t={t} dark={dark} paper={paper} />)}
       {lay.y.map((y, g) => <text key={g} x={lay.box.x + 8} y={y + 5} fontSize={brief ? 20 : 14} fontWeight="600" fill={ink}>{ROMAN[g] || g + 1}</text>)}
-      {lay.couples.map((c) => <Couple key={c.id} c={c} doc={doc} lay={lay} ink={ink} t={t} brief={brief} />)}
+      {lay.couples.map((c) => <Couple key={c.id} c={c} doc={doc} lay={lay} ink={ink} t={t} brief={brief} edit={!!onLine && !brief} />)}
       {lay.arts.map((m) => <path key={m.id} d={`M${m.pts.map((q) => q.join(' ')).join('L')}`} stroke={ink} strokeWidth="1.8" fill="none" strokeLinejoin="round" strokeLinecap="round" opacity={m.o < 1 ? m.o : undefined} />)}
       {onLine && lay.homes.filter((m) => !m.gone).map((m) => <Hit key={m.id} id={m.id} d={homePath(m)} label={`${t.household}: ${m.name || t.homeN(m.n + 1)}`} onPick={onLine} />)}
       {onLine && lay.couples.map((c) => <Hit key={c.id} id={c.id} d={couplePath(c)} on={sel === c.id} label={`${t.partners}: ${placeName(lay, c.u.a)}, ${placeName(lay, c.u.b)}`} onPick={onLine} />)}
       {onLine && lay.ties.filter((m) => m.pts.length > 2).map((m) => <Hit key={m.id} id={m.id} d={`M${m.pts.map((q) => q.map((v) => v.toFixed(1)).join(' ')).join('L')}`} on={sel === m.id} label={`${t[m.type]}: ${placeName(lay, m.a)}, ${placeName(lay, m.b)}`} onPick={onLine} />)}
       {lay.ties.map((m) => <TieLine key={m.id} type={m.type} pts={m.pts} dark={dark} />)}
       {lay.rows.flat().map((id) => {
-        const p = doc.people[id], q = lay.pos[id];
+        const p = doc.people[id], q = lay.pos[id], say = (k) => (k && onLine && !brief ? { 'data-text': `${k}|${id}` } : undefined);
         const act = onPick ? {
           role: 'button', tabIndex: 0, 'aria-pressed': picked(id), 'data-person': id,
           'aria-label': [placeName(lay, id), t[p.sex], id === doc.proband ? t.proband : '', t[p.status], p.name, p.age, p.reviewed ? t.reviewed : '', ...conds.filter((c) => c.id in p.aff).map((c) => c.name), ...conds.filter((c) => c.id in p.car).map((c) => `${t.carrierOf} ${c.name}`)].filter(Boolean).join(', '),
@@ -351,15 +355,15 @@ function Drawing({ doc, lay, labels, t, ink, paper, uid, sel, fresh, onPick, onL
             {onPick && <rect className="halo" x="-30" y="-30" width="60" height="60" rx="14" fill="none" stroke="#6366f1" strokeWidth="2.5" />}
             <PersonSymbol p={p} conds={conds} uid={`${uid}-${id}`} ink={ink} paper={paper} proband={id === doc.proband} letter={artLetter(doc, id)} />
             {p.childless && !unionsOf(doc, id).length && <path d={`M0 ${SYM / 2}V${SYM / 2 + 10}M-9 ${SYM / 2 + 10}H9${p.childless === 'infertile' ? `M-9 ${SYM / 2 + 14}H9` : ''}`} stroke={ink} strokeWidth="1.8" fill="none" />}
-            {p.eth && !brief && !parentsOf(doc, id) && <text textAnchor="middle" y={-SYM / 2 - 10} fontSize="11" fill={ink}>{p.eth}</text>}
+            {p.eth && !brief && !parentsOf(doc, id) && <text textAnchor="middle" y={-SYM / 2 - 10} fontSize="11" fill={ink} {...say('eth')}>{p.eth}</text>}
             <text textAnchor="middle" fill={ink} fontSize="11" stroke={paper} strokeWidth="3" strokeLinejoin="round" paintOrder="stroke" transform={p.childless && !unionsOf(doc, id).length ? `translate(0,${LINE_H})` : undefined}>
-              <tspan x="0" y={SYM / 2 + (brief ? 20 : 18)} fontSize={brief ? 16 : 10} fontWeight="700">{placeName(lay, id)}</tspan>
-              {labels[id].map((s, i) => <tspan key={i} x="0" y={SYM / 2 + (brief ? 40 + i * BIG_H : 31 + i * LINE_H)} fontSize={brief ? BIG : undefined}>{s}</tspan>)}
+              <tspan x="0" y={SYM / 2 + (brief ? 20 : 18)} fontSize={brief ? 16 : 10} fontWeight="700" {...say('id')}>{placeName(lay, id)}</tspan>
+              {labels[id].map((s, i) => <tspan key={i} x="0" y={SYM / 2 + (brief ? 40 + i * BIG_H : 31 + i * LINE_H)} fontSize={brief ? BIG : undefined} {...say((labels[id].from || NONE)[i])}>{s}</tspan>)}
             </text>
           </g>
         );
       })}
-      {lay.homes.map((m) => <Home key={m.id} name m={m} t={t} dark={dark} paper={paper} brief={brief} />)}
+      {lay.homes.map((m) => <Home key={m.id} name m={m} t={t} dark={dark} paper={paper} brief={brief} edit={!!onLine && !brief} />)}
     </g>
   );
 }
@@ -531,6 +535,20 @@ function KeyModal({ t, dark, onClose }) {
   );
 }
 
+const KEYS = [['editText', 'F2'], ['undo', 'Ctrl+Z'], ['redo', 'Ctrl+Y'], ['save', 'Ctrl+S'], ['open', 'Ctrl+O'], ['export', 'Ctrl+P'], ['keysMenu', '?']];
+function KeysModal({ t, on, setOn, onClose }) {
+  const row = (label, key, off) => <li key={label} className={`flex items-center justify-between gap-3 py-1.5 text-sm text-slate-700 ${off ? 'opacity-50' : ''}`}><span>{label}</span><kbd className="px-2 py-0.5 rounded-md border border-slate-300 bg-slate-50 font-sans text-xs font-bold text-slate-700">{key}</kbd></li>;
+  return (
+    <Modal title={t.keysT} t={t} onClose={onClose} footer={<button className={PRIMARY} onClick={onClose}>{t.done}</button>}>
+      <div className="grid sm:grid-cols-2 gap-x-8">
+        <ul>{Object.keys(ADD).map((k) => row(t[k], ADD[k][0].toUpperCase(), !on))}{row(t.dead, 'X', !on)}</ul>
+        <ul>{KEYS.map(([k, x]) => row(t[k], x))}</ul>
+      </div>
+      <p className="text-xs text-slate-600">{t.keysNote}</p>
+      <Toggle data-keys-on on={on} onClick={() => setOn(!on)}>{t.keysOn}</Toggle>
+    </Modal>
+  );
+}
 function GuideModal({ t, onClose, onExample }) {
   return (
     <Modal title={t.guide} t={t} onClose={onClose} footer={<><button data-example className={`${BTN} h-10 px-3 mr-auto`} onClick={onExample}>{t.example}</button><button className={PRIMARY} onClick={onClose}>{t.done}</button></>}>
@@ -584,6 +602,7 @@ function DetailsModal({ t, doc, setMeta, showNames, setShowNames, showRel, setSh
 /* ---------- Person panel ---------- */
 const Toggle = ({ on, onClick, children, ...rest }) => <button type="button" aria-pressed={on} onClick={onClick} className={`min-h-[34px] px-2.5 rounded-lg border text-xs font-semibold ${on ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}`} {...rest}>{children}</button>;
 // How the partner is related: choose, then the shared ancestors are drawn. u: the couple, or nothing for a new partner.
+const relPartner = (id) => (d) => { addPartner(d, id); unionsOf(d, id).slice(-1)[0].consang = 'yes'; };
 function KinPick({ t, id, u, onKin, onOther }) {
   const [kind, setKind] = useState('c1'), [mine, setMine] = useState(0), [theirs, setTheirs] = useState(0), [n, m] = KIN[kind] || [0, 0], sides = [[0, t.father], [1, t.mother]];
   return (
@@ -653,7 +672,23 @@ function LinePanel({ t, doc, lay, id, act, setUnion, onKin, dark, onClose }) {
     </section>
   );
 }
-const PARENTS = 'M5 12V6h5v6z|M17 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6|M10 9h4|M12 9v9', TWINS = 'M12 4L6 15|M12 4l6 11|M4 15h4v4H4z|M16 15h4v4h-4z';
+// A small family: outlined = the selected person, filled = who is added. sex: M square, F circle, U diamond.
+const RelIcon = ({ k, sex = 'U', className = 'w-6 h-5' }) => {
+  const dot = (x, y, q, on) => { const a = { fill: on ? 'currentColor' : 'none' }; return q === 'M' ? <rect x={x - 3.5} y={y - 3.5} width="7" height="7" {...a} /> : q === 'F' ? <circle cx={x} cy={y} r="3.7" {...a} /> : <path d={`M${x} ${y - 4.4}l4.4 4.4-4.4 4.4-4.4-4.4z`} {...a} />; };
+  const [lines, marks] = {
+    parents: ['M9.5 5h9M14 5v8', [dot(6, 5, 'M', 1), dot(22, 5, 'F', 1), dot(14, 17, 'M')]],
+    partner: ['M9.5 11h9', [dot(6, 11, sex === 'M' ? 'F' : 'M'), dot(22, 11, sex, 1)]],
+    sib: ['M6 11.5V4h16v7.5M14 4V1', [dot(6, 15, 'M'), dot(22, 15, sex, 1)]],
+    child: ['M14 8.5v4.5', [dot(14, 5, 'M'), dot(14, 17, sex, 1)]],
+    twin: ['M6 11.5L14 2l8 9.5', [dot(6, 15, 'M'), dot(22, 15, 'M', 1)]],
+  }[k];
+  return <svg viewBox="0 0 28 22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" className={className} aria-hidden="true"><path d={lines} />{marks.map((m, i) => React.cloneElement(m, { key: i }))}</svg>;
+};
+// What can be added to a person, the letter key for it, and its icon
+const ADD = { parents: ['a', 'parents'], partner: ['p', 'partner'], brother: ['b', 'sib', 'M'], sister: ['s', 'sib', 'F'], twin: ['t', 'twin'], son: ['n', 'child', 'M'], daughter: ['d', 'child', 'F'], pregnancy: ['g', 'child', 'U'] };
+const isBorn = (p) => p.status === 'alive' || p.status === 'dead';
+const canAdd = (doc, id, how) => (how === 'parents' ? !parentsOf(doc, id) : ['brother', 'sister', 'twin'].includes(how) || isBorn(doc.people[id]));
+const addIcon = (doc, id, how, cls) => <RelIcon k={ADD[how][1]} sex={how === 'partner' ? (id ? opposite(doc.people[id].sex) : 'F') : ADD[how][2]} className={cls} />;
 // Mark a condition on a person; a new one is added to the pedigree first
 const clearPerson = (d, id) => { const p = d.people[id]; d.people[id] = { ...blankPerson(id, p.sex), twin: p.twin, zyg: p.zyg, nudge: p.nudge }; };
 const addDxTo = (d, id, name, code) => {
@@ -673,16 +708,7 @@ function Panel({ t, lang, doc, lay, id, act, grow, fresh, setFresh, tab, setTab,
   useEffect(() => { if (body.current) body.current.scrollTop = 0; }, [id, tab]);
   useEffect(() => { const e = ageAt && body.current && body.current.querySelector('[data-age]'); if (e) { e.focus(); e.select(); } }, [ageAt]);
   const born = p.status === 'alive' || p.status === 'dead';
-  const rel = [
-    ['parents', <Icon d={PARENTS} />, () => grow('parents', id), !!pu],
-    ['partner', mini(opposite(p.sex)), () => grow('partner', id), !born],
-    ['brother', mini('M'), () => grow('brother', id)],
-    ['sister', mini('F'), () => grow('sister', id)],
-    ['son', mini('M'), () => grow('son', id, pickU), !born],
-    ['daughter', mini('F'), () => grow('daughter', id, pickU), !born],
-    ['twin', <Icon d={TWINS} />, () => grow('twin', id)],
-    ['pregnancy', mini('U'), () => grow('pregnancy', id, pickU), !born],
-  ];
+  const rel = Object.keys(ADD).map((k) => [k, addIcon(doc, id, k), () => grow(k, id, ADD[k][1] === 'child' ? pickU : undefined), !canAdd(doc, id, k)]);
   const addDx = (name, code) => act((d) => { addDxTo(d, id, name, code); });
   const addCond = (e) => { e.preventDefault(); const name = cond.trim(); if (name) { addDx(name, codeFor(name)); setCond(''); } };
   const mark = (c, kind) => act((d) => { markDx(d, id, c, kind); });
@@ -702,10 +728,10 @@ function Panel({ t, lang, doc, lay, id, act, grow, fresh, setFresh, tab, setTab,
             {rel.map(([k, icon, go, off]) => <button key={k} data-add={k} disabled={off} onClick={go} className="flex flex-col items-center justify-center gap-1 min-h-[52px] rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[10px] font-bold leading-tight px-0.5 min-w-0">{icon}<span>{t[k]}</span></button>)}
           </div>
           {us.length > 1 && <div className="mt-3"><Seg label={t.childWith} value={pickU} options={us.map((u) => [u.id, placeName(lay, partnerIn(u, id))])} onChange={setUid} /></div>}
-          {born && <details key={'kin' + id + us.length} className="mt-3" data-kin>
+          {born && <details key={'kin' + id + us.length} className={wide ? 'hidden' : 'mt-3'} data-kin>
             <summary className="text-xs font-bold text-slate-700 cursor-pointer">{t.kinQ}</summary>
             <div className="pt-2 space-y-3">
-              <KinPick t={t} id={id} onKin={onKin} onOther={() => grow((d) => { addPartner(d, id); unionsOf(d, id).slice(-1)[0].consang = 'yes'; }, id)} />
+              <KinPick t={t} id={id} onKin={onKin} onOther={() => grow(relPartner(id), id)} />
               <div><p className="text-[11px] text-slate-600 mb-1.5">{t.kinOr}</p><button onClick={startLink} data-link className={`${BTN} min-h-[36px] px-3`}><Icon d={I.link} className="w-3.5 h-3.5" />{t.linkP}</button></div>
             </div>
           </details>}
@@ -837,17 +863,24 @@ function Drop({ k, menu, setMenu, button, wideBox, children, follow }) {
   return (
     <span ref={box} data-menu-box={k} className="relative" onKeyDown={keys} onMouseEnter={follow && menu && !open ? () => setMenu(k) : undefined}>
       {button({ onClick: () => setMenu(open ? '' : k), 'aria-haspopup': 'true', 'aria-expanded': open })}
-      {open && <div data-menu style={{ left: dx }} className={`menu absolute top-full mt-1 z-30 ${wideBox ? 'w-80 p-3' : 'w-60 p-1.5'} rounded-xl border border-slate-200 bg-white shadow-sm`}>{children}</div>}
+      {open && <div data-menu style={{ left: dx }} className={`menu absolute top-full mt-1 z-30 ${wideBox ? 'w-80 p-3 max-h-[calc(100vh-190px)] overflow-y-auto' : 'w-60 p-1.5'} rounded-xl border border-slate-200 bg-white shadow-sm`}>{children}</div>}
     </span>
   );
 }
-const MenuItem = ({ ic, on, hint, children, ...rest }) => <button className="w-full min-h-[34px] px-2.5 py-1 rounded-md flex items-center gap-2.5 text-left text-xs font-semibold text-slate-700 hover:bg-slate-100" aria-pressed={on} {...rest}>{on === undefined ? <Icon d={ic || ''} className="w-4 h-4 shrink-0" /> : <Icon d={on ? I.check : ''} className="w-4 h-4 shrink-0" />}<span className="flex-1 min-w-0">{children}</span>{hint && <span className="text-[11px] text-slate-500">{hint}</span>}</button>;
-const Tool = ({ icon, label, on, bare, down, ...rest }) => <button aria-label={label} title={label} aria-pressed={on} className={`h-12 rounded-md flex flex-col items-center justify-center gap-1 text-[10px] font-semibold leading-none whitespace-nowrap ${bare ? 'w-8' : 'min-w-[42px] px-1.5'} ${on ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-100'}`} {...rest}>{icon}{!bare && <span className="flex items-center gap-0.5">{label}{down && <Icon d={I.down} className="w-2.5 h-2.5" />}</span>}</button>;
+const MenuItem = ({ ic, icon, on, hint, children, ...rest }) => <button className="w-full min-h-[34px] px-2.5 py-1 rounded-md flex items-center gap-2.5 text-left text-xs font-semibold text-slate-700 hover:bg-slate-100" aria-pressed={on} {...rest}>{icon || (on === undefined ? <Icon d={ic || ''} className="w-4 h-4 shrink-0" /> : <Icon d={on ? I.check : ''} className="w-4 h-4 shrink-0" />)}<span className="flex-1 min-w-0">{children}</span>{hint && <span className="text-[11px] text-slate-500">{hint}</span>}</button>;
+const Tool = ({ icon, label, on, bare, down, ...rest }) => <button aria-label={label} title={label} aria-pressed={on} className={`h-12 rounded-md flex flex-col items-center justify-center gap-1 text-[10px] font-semibold leading-none whitespace-nowrap ${bare ? (down ? 'w-5' : 'w-8') : 'min-w-[42px] px-1.5'} ${on ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-100'}`} {...rest}>{icon || <Icon d={I.down} className="w-3 h-3" />}{!bare && <span className="flex items-center gap-0.5">{label}{down && <Icon d={I.down} className="w-2.5 h-2.5" />}</span>}</button>;
 const Group = ({ label, children }) => <div role="group" aria-label={label} className="flex items-center px-1 border-r border-slate-200 last:border-r-0">{children}</div>;
 // The toolbar acts on the selected person; without one those buttons wait
-function Ribbon({ t, doc, id, act, grow, setField, startTie, onHealth, household, review, met, print, undo, redo, menu, setMenu, dark }) {
-  const p = id && doc.people[id], born = p && (p.status === 'alive' || p.status === 'dead'), us = p ? unionsOf(doc, id) : [], off = !p, why = off ? { title: t.pickFirst } : {};
-  const rel = [['parents', <Icon d={PARENTS} />, p && !!parentsOf(doc, id)], ['partner', mini(p ? opposite(p.sex) : 'U'), !born], ['brother', mini('M')], ['sister', mini('F')], ['son', mini('M'), !born], ['daughter', mini('F'), !born], ['twin', <Icon d={TWINS} />], ['pregnancy', mini('U'), !born]];
+function Ribbon({ t, doc, lay, id, act, grow, onKin, startLink, save, keys, setField, startTie, onHealth, household, review, met, print, undo, redo, menu, setMenu, dark }) {
+  const p = id && doc.people[id], born = p && (p.status === 'alive' || p.status === 'dead'), off = !p, why = off ? { title: t.pickFirst } : {};
+  const tip = (label, key) => (off ? t.pickFirst : keys ? `${label} (${key.toUpperCase()})` : label);
+  const add = (k) => <Tool key={k} icon={addIcon(doc, off ? null : id, k)} label={t[k]} data-rib={k} disabled={off || !canAdd(doc, id, k)} title={tip(t[k], ADD[k][0])} onClick={() => grow(k, id)} />;
+  // brother, sister, twin and son, daughter, pregnancy are one button each
+  const several = (key, label, list) => (
+    <Drop k={key} menu={off ? '' : menu} setMenu={setMenu} button={(b) => <Tool down icon={<RelIcon k={key} sex="F" />} label={label} data-tool={key} disabled={off || !list.some((k) => canAdd(doc, id, k))} {...why} {...b} />}>
+      {!off && list.map((k) => <MenuItem key={k} data-rib={k} icon={addIcon(doc, id, k, 'w-6 h-5 shrink-0')} hint={keys ? ADD[k][0].toUpperCase() : ''} onClick={() => { setMenu(''); grow(k, id); }}>{t[k]}</MenuItem>)}
+    </Drop>
+  );
   const rest = DX_CODES.filter((k) => !doc.conditions.some((c) => c.code === k)), full = doc.conditions.length >= MAX_CONDITIONS;
   const chip = 'min-h-[32px] px-2.5 rounded-lg border text-xs font-semibold text-left';
   return (
@@ -855,12 +888,27 @@ function Ribbon({ t, doc, id, act, grow, setField, startTie, onHealth, household
       <Group label={t.mEdit}>
         <Tool bare icon={<Icon d={I.undo} />} label={t.undo} data-tool="undo" title={`${t.undo} (Ctrl+Z)`} disabled={!undo} onClick={undo} />
         <Tool bare icon={<Icon d={I.redo} />} label={t.redo} data-tool="redo" title={`${t.redo} (Ctrl+Y)`} disabled={!redo} onClick={redo} />
-        <Tool bare icon={<Icon d={I.print} />} label={t.export} data-tool="export" onClick={print} />
+        <Tool bare icon={<Icon d={I.disk} />} label={t.save} data-tool="save" title={`${t.save} (Ctrl+S)`} onClick={save} />
+        <Tool bare icon={<Icon d={I.print} />} label={t.export} data-tool="export" title={`${t.export} (Ctrl+P)`} onClick={print} />
       </Group>
-      <Group label={t.addRel}>{rel.map(([k, icon, no]) => <Tool key={k} icon={icon} label={t[k]} data-rib={k} disabled={off || !!no} {...why} onClick={() => grow(k, id)} />)}</Group>
+      <Group label={t.addRel}>
+        <span data-who className={`w-[68px] h-10 mr-1 rounded-md flex flex-col items-center justify-center gap-1 leading-none text-center ${off ? 'text-slate-500' : 'bg-indigo-50 text-indigo-700'}`}><b className="text-sm leading-none">{off ? '–' : placeName(lay, id)}</b><span className="text-[10px] font-semibold leading-none">{off ? t.selNone : t.selNow}</span></span>
+        {add('parents')}
+        {add('partner')}
+        <Drop k="partner" menu={off ? '' : menu} setMenu={setMenu} wideBox button={(b) => <Tool bare down label={t.partnerMore} data-tool="partner" disabled={off || !born} {...why} {...b} />}>
+          {born && <div className="space-y-3">
+            <MenuItem icon={addIcon(doc, id, 'partner', 'w-6 h-5 shrink-0')} hint={keys ? 'P' : ''} onClick={() => { setMenu(''); grow('partner', id); }}>{t.partnerNew}</MenuItem>
+            <p className="pt-3 border-t border-slate-200 text-xs font-bold text-slate-800">{t.kinQ}</p>
+            <KinPick t={t} id={id} onKin={(...a) => { setMenu(''); onKin(...a); }} onOther={() => { setMenu(''); grow(relPartner(id), id); }} />
+            <MenuItem ic={I.link} data-rib="link" onClick={() => { setMenu(''); startLink(); }}>{t.linkP}</MenuItem>
+          </div>}
+        </Drop>
+        {several('sib', t.sibBtn, ['brother', 'sister', 'twin'])}
+        {several('child', t.childBtn, ['son', 'daughter', 'pregnancy'])}
+      </Group>
       <Group label={t.sex}>{['M', 'F', 'U'].map((x) => <Tool key={x} bare icon={mini(x)} label={`${t.sex}: ${t[x]}`} data-rib={'sex' + x} on={p ? p.sex === x : undefined} disabled={off} {...why} onClick={() => setField(id, 'sex', x)} />)}</Group>
       <Group label={t.tabs.health}>
-        <Tool icon={<Icon d="M5 5h14v14H5z|M3 21L21 3" />} label={t.dead} data-rib="dead" on={p ? p.status === 'dead' : undefined} disabled={!born} {...why} onClick={() => setField(id, 'status', p.status === 'dead' ? 'alive' : 'dead')} />
+        <Tool icon={<Icon d="M5 5h14v14H5z|M3 21L21 3" />} label={t.dead} data-rib="dead" on={p ? p.status === 'dead' : undefined} disabled={!born} title={tip(t.dead, 'x')} onClick={() => setField(id, 'status', p.status === 'dead' ? 'alive' : 'dead')} />
         <Drop k="dx" menu={off ? '' : menu} setMenu={setMenu} wideBox button={(b) => <Tool down icon={<Swatch i={0} n={4} />} label={t.dxBtn} data-tool="dx" disabled={off} {...why} {...b} />}>
           {p && <div className="space-y-2.5">
             <p className="text-[11px] text-slate-600">{t.dxOf}</p>
@@ -879,6 +927,52 @@ function Ribbon({ t, doc, id, act, grow, setField, startTie, onHealth, household
         <span className="relative"><Tool icon={<Icon d={I.flag} />} label={t.review} data-tool="review" aria-label={`${t.rTitle}: ${met}`} onClick={review} />{met > 0 && <span data-met className="absolute top-0 right-0 min-w-[16px] h-4 px-1 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center pointer-events-none">{met}</span>}</span>
       </Group>
     </div>
+  );
+}
+
+/* ---------- Editing text on the drawing ---------- */
+// What the clicked text stands for: rows of [label, value, max length, how to save]; null when it is gone
+function textRows(doc, t, field, id) {
+  const p = doc.people[id], u = doc.unions[id], own = (o) => (k, label, max) => [label, o[k], max, (d, v) => { (p ? d.people : d.unions)[id][k] = v; }];
+  if (p) {
+    const f = own(p), age = f('age', p.status === 'dead' ? t.ageDead : isBorn(p) ? t.age : t.ageGest, 40), name = f('name', t.name, 80);
+    if (field === 'id') return [name, age];
+    if (field === 'dx') return doc.conditions.filter((c) => c.id in p.aff).map((c) => [`${t.onset}: ${c.name}`, p.aff[c.id], 20, (d, v) => { d.people[id].aff[c.id] = v; }]);
+    return { name: [name], age: [age], notes: [f('notes', t.notes, 200)], job: [f('job', t.job, 40)], place: [f('place', t.place, 60)], eth: [f('eth', t.eth, 16)], reason: [f('reason', t.reason, 26)] }[field];
+  }
+  if (u) {
+    const f = own(u);
+    return { degree: [f('degree', t.degree, 40)], reason: [f('reason', t.reason, 26)], years: [f('year', t.year, 8), ...(u.status === 'sep' || u.status === 'div' ? [f('endYear', t.endYear, 8)] : [])] }[field];
+  }
+  const m = doc.homes.find((x) => x.id === id), c = doc.conditions.find((x) => x.id === id);
+  if (m) return [[t.homeName, m.name, 40, (d, v) => { d.homes.find((x) => x.id === id).name = v; }]];
+  if (c) return [[t.condName, c.name, 80, (d, v) => { if (v) d.conditions.find((x) => x.id === id).name = v; }]];
+  return null;
+}
+// A small box over the text. Enter or a click elsewhere saves, Escape leaves the text as it was.
+function TextEdit({ t, rows, x, y, W, H, auto, act, onClose }) {
+  const [v, setV] = useState(() => rows.map((q) => q[1])), form = useRef(null), over = useRef(false), last = useRef(v), was = useRef(rows);
+  last.current = v;
+  useEffect(() => { const e = form.current.querySelector('input'); e.focus({ preventScroll: true }); e.select(); }, []);
+  const save = () => {
+    if (over.current) return;
+    const now = last.current.map((q) => q.trim());
+    if (now.some((q, i) => q !== was.current[i][1].trim())) act((d) => { was.current.forEach((q, i) => { if (now[i] !== q[1].trim()) q[3](d, now[i]); }); });
+    was.current = was.current.map((q, i) => [q[0], now[i], q[2], q[3]]);
+  };
+  const shut = (keep) => { if (keep) save(); over.current = true; onClose(); };
+  const keys = (e) => {
+    if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'p' || e.code === 'KeyS' || e.code === 'KeyP')) save(); // before the file is written
+    if (e.key === 'Escape') { e.stopPropagation(); shut(false); }
+  };
+  const w = Math.min(220, W - 12), h = rows.length * 58 + 20 + (auto ? 32 : 0);
+  return (
+    <form ref={form} data-text-edit role="group" aria-label={t.editText} onKeyDown={keys} onSubmit={(e) => { e.preventDefault(); shut(true); }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) shut(true); }}
+      style={{ width: w, left: Math.max(6, Math.min(W - w - 6, x - w / 2)), top: Math.max(6, Math.min(H - h - 6, y - 38)) }} className="menu absolute z-10 p-2.5 space-y-2 rounded-xl border border-slate-300 bg-white shadow-sm">
+      {rows.map((q, i) => <label key={i} className="block"><span className="block text-[11px] font-semibold text-slate-600 mb-1 truncate">{q[0]}</span><input className={FIELD} maxLength={q[2]} value={v[i] || ''} autoComplete="off" enterKeyHint="done" onChange={(e) => { const n = e.target.value; setV((o) => o.map((z, k) => (k === i ? n : z))); }} /></label>)}
+      {auto && <p className="text-[11px] text-slate-600">{t.autoText}</p>}
+      <button className="sr-only">{t.done}</button>
+    </form>
   );
 }
 
@@ -913,12 +1007,13 @@ function Plus({ t, doc, id, x, y, k, low, W, mates, onAdd }) {
   );
 }
 
-function Canvas({ doc, lay: fullLay, labels: fullLabels, briefLay, briefLabels, t, dark, sel, fresh, onAdd, onPick, onClear, linking, onLasso, grab, onGrab, onDrop, onTidy, api }) {
+function Canvas({ doc, lay: fullLay, labels: fullLabels, briefLay, briefLabels, t, dark, sel, fresh, onAdd, onPick, onClear, linking, onLasso, grab, onGrab, onDrop, onTidy, api, act }) {
   const wrap = useRef(null), ptr = useRef(new Map()), drag = useRef(null);
   const [size, setSize] = useState([0, 0]);
   const [view, setView] = useState(null); // null = fitted; otherwise {k, x, y, brief} set by the user
   const [whole, setWhole] = useState(false); // the Fit button shows everyone, however small
   const [loop, setLoop] = useState(null);
+  const [edit, setEdit] = useState(null); // the text being changed: { field, id, near: a person, dx, dy } in drawing units from that person
   const legend = useRef(null), [leg, setLeg] = useState([0, 0]), [legOpen, setLegOpen] = useState(false);
   const rows = doc.conditions.length + marks(doc, t).length + TIES.filter((k) => doc.ties.some((x) => x.type === k)).length + (doc.homes.length ? 1 : 0);
   useEffect(() => { const e = legend.current, n = e ? [e.offsetWidth, e.offsetHeight] : [0, 0]; if (n[0] !== leg[0] || n[1] !== leg[1]) setLeg(n); });
@@ -997,7 +1092,9 @@ function Canvas({ doc, lay: fullLay, labels: fullLabels, briefLay, briefLabels, 
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     ptr.current.set(e.pointerId, [e.clientX, e.clientY]);
     const g = e.target.closest('[data-person],[data-line]');
-    if (ptr.current.size === 1) drag.current = { x: e.clientX, y: e.clientY, moved: false, hit: g && (g.getAttribute('data-person') || g.getAttribute('data-line')) };
+    // text under a line's wide touch area counts too
+    const word = !linking && document.elementsFromPoint(e.clientX, e.clientY).find((x) => x.hasAttribute('data-text') && wrap.current.contains(x));
+    if (ptr.current.size === 1) drag.current = { x: e.clientX, y: e.clientY, moved: false, word: word && word.getAttribute('data-text'), mouse: e.pointerType === 'mouse', hit: g && (g.getAttribute('data-person') || g.getAttribute('data-line')) };
     else if (drag.current) { if (drag.current.grab) onDrop(null); drag.current.grab = false; drag.current.moved = true; drag.current.loop = null; setLoop(null); }
     wrap.current.setPointerCapture(e.pointerId);
   };
@@ -1041,19 +1138,31 @@ function Canvas({ doc, lay: fullLay, labels: fullLabels, briefLay, briefLabels, 
     if (dr && dr.grab) { onDrop(e.type === 'pointerup' ? (e.clientX - dr.x) / cur.current.k : null); return; }
     setLoop(null);
     if (e.type === 'pointerup' && dr && dr.loop && onLasso) { const c = cur.current; onLasso(Object.keys(lay.pos).filter((p) => inLoops([dr.loop], lay.pos[p].x * c.k + c.x, lay.pos[p].y * c.k + c.y))); return; }
+    if (e.type === 'pointerup' && dr && !dr.moved && dr.word) {
+      // a mouse edits at once; a finger first selects the person, so that a tap near someone does not open the keyboard
+      const id = dr.word.split('|')[1], b = wrap.current.getBoundingClientRect(), who = !!doc.people[id];
+      if (dr.mouse || !who || sel === id) { if (who && sel !== id) onPick(id); openText(dr.word, e.clientX - b.left, e.clientY - b.top); return; }
+    }
     if (e.type === 'pointerup' && dr && !dr.moved) { if (dr.hit) onPick(dr.hit); else onClear(); }
   };
+  const openText = (key, px, py) => {
+    const [field, id] = key.split('|'), c = cur.current, far = (q) => Math.hypot(move1.pos[q].x * c.k + c.x - px, move1.pos[q].y * c.k + c.y - py);
+    const near = move1.pos[id] ? id : Object.keys(move1.pos).reduce((m, q) => (far(q) < far(m) ? q : m));
+    setEdit({ field, id, near, dx: (px - c.x) / c.k - move1.pos[near].x, dy: (py - c.y) / c.k - move1.pos[near].y, n: Date.now() });
+  };
+  const rowsOf = edit && !linking && !brief ? textRows(doc, t, edit.field, edit.id) : null, at = rowsOf && rowsOf.length ? move1.pos[edit.near] : null;
   const zoom = (f) => zoomAt(f, W / 2, H / 2, true), fitAll = () => { setWhole(true); setView(null); };
-  if (api) api.current = { zoom, fitAll };
+  if (api) api.current = { zoom, fitAll, edit: (id) => { const c = cur.current, q = move1.pos[id]; if (q && !brief) openText(`id|${id}`, q.x * c.k + c.x, (q.y + SYM) * c.k + c.y); } };
   const ctl = (ic, label, go) => <button onClick={go} aria-label={label} title={label} className={`${BTN} w-9 h-9`}><Icon d={ic} /></button>;
   return (
     <div className="relative flex-1 min-h-0 min-w-0">
       <div ref={wrap} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} className={`canvas absolute inset-0 overflow-hidden bg-white ${linking ? 'linking' : ''}`}>
         {W > 0 && <svg width={W} height={H} aria-label={t.canvas} role="group" className="block"><g transform={`translate(${v.x},${v.y}) scale(${v.k})`}><Drawing doc={doc} lay={move1} labels={labels} t={t} ink={dark ? '#e2e8f0' : '#0f172a'} paper={dark ? '#151f32' : '#ffffff'} uid="m" sel={sel} fresh={fresh} onPick={onPick} onLine={linking ? null : onPick} dark={dark} brief={brief} /></g>{loop && <path d={`M${loop.map((p) => p.join(' ')).join('L')}Z`} fill="#6366f1" fillOpacity=".1" stroke="#6366f1" strokeWidth="2" />}</svg>}
       </div>
-      {doc.people[sel] && move1.pos[sel] && !linking && !grab && !brief && v.k >= 0.6 && <Plus t={t} doc={doc} id={sel} x={move1.pos[sel].x * v.k + v.x} y={move1.pos[sel].y * v.k + v.y} k={v.k} low={SYM / 2 + 20 + labels[sel].length * LINE_H} W={W} mates={unionsOf(doc, sel).map((u) => Math.sign(lay.pos[partnerIn(u, sel)].x - lay.pos[sel].x))} onAdd={(q) => onAdd(q, sel)} />}
+      {at && <TextEdit key={edit.n} t={t} rows={rowsOf} x={(at.x + edit.dx) * v.k + v.x} y={(at.y + edit.dy) * v.k + v.y} W={W} H={H} auto={edit.field === 'degree' && !!kinship(doc, doc.unions[edit.id].a, doc.unions[edit.id].b)} act={act} onClose={() => setEdit((c) => (c === edit ? null : c))} />}
+      {doc.people[sel] && move1.pos[sel] && !at && !linking && !grab && !brief && v.k >= 0.6 && <Plus t={t} doc={doc} id={sel} x={move1.pos[sel].x * v.k + v.x} y={move1.pos[sel].y * v.k + v.y} k={v.k} low={SYM / 2 + 20 + labels[sel].length * LINE_H} W={W} mates={unionsOf(doc, sel).map((u) => Math.sign(lay.pos[partnerIn(u, sel)].x - lay.pos[sel].x))} onAdd={(q) => onAdd(q, sel)} />}
       <div className="absolute right-3 bottom-3 flex flex-col gap-1.5"><div className={`${sel ? 'hidden lg:flex' : 'flex'} flex-col gap-1.5`}>{ctl(I.plus, t.zoomIn, () => zoom(1.25))}{ctl(I.minus, t.zoomOut, () => zoom(0.8))}</div>{Object.values(doc.people).some((p) => p.nudge) && <div data-tidy>{ctl(I.tidy, t.tidy, onTidy)}</div>}{ctl(I.fit, t.fit, fitAll)}</div>
-      {(doc.conditions.length > 0 || doc.ties.length > 0 || marks(doc, t).length > 0) && !onLasso && !(sel && !desk()) && (W < 800 && rows > 4 && !legOpen ? <button data-legend onClick={() => setLegOpen(true)} className={`${BTN} absolute left-3 bottom-3 h-9 px-3`}>{t.legend}</button> : <ul ref={legend} onClick={() => setLegOpen(false)} className={`${W < 800 && rows > 4 ? 'cursor-pointer' : 'pointer-events-none'} absolute left-3 bottom-3 max-w-[60%] space-y-1 bg-white rounded-lg border border-slate-200 px-2.5 py-2 text-slate-800`}>{doc.conditions.map((c, i) => <li key={c.id} className="flex items-center gap-2 text-[11px]"><Swatch i={i} n={doc.conditions.length} size={14} /><span className="min-w-0 break-words">{legendName(c)}</span></li>)}{marks(doc, t).map(([pic, label, bare], i) => <li key={'m' + i} className="flex items-center gap-2 text-[11px]"><svg viewBox="-10 -10 20 20" className="w-3.5 h-3.5 shrink-0" stroke="currentColor" strokeWidth="1.6" fill="none" aria-hidden="true">{pic}{!bare && <rect x="-9" y="-9" width="18" height="18" />}</svg><span className="min-w-0 break-words">{label}</span></li>)}{TIES.filter((k) => doc.ties.some((x) => x.type === k)).map((k) => <li key={k} className="hidden lg:flex items-center gap-2 text-[11px]"><TieIcon type={k} dark={dark} /><span className="min-w-0 break-words">{t[k]}</span></li>)}</ul>)}
+      {(doc.conditions.length > 0 || doc.ties.length > 0 || marks(doc, t).length > 0) && !onLasso && !(sel && !desk()) && (W < 800 && rows > 4 && !legOpen ? <button data-legend onClick={() => setLegOpen(true)} className={`${BTN} absolute left-3 bottom-3 h-9 px-3`}>{t.legend}</button> : <ul ref={legend} onClick={() => setLegOpen(false)} className={`${W < 800 && rows > 4 ? 'cursor-pointer' : 'pointer-events-none'} absolute left-3 bottom-3 max-w-[60%] space-y-1 bg-white rounded-lg border border-slate-200 px-2.5 py-2 text-slate-800`}>{doc.conditions.map((c, i) => <li key={c.id} className="flex items-center gap-2 text-[11px]"><Swatch i={i} n={doc.conditions.length} size={14} />{c.code ? <span className="min-w-0 break-words">{legendName(c)}</span> : <button type="button" data-legend-text title={t.editText} onClick={(e) => { e.stopPropagation(); const b = wrap.current.getBoundingClientRect(), q = e.currentTarget.getBoundingClientRect(); openText(`cond|${c.id}`, q.left - b.left + 110, q.top - b.top); }} className="min-w-0 break-words text-left pointer-events-auto cursor-text hover:underline">{legendName(c)}</button>}</li>)}{marks(doc, t).map(([pic, label, bare], i) => <li key={'m' + i} className="flex items-center gap-2 text-[11px]"><svg viewBox="-10 -10 20 20" className="w-3.5 h-3.5 shrink-0" stroke="currentColor" strokeWidth="1.6" fill="none" aria-hidden="true">{pic}{!bare && <rect x="-9" y="-9" width="18" height="18" />}</svg><span className="min-w-0 break-words">{label}</span></li>)}{TIES.filter((k) => doc.ties.some((x) => x.type === k)).map((k) => <li key={k} className="hidden lg:flex items-center gap-2 text-[11px]"><TieIcon type={k} dark={dark} /><span className="min-w-0 break-words">{t[k]}</span></li>)}</ul>)}
     </div>
   );
 }
@@ -1071,6 +1180,7 @@ function App() {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
   const [showNames, setShowNames] = useState(true);
   const [showRel, setShowRel] = useState(() => store('localStorage', 'ped-show-rel') === '1');
+  const [keys, setKeys] = useState(() => store('localStorage', 'ped-keys') !== '0'); // letter keys on or off
   const [short, setShort] = useState(() => store('localStorage', 'ped-short') !== '0');
   const [tab, setTab] = useState('fam');
   const [added, setFresh] = useState([]); // people just added, waiting for an age
@@ -1146,10 +1256,22 @@ function App() {
       if (dlg) return;
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
       if (e.key === 'Escape') { if (menu) setMenu(''); else if (home) setHome(null); else if (link) setLink(null); else setSel(null); return; }
-      if (typing || !(e.ctrlKey || e.metaKey)) return;
-      const k = e.key.toLowerCase();
-      if (k === 'z') { e.preventDefault(); if (e.shiftKey) redo(); else undo(); }
-      if (k === 'y') { e.preventDefault(); redo(); }
+      // the letter itself, or its place on the keyboard when the layout is Thai
+      const k = /^[a-z]$/i.test(e.key) ? e.key.toLowerCase() : /^Key[A-Z]$/.test(e.code || '') ? e.code[3].toLowerCase() : '';
+      if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+        const go = { s: saveFile, o: () => file.current.click(), p: () => setDlg('export'), ...(typing ? {} : { z: e.shiftKey ? redo : undo, y: redo }) }[k];
+        if (go) { e.preventDefault(); setMenu(''); if (!e.repeat || k === 'z' || k === 'y') go(); }
+        return;
+      }
+      if (typing || e.ctrlKey || e.metaKey || e.altKey || e.repeat || link || home) return;
+      if (e.key === 'F2') { e.preventDefault(); setMenu(''); if (picked) view.current.edit(picked); else say(t.pickFirst); return; }
+      if (e.key === '?') { e.preventDefault(); setMenu(''); setDlg('keys'); return; }
+      const how = Object.keys(ADD).find((x) => ADD[x][0] === k);
+      if (!keys || !(how || k === 'x')) return;
+      e.preventDefault(); // so the letter is not typed into the age box that opens
+      setMenu('');
+      if (!picked) say(t.pickFirst);
+      else if (how) { if (canAdd(doc, picked, how)) grow(how, picked); } else if (isBorn(doc.people[picked])) setField(picked, 'status', doc.people[picked].status === 'dead' ? 'alive' : 'dead');
     };
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
@@ -1180,7 +1302,7 @@ function App() {
   };
   const example = () => { const d = buildExample(); d.meta.title = t.exampleT; d.meta.date = today(); load(d); setSel(null); setDlg(null); };
   const toggleTheme = () => { const n = !dark, el = document.documentElement; el.classList.add('theme-fade'); setTimeout(() => el.classList.remove('theme-fade'), 400); setDark(n); document.documentElement.classList.toggle('dark', n); store('localStorage', 'bdg-theme', n ? 'dark' : 'light'); };
-  const saveFile = () => { const { fitKey, ...d } = h.doc; download(new Blob([JSON.stringify(d, null, 1)], { type: 'application/json' }), `pedigree-${today()}.json`); dirty.current = false; say(t.saved); };
+  const saveFile = () => { const { fitKey, ...d } = live.current.doc; download(new Blob([JSON.stringify(d, null, 1)], { type: 'application/json' }), `pedigree-${today()}.json`); dirty.current = false; say(t.saved); };
   const openFile = async (e) => {
     const f = e.target.files[0];
     e.target.value = '';
@@ -1209,10 +1331,10 @@ function App() {
   const tool = (k, ic, go, { phone, wide, ...extra } = {}) => <button key={k} data-tool={k} onClick={go} aria-label={t[k]} title={t[k]} className={`${BTN} ${wide ? 'hidden md:inline-flex' : 'w-full md:w-auto'} h-11 md:h-9 min-w-0 flex-col md:flex-row !gap-0.5 md:!gap-1.5 px-0.5 md:px-2.5 lg:px-3`} {...extra}><Icon d={ic} /><span className="md:hidden text-[10px] leading-tight max-w-full truncate">{phone || t[k]}</span><span className="hidden md:inline">{t[k]}</span></button>;
   const flag = (k, set, on) => (v = !on) => { set(v); store('localStorage', k, v ? '1' : '0'); }, goneN = picked && picked !== doc.proband ? removalSet(doc, picked).length : 0;
   const menus = !wide ? NONE : [
-    ['file', t.mFile, [['newF', I.file, t.newF, () => setDlg('new')], ['open', I.open, t.open, () => file.current.click()], ['save', I.save, t.save, saveFile], [], ['details', I.edit, t.details, () => setDlg('details')], ['export', I.print, t.export, () => setDlg('export')]]],
+    ['file', t.mFile, [['newF', I.file, t.newF, () => setDlg('new')], ['open', I.open, t.open, () => file.current.click(), { hint: 'Ctrl+O' }], ['save', I.disk, t.save, saveFile, { hint: 'Ctrl+S' }], [], ['details', I.edit, t.details, () => setDlg('details')], ['export', I.print, t.export, () => setDlg('export'), { hint: 'Ctrl+P' }]]],
     ['edit', t.mEdit, [['undo', I.undo, t.undo, undo, { hint: 'Ctrl+Z', disabled: !h.past.length }], ['redo', I.redo, t.redo, redo, { hint: 'Ctrl+Y', disabled: !h.next.length }], [], ['clear', I.x, t.clear, () => act((d) => { clearPerson(d, picked); }), { disabled: !picked }], ['del', I.trash, goneN > 1 ? t.delMore(goneN) : t.del, () => act((d) => { removePerson(d, picked); return null; }, null, t.removed(goneN)), { disabled: !goneN }]]],
     ['view', t.mView, [['zoomIn', I.plus, t.zoomIn, () => view.current.zoom(1.25)], ['zoomOut', I.minus, t.zoomOut, () => view.current.zoom(0.8)], ['fit', I.fit, t.fit, () => view.current.fitAll()], [], ['names', '', t.showNames, () => setShowNames(!showNames), { on: showNames }], ['rel', '', t.showRel, flag('ped-show-rel', setShowRel, showRel), { on: showRel }], ['short', '', t.shortDx, flag('ped-short', setShort, short), { on: short }]]],
-    ['help', t.mHelp, [['guide', I.info, t.guide, () => setDlg('guide')], ['key', I.menu, t.key, () => setDlg('key')], ['example', I.image, t.example, example]]],
+    ['help', t.mHelp, [['guide', I.info, t.guide, () => setDlg('guide')], ['keys', I.edit, t.keysT, () => setDlg('keys'), { hint: '?' }], ['key', I.menu, t.key, () => setDlg('key')], ['example', I.image, t.example, example]]],
   ];
   const files = [['newF', I.file, () => setDlg('new')], ['open', I.open, () => file.current.click()], ['save', I.save, saveFile], ['details', I.edit, () => setDlg('details')]];
   return (
@@ -1234,7 +1356,7 @@ function App() {
           </div>
         </header>
         <input ref={file} type="file" accept=".json,application/json" className="hidden" onChange={openFile} aria-hidden="true" tabIndex={-1} />
-        {wide ? <div className="pt-2"><Ribbon t={t} doc={doc} id={link || home ? null : picked} act={act} grow={grow} setField={setField} startTie={(type) => setLink({ from: picked, type })} onHealth={(x, other) => { setSel(x); setTab('health'); if (other) setTimeout(() => { const e = document.querySelector('[data-cond]'); if (e) e.focus(); }, 60); }} household={() => editHome(null)} review={() => setDlg('review')} met={met} print={() => setDlg('export')} undo={h.past.length ? undo : null} redo={h.next.length ? redo : null} menu={menu} setMenu={setMenu} dark={dark} /></div> :
+        {wide ? <div className="pt-2"><Ribbon t={t} doc={doc} lay={lay} onKin={onKin} startLink={() => setLink({ from: picked })} save={saveFile} keys={keys} id={link || home ? null : picked} act={act} grow={grow} setField={setField} startTie={(type) => setLink({ from: picked, type })} onHealth={(x, other) => { setSel(x); setTab('health'); if (other) setTimeout(() => { const e = document.querySelector('[data-cond]'); if (e) e.focus(); }, 60); }} household={() => editHome(null)} review={() => setDlg('review')} met={met} print={() => setDlg('export')} undo={h.past.length ? undo : null} redo={h.next.length ? redo : null} menu={menu} setMenu={setMenu} dark={dark} /></div> :
         <div className="flex items-center gap-1 md:gap-1.5 px-3 py-2" role="toolbar" aria-label={t.title}>
           <span data-menu-box className="relative flex-1 min-w-0 md:hidden">
             {tool('menu', I.menu, () => setMenu(menu ? '' : 'phone'), { 'aria-expanded': !!menu, 'aria-haspopup': 'true' })}
@@ -1250,7 +1372,7 @@ function App() {
           <button onClick={redo} disabled={!h.next.length} aria-label={t.redo} title={`${t.redo} (Ctrl+Y)`} data-tool="redo" className={`${BTN} h-11 md:h-9 w-9 shrink-0`}><Icon d={I.redo} /></button>
         </div>}
         <main className="flex-1 min-h-0 overflow-hidden bg-white flex flex-col lg:flex-row border-t border-slate-200 relative">
-          <Canvas api={view} doc={doc} lay={lay} labels={labels} t={t} dark={dark} grab={grab} onGrab={link || home ? null : setGrab} onDrop={drop} onTidy={() => act((d) => { Object.values(d.people).forEach((p) => { p.nudge = 0; }); })} sel={home ? home.members : picked || line} onPick={pick} onClear={() => { if (!link && !home) setSel(null); }} linking={!!link || !!home} {...small} fresh={picked && !link && !home ? fresh : NONE} onAdd={grow} onLasso={home ? (ids) => setHome({ ...home, members: new Set([...home.members, ...ids]) }) : null} />
+          <Canvas api={view} act={act} doc={doc} lay={lay} labels={labels} t={t} dark={dark} grab={grab} onGrab={link || home ? null : setGrab} onDrop={drop} onTidy={() => act((d) => { Object.values(d.people).forEach((p) => { p.nudge = 0; }); })} sel={home ? home.members : picked || line} onPick={pick} onClear={() => { if (!link && !home) setSel(null); }} linking={!!link || !!home} {...small} fresh={picked && !link && !home ? fresh : NONE} onAdd={grow} onLasso={home ? (ids) => setHome({ ...home, members: new Set([...home.members, ...ids]) }) : null} />
           {(link || home || !(picked || line)) && !toast && <div className="absolute top-3 left-0 right-0 flex justify-center pointer-events-none px-3"><p className="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-full px-3 py-1.5 flex items-center gap-2" role="status">{home ? t.homeHint : link ? <>{link.art ? t.artHint[link.art] : link.type ? t.tieHint[link.type] || `${t[link.type]}: ${t.tieHint.any}` : t.linkHint} {!link.art && placeName(lay, link.from)}{link.art && <button data-new-donor className="pointer-events-auto font-bold text-indigo-600 underline" onClick={() => { act((d) => { setArt(d, link.from, link.art, null); return link.from; }); setLink(null); }}>{t.newPerson}</button>}<button className="pointer-events-auto font-bold text-indigo-600 underline" onClick={() => setLink(null)}>{t.cancel}</button></> : t.hint}</p></div>}
           <Leaving>{toast && <div className="toast absolute top-3 left-0 right-0 flex justify-center pointer-events-none px-3 z-20"><p role="status" className="text-xs font-semibold text-slate-800 bg-white border border-slate-300 shadow-sm rounded-full px-4 py-2">{toast.text}</p></div>}</Leaving>
           <Leaving>{home && (
@@ -1269,6 +1391,7 @@ function App() {
         {many && pages.length > 1 && pages.map((g, i) => <div key={i} className="tile"><p>{t.pageOf(i + 1, pages.length, g.r, g.c)}</p><Sheet {...paper} t={t} view={g.view} /></div>)}
       </div>
       <Leaving>{dlg === 'new' ? <QuickStart t={t} hasWork={Object.keys(doc.people).length > 1} onClose={() => setDlg(null)} onCreate={(q) => { const d = buildFamily(q); d.meta.date = today(); load(d); setSel(d.proband); setDlg(null); }} onGuide={() => setDlg('guide')} onExample={example} />
+        : dlg === 'keys' ? <KeysModal t={t} on={keys} setOn={(v) => { setKeys(v); store('localStorage', 'ped-keys', v ? '1' : '0'); }} onClose={() => setDlg(null)} />
         : dlg === 'guide' ? <GuideModal t={t} onClose={() => setDlg(null)} onExample={example} />
         : dlg === 'export' ? <ExportModal t={t} {...paper} share={share} setShare={setShare} many={many} setMany={setMany} onImage={exportImage} onPrint={() => window.print()} onClose={() => setDlg(null)} />
         : dlg === 'review' ? <ReviewModal t={t} lay={lay} found={found} onPerson={(x) => { setSel(x); setTab('health'); setDlg(null); }} onClose={() => setDlg(null)} />
