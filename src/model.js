@@ -11,7 +11,7 @@
 const STATUSES = ['alive', 'dead', 'preg', 'sb', 'sab', 'top', 'ect'];
 const TRIANGLE = { sab: 1, top: 1, ect: 1 };
 const MAX_CONDITIONS = 8;
-const DX_CODES = ['dm', 'htn', 'chd', 'stroke', 'lipid', 'thal', 'asthma', 'breast', 'ovary', 'bowel', 'endo', 'lynchx'];
+const DX_CODES = ['dm', 'htn', 'chd', 'stroke', 'lipid', 'thal', 'haem', 'asthma', 'breast', 'ovary', 'bowel', 'endo', 'lynchx'];
 const ART = ['egg', 'sperm', 'gest'];
 
 const blankPerson = (id, sex) => ({
@@ -1095,7 +1095,27 @@ function buildThrones() {
   mkUnion(d, dany, jon);
   return d;
 }
-const EXAMPLES = { family: buildExample, thrones: buildThrones };
+// History: haemophilia B (F9 gene: Rogaev 2009, doi 10.1126/science.1180660) in Queen Victoria's descendants.
+// Carriers are the women known to have passed it on. Children are in birth order; ages are at death.
+function buildVictoria() {
+  const d = newDoc('M'), P = d.people, c = { id: 'c' + d.next++, name: '', code: 'haem' };
+  d.conditions.push(c);
+  // mark: '+' has haemophilia, 'c' carrier
+  const who = (sex, name, age, mark, id = mkPerson(d, sex)) => { Object.assign(P[id], { name, age, status: 'dead', aff: mark === '+' ? { [c.id]: '' } : {}, car: mark === 'c' ? { [c.id]: 1 } : {} }); return id; };
+  const kids = (a, b, list) => mkUnion(d, a, b, list.map((k) => who(...k))).children;
+  const albert = who('M', 'Albert', '42'), queen = who('F', 'Queen Victoria', '81', 'c');
+  const [, , alice, , , , , , beatrice] = kids(albert, queen, [['F', 'Victoria', '60'], ['M', 'Edward VII', '68'], ['F', 'Alice', '35', 'c'], ['M', 'Alfred', '55'], ['F', 'Helena', '77'], ['F', 'Louise', '91'], ['M', 'Arthur', '91'], ['M', 'Leopold', '30', '+', 'p1'], ['F', 'Beatrice', '87', 'c']]);
+  const [, , irene, , , alix] = kids(who('M', 'Louis IV of Hesse', '54'), alice, [['F', 'Victoria', '87'], ['F', 'Elisabeth', '53'], ['F', 'Irene', '87', 'c'], ['M', 'Ernst Ludwig', '68'], ['M', 'Friedrich', '2', '+'], ['F', 'Alix', '46', 'c'], ['F', 'Marie', '4']]);
+  const [aliceA] = kids('p1', who('F', 'Helena of Waldeck', '61'), [['F', 'Alice of Athlone', '97', 'c'], ['M', 'Charles Edward', '69']]);
+  const [, ena, , maurice] = kids(who('M', 'Henry of Battenberg', '37'), beatrice, [['M', 'Alexander', '73'], ['F', 'Victoria Eugenie', '81', 'c'], ['M', 'Leopold', '32', '+'], ['M', 'Maurice', '23']]);
+  P[maurice].notes = 'Haemophilia disputed';
+  kids(who('M', 'Heinrich of Prussia', '66'), irene, [['M', 'Waldemar', '56', '+'], ['M', 'Sigismund', '81'], ['M', 'Heinrich', '4', '+']]);
+  kids(who('M', 'Nicholas II', '50'), alix, [['F', 'Olga', '22'], ['F', 'Tatiana', '21'], ['F', 'Maria', '19'], ['F', 'Anastasia', '17'], ['M', 'Alexei', '13', '+']]);
+  kids(who('M', 'Alexander of Athlone', '82'), aliceA, [['F', 'May', '88'], ['M', 'Rupert', '20', '+'], ['M', 'Maurice', '5 mo']]);
+  kids(who('M', 'Alfonso XIII', '54'), ena, [['M', 'Alfonso', '31', '+'], ['M', 'Jaime', '66'], ['F', 'Beatriz', '93'], ['F', 'Maria Cristina', '84'], ['M', 'Juan', '79'], ['M', 'Gonzalo', '19', '+']]);
+  return d;
+}
+const EXAMPLES = { family: buildExample, victoria: buildVictoria, thrones: buildThrones };
 
 const placeName = (lay, id) => (lay.pos[id] ? `${ROMAN[lay.pos[id].gen] || lay.pos[id].gen + 1}-${lay.pos[id].num}` : '');
 
