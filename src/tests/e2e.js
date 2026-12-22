@@ -11,6 +11,7 @@ window.__pedigreeTests = async () => {
     if (l.rows.flat().length !== ids.length) return 'someone is drawn twice';
     for (const r of l.rows) for (let i = 1; i < r.length; i++) if (l.pos[r[i]].x - l.pos[r[i - 1]].x < GX - 2) return 'symbols too close';
     for (const u of Object.values(d.unions)) for (const c of u.children) if (l.pos[c].y <= Math.max(l.pos[u.a].y, l.pos[u.b].y)) return 'child not below parents';
+    for (const c of l.couples) if (c.pts) for (const p of ids) if (p !== c.u.a && p !== c.u.b && c.pts.slice(1).some((e, i) => { const [x0, y0] = c.pts[i], q = l.pos[p]; return q.x + 19 > Math.min(x0, e[0]) && q.x - 19 < Math.max(x0, e[0]) && q.y + 19 > Math.min(y0, e[1]) && q.y - 19 < Math.max(y0, e[1]); })) return 'a partner line runs through someone';
     const bars = l.couples.filter((c) => c.kids).map((c) => c.kids);
     for (let i = 0; i < bars.length; i++) for (let j = 0; j < i; j++) if (bars[i].barY === bars[j].barY && bars[i].lo <= bars[j].hi && bars[j].lo <= bars[i].hi) return 'sibling lines of two families touch';
     return '';
@@ -221,6 +222,9 @@ window.__pedigreeTests = async () => {
     k = mk(['chd']); k.P[k.fa].aff[k.c.chd] = '55'; k.P[k.mo].aff[k.c.chd] = '65'; k.P[k.un].aff[k.c.chd] = '40'; ok('criteria: heart disease at 55 (male) or 65 (female) is not early', q(k.g) === '', q(k.g));
     k.P[k.fa].aff[k.c.chd] = '54'; k.P[k.mo].aff[k.c.chd] = '64'; ok('criteria: early heart disease', familyCriteria(k.g).hits[0].who.length === 2);
     ok('ages are read carefully', range('40s')[1] < 50 && range('6 mo')[1] === 0.5 && range('about 50') === null && range('<50')[1] < 50);
+    { const g = buildThrones(), by = (n) => Object.keys(g.people).find((x) => g.people[x].name === n), dj = unionsOf(g, by('Jon Snow'))[0];
+      ok('Daenerys and Jon: valid, aunt and nephew, F = 1/4', !throws(() => parseDoc(JSON.stringify(g))) && !check(g) && kinName(g, dj, TEXT.en) === 'aunt and nephew' && kinCoef(g, dj.a, dj.b) === 1 / 4, [check(g), kinCoef(g, dj.a, dj.b), kinName(g, dj, TEXT.en)].join());
+      ok('her parents: siblings whose parents were siblings, F = 3/8', kinCoef(g, by('Aerys II'), by('Rhaella')) === 3 / 8); }
     ok('example family opens and is valid', !throws(() => parseDoc(JSON.stringify(buildExample()))) && !check(buildExample()));
   }
 
@@ -231,7 +235,7 @@ window.__pedigreeTests = async () => {
     const name = `${k === 'a' ? 'father' : 'mother'} and child ${at}${other ? ' with another partner' : ''}`, was = pu.children.join();
     ok(`${name}: can be linked`, linkPartners(g, kid, up));
     const u = unionsOf(g, up).slice(-1)[0], c = addChild(g, kid, 'F', u.id), L = lay(g), cp = L.couples.find((x) => x.id === u.id), hit = Object.entries(L.pos).filter(([p, q]) => p !== up && p !== kid && cp.pts.slice(1).some((e, i) => { const [x0, y0] = cp.pts[i]; return q.x + 19 > Math.min(x0, e[0]) && q.x - 19 < Math.max(x0, e[0]) && q.y + 19 > Math.min(y0, e[1]) && q.y - 19 < Math.max(y0, e[1]); }));
-    ok(`${name}: rows, line, F and reopening`, !check(g) && L.pos[kid].gen === L.pos[up].gen + 1 && L.pos[c].gen === L.pos[kid].gen + 1 && isConsang(g, u) && kinName(g, u, TEXT.en) === 'parent and child' && kinCoef(g, up, kid) === 1 / 4 && !hit.length && pu.children.join() === was && !throws(() => parseDoc(JSON.stringify(g))), [check(g), hit.join()].join());
+    ok(`${name}: rows, line, F and reopening`, !check(g) && L.pos[kid].gen === L.pos[up].gen + 1 && L.pos[c].gen === L.pos[kid].gen + 1 && isConsang(g, u) && /^(father|mother) and (son|daughter)$/.test(kinName(g, u, TEXT.en)) && kinCoef(g, up, kid) === 1 / 4 && !hit.length && pu.children.join() === was && !throws(() => parseDoc(JSON.stringify(g))), [check(g), hit.join()].join());
   }
   {
     const g = buildFamily({ ...none, brothers: 2, sisters: 2 }), sibs = parentsOf(g, 'p1').children, row = () => { const L = lay(g); return sibs.slice().sort((a, b) => L.pos[a].x - L.pos[b].x).join(); }, was = row();
@@ -324,6 +328,11 @@ window.__pedigreeTests = async () => {
   const type = (el, v) => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
   await tick();
   ok('first visit opens the quick start', $('[role=dialog]'));
+  for (const k of Object.keys(EXAMPLES)) {
+    $('[data-example]').click(); await tick(); ok(`example ${k} is in the list`, $(`[data-ex=${k}]`)); $(`[data-ex=${k}]`).click(); await new Promise((r) => setTimeout(r, 400));
+    ok(`example ${k} opens`, $('.canvas [data-person]') && !$('[role=dialog]') && all('.canvas [data-person]').length === Object.keys(EXAMPLES[k]().people).length);
+    $('[data-menu-bar=file]').click(); await tick(); $('[data-menu-item=newF]').click(); await tick();
+  }
   $('[data-create]').click(); await tick();
   ok('draws proband, parents, grandparents', all('[data-person]').length === 7, all('[data-person]').length);
   ok('proband selected', $('[data-panel]'));

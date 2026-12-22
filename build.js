@@ -31,6 +31,12 @@ const mod = (...p) => path.join(TOOLS, 'node_modules', ...p);
   const css = fs.readFileSync(tmp, 'utf8');
   fs.unlinkSync(tmp);
 
+  // A text key used twice would silently replace the first text
+  const twice = require(mod('@babel', 'standalone')).transform(read('app.jsx'), { presets: ['react'], ast: true, code: false }).ast.program.body
+    .flatMap((n) => (n.declarations || []).filter((v) => v.id.name === 'TEXT').flatMap((v) => v.init.properties))
+    .flatMap((l) => { const k = l.value.properties.map((q) => q.key.name || q.key.value); return k.filter((x, i) => k.indexOf(x) !== i); });
+  if (twice.length) throw new Error(`text key used twice: ${twice.join(', ')}`);
+
   const plain = require(mod('@babel', 'standalone')).transform(read('model.js') + '\n' + read('app.jsx'), { presets: ['react'], compact: false }).code;
   // Top-level names are kept: the tests call them
   const js = (await require(mod('terser')).minify(plain, { compress: { passes: 2 }, mangle: true, toplevel: false, format: { comments: false } })).code;

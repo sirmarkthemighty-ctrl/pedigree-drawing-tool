@@ -62,6 +62,7 @@ const TEXT = {
     privacy: 'Nothing is uploaded. The drawing stays in this browser tab until you close it, so save a file to keep it.',
     disc: 'Drawing aid for healthcare professionals. Check the pedigree against the history before using it.',
     keySource: 'Symbols follow the NSGC pedigree standard (2022, corrected 2025). Relationship lines and households are genogram marks. References:', couple: 'Married or partners', consL: 'Consanguineous', twinsMz: 'Identical twins', twinsDz: 'Fraternal twins', unkTwin: 'Twins, type unknown', affected: 'Affected', several: 'Several people', probandK: 'Proband (P): first affected person to seek care', consK: 'Consultand: person asking for advice', adoptK: 'Adopted (dashed line = adopted in)', numK: 'Roman numeral = generation, number = person',
+    kinPair: (k, a, b) => (k === '0,1' ? `${{ M: 'father', F: 'mother' }[a] || 'parent'} and ${{ M: 'son', F: 'daughter' }[b] || 'child'}` : `${{ M: 'uncle', F: 'aunt' }[a] || 'uncle/aunt'} and ${{ M: 'nephew', F: 'niece' }[b] || 'niece/nephew'}`),
     kin: { '0,1': 'parent and child', '1,1': 'siblings', '1,2': 'uncle/aunt and niece/nephew', '2,2': '1st cousins', '2,3': '1st cousins once removed', '3,3': '2nd cousins', '3,4': '2nd cousins once removed', '4,4': '3rd cousins' }, related: 'related',
     dxAt: 'dx', yr: 'y', dAt: 'd.',
     tabs: { fam: 'Family', health: 'Health', more: 'More' }, menu: 'Menu', next: 'Next', nextP: 'Next person', prevP: 'Previous person', added: 'Added', plus: { parents: 'Add parents', partner: 'Add partner', sib: 'Add brother or sister', child: 'Add child' }, shortDx: 'Short disease names on the drawing (e.g. DM 50)', dxK: 'Diagnosed (number = age at diagnosis)',
@@ -70,7 +71,7 @@ const TEXT = {
     editText: 'Edit text', autoText: 'Leave empty to use the automatic text.', condName: 'Condition',
     sibBtn: 'Sibling', childBtn: 'Child', selNow: 'Selected', selNone: 'No one', partnerNew: 'New partner', partnerMore: 'Partner options', keysT: 'Keyboard shortcuts', keysNote: 'Letter keys act on the selected person and wait while you type in a box.', keysOn: 'Use letter keys', keysMenu: 'Show this list',
     kinQ: 'Partner is a relative', kinIs: "The partner is this person's", kinT: { c1: '1st cousin', c2: '2nd cousin', cc: "1st cousin's child", pc: "Parent's 1st cousin", ua: 'Uncle or aunt', nn: 'Niece or nephew', other: 'Other' }, kinMine: 'Related through this person’s', kinTheirs: 'Related through the partner’s', father: 'Father', mother: 'Mother', kinDraw: 'Draw the shared ancestors', kinHint: 'Shared ancestors are added to the drawing. Check that the lines match the history.', kinBad: 'These families cannot be joined this way, because their earlier generations are already drawn or a donor or adoption breaks the blood line', kinOr: 'If the relative is already on the drawing:', half: (x) => `half ${x}`, dbl: (x) => `double ${x}`, fCoef: 'Inbreeding coefficient (F) of their children', fNote: 'Estimate from the relatives drawn. Relatedness that is not drawn is not counted.',
-    crash: 'Something went wrong', crashDo: 'Your drawing is kept in this tab. Reload to continue; the last change may be missing.', reload: 'Reload', legend: 'Legend', export: 'Print / image', review: 'Criteria', guide: 'Short guide', example: 'See an example', exampleT: 'Made-up family', version: 'Version', full: 'Full record', shareable: 'Shareable',
+    crash: 'Something went wrong', crashDo: 'Your drawing is kept in this tab. Reload to continue; the last change may be missing.', reload: 'Reload', legend: 'Legend', export: 'Print / image', review: 'Criteria', guide: 'Short guide', example: 'See an example', exPick: 'Examples', exOpen: 'Opens in place of the current drawing. Undo brings it back.', cases: { family: ['Made-up family', 'Breast and ovarian cancer over three generations, with relationships and a household'], thrones: ['Daenerys Targaryen and Jon Snow', 'Fiction. Aunt and nephew, after two generations of brother and sister marriages'] }, version: 'Version', full: 'Full record', shareable: 'Shareable',
     shareHides: 'Leaves out names, notes, residence, ethnicity, sex at birth, occupation, smoking, alcohol, caregiver, reasons and years, relationship lines, households and the sheet heading. Ages from 90 are shown as 90+.', shareWarn: 'This is not full anonymisation: a family can still be recognised from its shape, ages or a rare disease. Check the preview first.', fullWarn: 'Includes everything entered, such as names, abuse and conflict.', paper: 'Paper', onePage: 'One page', manyPages: (n) => `${n} pages, larger`, pageOf: (a, b, r, c) => `Page ${a} of ${b} (row ${r}, column ${c})`, preview: 'Preview',
     carrierOf: 'carrier:', carrierK: 'Lines = carrier', affectedK: 'Solid = affected', presymK: 'Upright line = gene found, no symptoms yet', common: 'Common conditions', birthSex: 'Sex assigned at birth, if different', AMAB: 'Male (AMAB)', AFAB: 'Female (AFAB)', UAAB: 'Unassigned (UAAB)', noKids: 'No children', reason: 'Reason', reasonPh: 'e.g. vasectomy',
     social: 'Social history', smoke: 'Smoking', drink: 'Alcohol', never: 'Never', ex: 'Ex-smoker', now: 'Smoker', no: 'None', yes: 'Drinks', harm: 'Harmful use', notRec: 'Not recorded', job: 'Occupation', carer: 'Main caregiver', year: 'Year married or together', endYear: 'Year separated or divorced', m_: 'm.', sep_: 'sep.', div_: 'div.',
@@ -104,6 +105,7 @@ const TEXT = {
     privacy: 'ไม่มีการส่งข้อมูลออก แผนผังอยู่ในแท็บนี้จนกว่าจะปิด ให้บันทึกไฟล์หากต้องการเก็บไว้',
     disc: 'เครื่องมือช่วยวาดสำหรับบุคลากรทางการแพทย์ ตรวจสอบกับประวัติก่อนนำไปใช้',
     keySource: 'สัญลักษณ์ตามมาตรฐาน NSGC (2022 แก้ไข 2025) เส้นความสัมพันธ์และครัวเรือนเป็นสัญลักษณ์ genogram อ้างอิง:', couple: 'คู่', consL: 'แต่งงานในเครือญาติ', twinsMz: 'แฝดเหมือน', twinsDz: 'แฝดต่างไข่', unkTwin: 'แฝด ไม่ทราบชนิด', affected: 'เป็นโรค', several: 'หลายคน', probandK: 'Proband (P): ผู้ป่วยคนแรกที่มารับการรักษา', consK: 'ผู้ขอคำปรึกษา (consultand)', adoptK: 'บุตรบุญธรรม (เส้นประ = รับเข้ามา)', numK: 'เลขโรมัน = รุ่น, ตัวเลข = บุคคล',
+    kinPair: (k, a, b) => (k === '0,1' ? `${{ M: 'พ่อ', F: 'แม่' }[a] || 'พ่อ/แม่'}กับ${{ M: 'ลูกชาย', F: 'ลูกสาว' }[b] || 'ลูก'}` : `${{ M: 'ลุง/น้า/อา', F: 'ป้า/น้า/อา' }[a] || 'ลุงป้าน้าอา'}กับ${{ M: 'หลานชาย', F: 'หลานสาว' }[b] || 'หลาน'}`),
     kin: { '0,1': 'พ่อ/แม่กับลูก', '1,1': 'พี่น้อง', '1,2': 'ลุงป้าน้าอากับหลาน', '2,2': 'ลูกพี่ลูกน้อง', '2,3': '1st cousins once removed', '3,3': '2nd cousins', '3,4': '2nd cousins once removed', '4,4': '3rd cousins' }, related: 'เป็นญาติกัน',
     dxAt: 'วินิจฉัย', yr: 'ปี', dAt: 'เสียชีวิต',
     tabs: { fam: 'ครอบครัว', health: 'สุขภาพ', more: 'อื่น ๆ' }, menu: 'เมนู', next: 'ถัดไป', nextP: 'คนถัดไป', prevP: 'คนก่อนหน้า', added: 'เพิ่มแล้ว', plus: { parents: 'เพิ่มพ่อแม่', partner: 'เพิ่มคู่', sib: 'เพิ่มพี่น้อง', child: 'เพิ่มลูก' }, shortDx: 'ใช้ชื่อโรคแบบย่อในแผนผัง (เช่น DM 50)', dxK: 'ได้รับการวินิจฉัย (ตัวเลข = อายุที่วินิจฉัย)',
@@ -112,7 +114,7 @@ const TEXT = {
     editText: 'แก้ไขข้อความ', autoText: 'เว้นว่างเพื่อใช้ข้อความอัตโนมัติ', condName: 'ชื่อโรค',
     sibBtn: 'พี่น้อง', childBtn: 'ลูก', selNow: 'เลือกอยู่', selNone: 'ยังไม่เลือก', partnerNew: 'เพิ่มคู่', partnerMore: 'ตัวเลือกของคู่', keysT: 'ปุ่มลัด', keysNote: 'ปุ่มตัวอักษรใช้กับบุคคลที่เลือก และไม่ทำงานขณะพิมพ์ในช่อง', keysOn: 'ใช้ปุ่มตัวอักษร', keysMenu: 'แสดงรายการนี้',
     kinQ: 'คู่เป็นญาติกัน', kinIs: 'คู่มีความเกี่ยวข้องเป็น', kinT: { c1: 'ลูกพี่ลูกน้อง (1st cousin)', c2: '2nd cousin', cc: 'ลูกของลูกพี่ลูกน้อง', pc: 'ลูกพี่ลูกน้องของพ่อ/แม่', ua: 'ลุง ป้า น้า อา', nn: 'หลาน (ลูกของพี่น้อง)', other: 'อื่น ๆ' }, kinMine: 'เป็นญาติผ่านทางฝ่ายบุคคลนี้', kinTheirs: 'เป็นญาติผ่านทางฝ่ายคู่', father: 'พ่อ', mother: 'แม่', kinDraw: 'วาดบรรพบุรุษร่วม', kinHint: 'ระบบจะเพิ่มบรรพบุรุษร่วมในแผนผัง โปรดตรวจว่าเส้นตรงกับประวัติ', kinBad: 'เชื่อมสองครอบครัวแบบนี้ไม่ได้ เพราะวาดรุ่นก่อนหน้าไว้แล้ว หรือมีผู้บริจาคหรือการรับบุตรบุญธรรมคั่นสายเลือด', kinOr: 'หากญาติคนนี้อยู่ในแผนผังแล้ว', half: (x) => `${x} (half)`, dbl: (x) => `${x} (double)`, fCoef: 'สัมประสิทธิ์การผสมเลือดชิด (F) ของลูก', fNote: 'ประมาณจากญาติที่วาดไว้ ไม่นับความเป็นญาติที่ไม่ได้วาด',
-    crash: 'เกิดข้อผิดพลาด', crashDo: 'แผนผังยังอยู่ในแท็บนี้ โหลดใหม่เพื่อทำต่อ การแก้ไขล่าสุดอาจหายไป', reload: 'โหลดใหม่', legend: 'คำอธิบาย', export: 'พิมพ์/รูปภาพ', review: 'เกณฑ์', guide: 'วิธีใช้ย่อ', example: 'ดูตัวอย่าง', exampleT: 'ครอบครัวสมมติ', version: 'รูปแบบ', full: 'ข้อมูลครบ', shareable: 'สำหรับเผยแพร่',
+    crash: 'เกิดข้อผิดพลาด', crashDo: 'แผนผังยังอยู่ในแท็บนี้ โหลดใหม่เพื่อทำต่อ การแก้ไขล่าสุดอาจหายไป', reload: 'โหลดใหม่', legend: 'คำอธิบาย', export: 'พิมพ์/รูปภาพ', review: 'เกณฑ์', guide: 'วิธีใช้ย่อ', example: 'ดูตัวอย่าง', exPick: 'ตัวอย่าง', exOpen: 'เปิดแทนแผนผังปัจจุบัน กดเลิกทำเพื่อเรียกคืนได้', cases: { family: ['ครอบครัวสมมติ', 'มะเร็งเต้านมและรังไข่ในสามรุ่น พร้อมความสัมพันธ์และครัวเรือน'], thrones: ['Daenerys Targaryen และ Jon Snow', 'เรื่องแต่ง ป้า/น้ากับหลาน หลังการแต่งงานระหว่างพี่น้องสองรุ่น'] }, version: 'รูปแบบ', full: 'ข้อมูลครบ', shareable: 'สำหรับเผยแพร่',
     shareHides: 'ตัดชื่อ หมายเหตุ ที่อยู่ เชื้อชาติ เพศกำเนิด อาชีพ บุหรี่ แอลกอฮอล์ ผู้ดูแล เหตุผลและปี เส้นความสัมพันธ์ ครัวเรือน และหัวกระดาษออก อายุตั้งแต่ 90 ปีแสดงเป็น 90+', shareWarn: 'ไม่ใช่การทำให้ระบุตัวตนไม่ได้โดยสมบูรณ์ ครอบครัวอาจยังถูกจำได้จากโครงสร้าง อายุ หรือโรคหายาก ตรวจตัวอย่างก่อนทุกครั้ง', fullWarn: 'มีข้อมูลทั้งหมดที่กรอก เช่น ชื่อ การทำร้าย และความขัดแย้ง', paper: 'กระดาษ', onePage: 'หน้าเดียว', manyPages: (n) => `${n} หน้า ขนาดใหญ่ขึ้น`, pageOf: (a, b, r, c) => `หน้า ${a} จาก ${b} (แถว ${r} คอลัมน์ ${c})`, preview: 'ตัวอย่าง',
     carrierOf: 'พาหะ', carrierK: 'ลายเส้น = พาหะ', affectedK: 'ทึบ = เป็นโรค', presymK: 'เส้นตั้ง = พบยีน ยังไม่มีอาการ', common: 'โรคที่พบบ่อย', birthSex: 'เพศกำเนิด หากต่างจากปัจจุบัน', AMAB: 'ชาย (AMAB)', AFAB: 'หญิง (AFAB)', UAAB: 'ไม่ได้ระบุ (UAAB)', noKids: 'ไม่มีบุตร', reason: 'เหตุผล', reasonPh: 'เช่น ทำหมันชาย',
     social: 'ประวัติทางสังคม', smoke: 'บุหรี่', drink: 'แอลกอฮอล์', never: 'ไม่เคยสูบ', ex: 'เคยสูบ เลิกแล้ว', now: 'สูบบุหรี่', no: 'ไม่ดื่ม', yes: 'ดื่ม', harm: 'ดื่มแบบอันตราย', notRec: 'ไม่ได้บันทึก', job: 'อาชีพ', carer: 'ผู้ดูแลหลัก', year: 'ปีที่แต่งงานหรืออยู่ด้วยกัน', endYear: 'ปีที่แยกหรือหย่า', m_: 'แต่ง', sep_: 'แยก', div_: 'หย่า',
@@ -133,7 +135,7 @@ const codeFor = (name) => { const n = name.trim().toLowerCase(); return DX_CODES
 const DX_SHORT = { dm: 'DM', htn: 'HT', chd: 'CHD', stroke: 'Stroke', lipid: 'DLP', thal: 'Thal', asthma: 'Asthma', breast: 'Breast CA', ovary: 'Ovarian CA', bowel: 'CRC', endo: 'Endometrial CA', lynchx: 'Bowel/ureter CA' };
 const named = (doc, t, short) => ({ ...doc, conditions: doc.conditions.map((c) => ({ ...c, ...(c.code ? { name: t.dx[c.code] } : {}), ...(short ? { abbr: DX_SHORT[c.code] || c.name } : {}) })) });
 // "1st cousins", "half 1st cousins", "double 1st cousins", or '' when no shared ancestor is drawn
-const kinName = (doc, u, t) => { const k = kinship(doc, u.a, u.b), n = k ? sharedCount(doc, u.a, u.b) : 0, x = k && (t.kin[k.join(',')] || t.related); return !k ? '' : k[0] > 0 && n === 1 ? t.half(x) : k.join() === '2,2' && n === 4 ? t.dbl(x) : x; };
+const kinName = (doc, u, t) => { const k = kinship(doc, u.a, u.b), n = k ? sharedCount(doc, u.a, u.b) : 0, key = k && k.join(','), e = (key === '0,1' || key === '1,2') && elder(doc, u.a, u.b), x = k && (e ? t.kinPair(key, ...e.map((q) => doc.people[q].sex)) : t.kin[key] || t.related); return !k ? '' : k[0] > 0 && n === 1 ? t.half(x) : k.join() === '2,2' && n === 4 ? t.dbl(x) : x; };
 const fraction = (v) => { let b = 1; while (v * b !== Math.round(v * b) && b < 2 ** 30) b *= 2; return `${v * b}/${b} (${+(v * 100).toPrecision(3)}%)`; };
 const legendName = (c) => (c.abbr && c.abbr !== c.name ? `${c.abbr} = ${c.name}` : c.name);
 const REFS = [['Bennett 2022', 'https://doi.org/10.1002/jgc4.1621'], ['Correction 2025', 'https://doi.org/10.1002/jgc4.2020']];
@@ -551,6 +553,14 @@ function KeysModal({ t, on, setOn, onClose }) {
       </div>
       <p className="text-xs text-slate-600">{t.keysNote}</p>
       <Toggle data-keys-on on={on} onClick={() => setOn(!on)}>{t.keysOn}</Toggle>
+    </Modal>
+  );
+}
+function ExamplesModal({ t, onPick, onClose }) {
+  return (
+    <Modal title={t.exPick} t={t} onClose={onClose}>
+      <ul className="space-y-2">{Object.keys(EXAMPLES).map((k) => <li key={k}><button type="button" data-ex={k} onClick={() => onPick(k)} className="w-full text-left rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-4 py-3"><b className="block text-sm text-slate-800">{t.cases[k][0]}</b><span className="block mt-0.5 text-xs text-slate-600">{t.cases[k][1]}</span></button></li>)}</ul>
+      <p className="text-xs text-slate-600">{t.exOpen}</p>
     </Modal>
   );
 }
@@ -1342,7 +1352,7 @@ function App() {
     if (!act((d) => (link.type ? setTie(d, link.from, id, link.type) : linkPartners(d, link.from, id)) && link.from)) say(t.linkBad);
     setLink(null);
   };
-  const example = () => { const d = buildExample(); d.meta.title = t.exampleT; d.meta.date = today(); load(d); setSel(null); setDlg(null); };
+  const example = (k) => { const d = EXAMPLES[k](); d.meta.title = t.cases[k][0]; d.meta.date = today(); load(d); setSel(null); setDlg(null); };
   const toggleTheme = () => { const n = !dark, el = document.documentElement; el.classList.add('theme-fade'); setTimeout(() => el.classList.remove('theme-fade'), 400); setDark(n); document.documentElement.classList.toggle('dark', n); store('localStorage', 'bdg-theme', n ? 'dark' : 'light'); };
   const saveFile = () => { const { fitKey, ...d } = live.current.doc; download(new Blob([JSON.stringify(d, null, 1)], { type: 'application/json' }), `pedigree-${today()}.json`); dirty.current = false; say(t.saved); };
   const openFile = async (e) => {
@@ -1376,7 +1386,7 @@ function App() {
     ['file', t.mFile, [['newF', I.file, t.newF, () => setDlg('new')], ['open', I.open, t.open, () => file.current.click(), { hint: 'Ctrl+O' }], ['save', I.disk, t.save, saveFile, { hint: 'Ctrl+S' }], [], ['details', I.edit, t.details, () => setDlg('details')], ['export', I.print, t.export, () => setDlg('export'), { hint: 'Ctrl+P' }]]],
     ['edit', t.mEdit, [['undo', I.undo, t.undo, undo, { hint: 'Ctrl+Z', disabled: !h.past.length }], ['redo', I.redo, t.redo, redo, { hint: 'Ctrl+Y', disabled: !h.next.length }], [], ['clear', I.x, t.clear, () => act((d) => { clearPerson(d, picked); }), { disabled: !picked }], ['del', I.trash, goneN > 1 ? t.delMore(goneN) : t.del, () => act((d) => { removePerson(d, picked); return null; }, null, t.removed(goneN)), { disabled: !goneN }]]],
     ['view', t.mView, [['zoomIn', I.plus, t.zoomIn, () => view.current.zoom(1.25)], ['zoomOut', I.minus, t.zoomOut, () => view.current.zoom(0.8)], ['fit', I.fit, t.fit, () => view.current.fitAll()], [], ['names', '', t.showNames, () => setShowNames(!showNames), { on: showNames }], ['rel', '', t.showRel, flag('ped-show-rel', setShowRel, showRel), { on: showRel }], ['short', '', t.shortDx, flag('ped-short', setShort, short), { on: short }]]],
-    ['help', t.mHelp, [['guide', I.info, t.guide, () => setDlg('guide')], ['keys', I.edit, t.keysT, () => setDlg('keys'), { hint: '?' }], ['key', I.menu, t.key, () => setDlg('key')], ['example', I.image, t.example, example]]],
+    ['help', t.mHelp, [['guide', I.info, t.guide, () => setDlg('guide')], ['keys', I.edit, t.keysT, () => setDlg('keys'), { hint: '?' }], ['key', I.menu, t.key, () => setDlg('key')], ['example', I.image, t.example, () => setDlg('examples')]]],
   ];
   const files = [['newF', I.file, () => setDlg('new')], ['open', I.open, () => file.current.click()], ['save', I.save, saveFile], ['details', I.edit, () => setDlg('details')]];
   return (
@@ -1432,9 +1442,10 @@ function App() {
         <div className="whole"><Sheet {...paper} t={t} /></div>
         {many && pages.length > 1 && pages.map((g, i) => <div key={i} className="tile"><p>{t.pageOf(i + 1, pages.length, g.r, g.c)}</p><Sheet {...paper} t={t} view={g.view} /></div>)}
       </div>
-      <Leaving>{dlg === 'new' ? <QuickStart t={t} hasWork={Object.keys(doc.people).length > 1} onClose={() => setDlg(null)} onCreate={(q) => { const d = buildFamily(q); d.meta.date = today(); load(d); setSel(d.proband); setDlg(null); }} onGuide={() => setDlg('guide')} onExample={example} />
+      <Leaving>{dlg === 'new' ? <QuickStart t={t} hasWork={Object.keys(doc.people).length > 1} onClose={() => setDlg(null)} onCreate={(q) => { const d = buildFamily(q); d.meta.date = today(); load(d); setSel(d.proband); setDlg(null); }} onGuide={() => setDlg('guide')} onExample={() => setDlg('examples')} />
+        : dlg === 'examples' ? <ExamplesModal t={t} onPick={example} onClose={() => setDlg(null)} />
         : dlg === 'keys' ? <KeysModal t={t} on={keys} setOn={(v) => { setKeys(v); store('localStorage', 'ped-keys', v ? '1' : '0'); }} onClose={() => setDlg(null)} />
-        : dlg === 'guide' ? <GuideModal t={t} onClose={() => setDlg(null)} onExample={example} />
+        : dlg === 'guide' ? <GuideModal t={t} onClose={() => setDlg(null)} onExample={() => setDlg('examples')} />
         : dlg === 'export' ? <ExportModal t={t} {...paper} share={share} setShare={setShare} many={many} setMany={setMany} onImage={exportImage} onPrint={() => window.print()} onClose={() => setDlg(null)} />
         : dlg === 'review' ? <ReviewModal t={t} lay={lay} found={found} onPerson={(x) => { setSel(x); setTab('health'); setDlg(null); }} onClose={() => setDlg(null)} />
         : dlg === 'key' ? <KeyModal t={t} dark={dark} onClose={() => setDlg(null)} />
