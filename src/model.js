@@ -216,6 +216,13 @@ function sharedCount(d, a, b) {
   const A = ancestors(d, a), B = ancestors(d, b), k = kinship(d, a, b);
   return k ? [...A].filter(([x, n]) => B.has(x) && n + B.get(x) === k[0] + k[1]).length : 0;
 }
+// [elder, younger] by steps to the nearest shared ancestor, or null when they are level
+function elder(d, a, b) {
+  const A = ancestors(d, a), B = ancestors(d, b);
+  let best = null;
+  A.forEach((n, x) => { if (B.has(x) && (!best || n + B.get(x) < best[0] + best[1])) best = [n, B.get(x)]; });
+  return !best || best[0] === best[1] ? null : best[0] < best[1] ? [a, b] : [b, a];
+}
 // Coefficient of kinship of two people = inbreeding coefficient F of a child of theirs, over every path in the drawing.
 // People without drawn parents count as unrelated. Identical twins count as one person.
 function kinCoef(d, a, b) {
@@ -467,7 +474,7 @@ function ordering(d, gen) {
       u = up;
     }
   };
-  const apart = (u) => !!lineOf(d, u) || (!!parentsOf(d, u.a) && parentsOf(d, u.a) === parentsOf(d, u.b));
+  const apart = (u) => !!lineOf(d, u) || (gen[u.a] !== gen[u.b] && !!kinship(d, u.a, u.b)) || (!!parentsOf(d, u.a) && parentsOf(d, u.a) === parentsOf(d, u.b));
   const cluster = (p) => {
     const row = [p], used = [];
     placed.add(p);
@@ -523,17 +530,21 @@ function ordering(d, gen) {
   return rows;
 }
 
-// The line between a parent and child who are partners leaves the parent on side s, and reaches the child on side sd,
+// Partners from neighbouring generations (parent and child, aunt and nephew): the line leaves the elder on side s, and reaches the other on side sd,
 // where a place is kept free beside them. Sides without a partner are taken first.
 const LINE_X = 90, LINE_DROP = 55;
 function lineSides(d, rows) {
   const out = {}, col = {}, taken = {};
   rows.forEach((r, g) => r.forEach((p, i) => { col[p] = [g, i]; taken[p] = {}; }));
-  const list = Object.values(d.unions).map((u) => [u, lineOf(d, u)]);
-  list.forEach(([u, ln]) => { if (!ln && col[u.a] && col[u.b] && col[u.a][0] === col[u.b][0]) { const k = col[u.a][1] < col[u.b][1] ? 1 : -1; taken[u.a][k] = taken[u.b][-k] = true; } });
+  // the elder is the one drawn higher; partners further apart than one row keep a straight line
+  const list = Object.values(d.unions).map((u) => { const n = col[u.b][0] - col[u.a][0]; return [u, n === 1 ? { up: u.a, low: u.b } : n === -1 ? { up: u.b, low: u.a } : null]; });
+  list.forEach(([u, ln]) => { if (!ln && col[u.a][0] === col[u.b][0]) { const k = col[u.a][1] < col[u.b][1] ? 1 : -1; taken[u.a][k] = taken[u.b][-k] = true; } });
   list.forEach(([u, ln]) => {
     if (!ln) return;
-    const s = taken[ln.up][-1] && !taken[ln.up][1] ? 1 : -1, sd = taken[ln.low][s] && !taken[ln.low][-s] ? -s : s;
+    // towards each other when the younger one's parents stand beside the elder; away from the arrow at the lower left of the proband
+    const free = (p, want) => (taken[p][want] && !taken[p][-want] ? -want : want), pu = parentsOf(d, ln.low);
+    const near = pu && pu.a !== ln.up && pu.b !== ln.up ? [pu.a, pu.b].find((p) => col[p][0] === col[ln.up][0]) : null, to = near ? (col[near][1] > col[ln.up][1] ? 1 : -1) : 0;
+    const s = free(ln.up, ln.up === d.proband || d.people[ln.up].consultand ? 1 : to || -1), sd = free(ln.low, to ? -to : s);
     out[u.id] = { ...ln, s, sd };
     taken[ln.up][s] = taken[ln.low][sd] = true;
   });
@@ -1063,6 +1074,28 @@ function buildExample() {
   saveHome(d, null, '', ['p1', h, ...un.children]);
   return d;
 }
+
+// Fiction: Daenerys Targaryen and Jon Snow. Ancestors as in the books, Jon's parents and the couple as in the TV series.
+// Two generations of brother and sister marriages come before an aunt and nephew.
+function buildThrones() {
+  const d = newDoc('F'), P = d.people, dany = 'p1';
+  const dead = (id, name) => { P[id].name = name; P[id].status = 'dead'; return id; };
+  const top = mkUnion(d, dead(mkPerson(d, 'M'), 'Aegon V'), dead(mkPerson(d, 'F'), 'Betha'));
+  // each couple: a brother and a sister from the couple above
+  const pair = (u, him, her) => { const a = dead(mkPerson(d, 'M'), him), b = dead(mkPerson(d, 'F'), her); u.children.push(a, b); return mkUnion(d, a, b); };
+  const last = pair(pair(top, 'Jaehaerys II', 'Shaera'), 'Aerys II', 'Rhaella');
+  const rhaegar = dead(mkPerson(d, 'M'), 'Rhaegar'), viserys = dead(mkPerson(d, 'M'), 'Viserys');
+  P[dany].name = 'Daenerys';
+  last.children.push(rhaegar, viserys, dany);
+  const starks = mkUnion(d, dead(mkPerson(d, 'M'), 'Rickard Stark'), dead(mkPerson(d, 'F'), 'Lyarra'));
+  const lyanna = dead(mkPerson(d, 'F'), 'Lyanna Stark'), jon = mkPerson(d, 'M');
+  starks.children.push(dead(mkPerson(d, 'M'), 'Brandon'), dead(mkPerson(d, 'M'), 'Eddard'), lyanna, mkPerson(d, 'M'));
+  P[starks.children[3]].name = 'Benjen'; P[jon].name = 'Jon Snow';
+  mkUnion(d, rhaegar, lyanna, [jon]);
+  mkUnion(d, dany, jon);
+  return d;
+}
+const EXAMPLES = { family: buildExample, thrones: buildThrones };
 
 const placeName = (lay, id) => (lay.pos[id] ? `${ROMAN[lay.pos[id].gen] || lay.pos[id].gen + 1}-${lay.pos[id].num}` : '');
 
