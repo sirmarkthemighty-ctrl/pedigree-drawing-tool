@@ -239,6 +239,32 @@ window.__pedigreeTests = async () => {
       ok('a moving outline that passes the edge still closes', l.length === 1 && l[0].every(Boolean));
       const one = layout(buildThrones(), {}), two = buildExample(), b2 = layout(two, {}); one.homes = b2.homes.map((h) => ({ ...h, X0: h.X0 - 900, Y0: h.Y0 - 300 }));
       ok('and an outline from another drawing does too', [0, 0.05, 0.3, 0.6, 0.9].every((q) => mixLayout(two, one, b2, q).homes.every((h) => h.loops.every((x) => x.every(Boolean))))); }
+    { const g = buildRudeus(), by = (n) => Object.keys(g.people).find((x) => g.people[x].name === n), us = unionsOf(g, 'p1');
+      ok('Rudeus: valid, three partners, Eris a second cousin (F = 1/64)', !throws(() => parseDoc(JSON.stringify(g))) && !check(g) && us.length === 3 && kinCoef(g, 'p1', by('Eris')) === 1 / 64 && !kinship(g, 'p1', by('Roxy')), [check(g), kinCoef(g, 'p1', by('Eris'))].join());
+      ok('Aisha is a half-sister', sharedCount(g, 'p1', by('Aisha')) === 1 && sharedCount(g, 'p1', by('Norn')) === 2); }
+    for (const [n, g] of [['Rudeus', buildRudeus()], ...[3, 4, 5].map((k) => { const d = newDoc('M'); for (let i = 0; i < k; i++) { const q = addPartner(d, 'p1'), u = unionsOf(d, 'p1').slice(-1)[0]; u.children.push(mkPerson(d, 'M'), mkPerson(d, 'F')); if (!q) break; } return [`${k} partners`, d]; })]) {
+      const l = layout(g, {}), xs = {}; let same = '';
+      Object.values(g.unions).filter((u) => u.children.length).forEach((u) => { const q = l.pos[u.a], w = l.pos[u.b], v = (q.x + w.x) / 2 + l.geo[u.id].dx; (xs[q.gen] = xs[q.gen] || []).forEach((z) => { if (Math.abs(z - v) < 8) same += `${u.id} `; }); xs[q.gen].push(v); });
+      ok(`${n}: each couple has its own line to the children`, !same, same);
+    }
+    { const g = buildOedipus(), u = Object.values(g.unions)[1];
+      ok('Oedipus: valid, mother and son, F = 1/4', !throws(() => parseDoc(JSON.stringify(g))) && !check(g) && kinName(g, u, TEXT.en) === 'mother and son' && kinCoef(g, u.a, u.b) === 1 / 4, [check(g), kinCoef(g, u.a, u.b)].join()); }
+    { const g = buildExample(), ids = Object.keys(g.people), l0 = layout(g, {});
+      g.memos.push({ id: 'm900', text: 'Lives with aunt\nsince 2019', near: 'p1', dx: 60, dy: -70 }); g.look.size = 'xl';
+      const b = parseDoc(JSON.stringify(g));
+      ok('text notes and text size are saved in the file', b.memos[0].text === 'Lives with aunt\nsince 2019' && b.memos[0].dy === -70 && b.look.size === 'xl' && b.next > 900);
+      ok('a note is left out of the shareable version', !JSON.stringify(shareDoc(g)).includes('Lives with aunt'));
+      ok('a note to a missing person is refused', throws(() => parseDoc(JSON.stringify({ ...g, memos: [{ id: 'm1', text: 'x', near: 'p999' }] }))));
+      const l1 = layout(g, rooms(g, Object.fromEntries(ids.map((x) => [x, ['a', 'b', 'c']])))), l2 = layout({ ...g, look: { ...g.look, size: '' } }, Object.fromEntries(ids.map((x) => [x, ['a', 'b', 'c']])));
+      ok('larger text gets more room between generations', l1.y[1] > l2.y[1] && l1.memos[0].x === l1.pos.p1.x + 60);
+      const far = { ...g, memos: [{ id: 'm1', text: 'far away', near: 'p1', dx: 2000, dy: -900 }] }, lf = layout(far, {}), m = lf.memos[0];
+      ok('the sheet grows to hold a note placed outside it', lf.box.y <= m.y && lf.box.x + lf.box.w >= m.x + m.w && lf.box.w > l0.box.w);
+      const h = cloneDoc(g), other = ids.find((x) => x !== 'p1' && removalSet(g, x).length); h.memos[0].near = other; const many = ids.filter((x) => x !== 'p1'), k = removeMany(h, many);
+      ok('deleting several people keeps the proband and the note', Object.keys(h.people).join() === 'p1' && k === ids.length - 1 && h.memos[0].near === 'p1' && !check(h));
+      const c = g.conditions[0].id, e = cloneDoc(g); markMany(e, ids, c, true); ok('marking several keeps ages already typed', ids.every((x) => c in e.people[x].aff) && e.people.p1.aff[c] === g.people.p1.aff[c]);
+      markMany(e, ids, c, false); ok('and can take the mark off all', ids.every((x) => !(c in e.people[x].aff)));
+      ok('blood relatives leave out partners', !litBy(g, { k: 'blood', id: 'p1' }).has(partnerIn(unionsOf(g, 'p1')[0], 'p1')) && litBy(g, { k: 'blood', id: 'p1' }).has('p1') && litBy(g, { k: 'dx', id: 'c9999' }) === null);
+      const n = named(g, TEXT.en, true), ln = layout(n, {}); ok('find: by condition, relationship and several words', findPeople(n, ln, 'en', 'breast').length === 2 && findPeople(n, ln, 'en', 'breast MOTHER').length === 1 && !findPeople(n, ln, 'en', 'zzz').length); }
     ok('example family opens and is valid', !throws(() => parseDoc(JSON.stringify(buildExample()))) && !check(buildExample()));
   }
 

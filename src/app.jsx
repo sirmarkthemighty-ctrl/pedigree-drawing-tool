@@ -10,6 +10,7 @@ const I = {
   info: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20|M12 16v-4|M12 8h.01', edit: 'M12 20h9|M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z', file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z|M14 2v6h6',
   sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8|M12 2v2|M12 20v2|M4.9 4.9l1.4 1.4|M17.7 17.7l1.4 1.4|M2 12h2|M20 12h2|M6.3 17.7l-1.4 1.4|M19.1 4.9l-1.4 1.4', moon: 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z',
   flag: 'M5 21V4|M5 4h13l-3 4.5L18 13H5', tidy: 'M4 5h16|M4 19h16|M8 9v6|M12 9v6|M16 9v6', swap: 'M7 4L3 8l4 4|M3 8h14|M17 12l4 4-4 4|M21 16H7',
+  find: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14|M20 20l-4-4', hl: 'M9 14l-3 3v3h4l2-2|M9 14l5 4|M9 14l7-10 5 4-7 10', copy: 'M9 9h11v11H9z|M5 15H4V4h11v1', note: 'M4 4h16v11l-5 5H4z|M15 20v-5h5|M8 9h8|M8 13h4', select: 'M4 8V4h4|M12 4h1|M17 4h3v4|M20 12v1|M4 12v4|M4 20h4|M13 12l8 3-3.5 1.5L16 20z',
   home: 'M3 11l9-8 9 8|M5 9.5V21h14V9.5|M10 21v-6h4v6',
   left: 'M15 18l-6-6 6-6', right: 'M9 18l6-6-6-6', trash: 'M3 6h18|M8 6V4h8v2|M19 6l-1 14H6L5 6', link: 'M9 12h6|M8 7H7a5 5 0 0 0 0 10h1|M16 7h1a5 5 0 0 1 0 10h-1',
 };
@@ -66,13 +67,13 @@ const TEXT = {
     kin: { '0,1': 'parent and child', '1,1': 'siblings', '1,2': 'uncle/aunt and niece/nephew', '2,2': '1st cousins', '2,3': '1st cousins once removed', '3,3': '2nd cousins', '3,4': '2nd cousins once removed', '4,4': '3rd cousins' }, related: 'related',
     dxAt: 'dx', yr: 'y', dAt: 'd.',
     tabs: { fam: 'Family', health: 'Health', more: 'More' }, menu: 'Menu', next: 'Next', nextP: 'Next person', prevP: 'Previous person', added: 'Added', plus: { parents: 'Add parents', partner: 'Add partner', sib: 'Add brother or sister', child: 'Add child' }, shortDx: 'Short disease names on the drawing (e.g. DM 50)', dxK: 'Diagnosed (number = age at diagnosis)',
-    mFile: 'File', mHome: 'Home', font: 'Font', fonts: { '': 'Standard', arial: 'Arial', times: 'Times New Roman', sarabun: 'TH Sarabun New' }, textCol: 'Text colour', symCol: 'Symbol colour', textBtn: 'Text', symBtn: 'Symbol', textColQ: 'For all text on the diagram', symColQ: 'For the selected person', look: 'Font and colour', colors: { '': 'Black', grey: 'Grey', red: 'Red', orange: 'Orange', green: 'Green', teal: 'Teal', blue: 'Blue', purple: 'Purple' }, mEdit: 'Edit', mView: 'View', mHelp: 'Help', pickFirst: 'Select a person first', dxBtn: 'Condition', tieBtn: 'Relationship', otherDx: 'Another condition…', dxOf: 'Tap to mark or unmark', lineTo: 'Then tap the other person',
+    mFile: 'File', mHome: 'Home', mFindHl: 'Find and select', findBtn: 'Find', font: 'Font', fonts: { '': 'Standard', arial: 'Arial', times: 'Times New Roman', sarabun: 'TH Sarabun New' }, textCol: 'Text colour', sizeT: 'Text size', sizes: { s: 'Small', '': 'Standard', l: 'Large', xl: 'Extra large' }, find: 'Find a person', findPh: 'Name, number, condition, relationship', findNo: 'No one found', findN: (n) => (n === 1 ? '1 person' : `${n} people`), hl: 'Highlight', hlNote: 'On this screen only. Prints and images stay complete.', hlDx: 'People with or carrying', hlBlood: (x) => `Blood relatives of ${x}`, hlOff: 'Show everyone', hlNone: 'Add a condition or select a person first.', copy: 'Copy image', copied: 'Image copied. It includes names and notes.', copiedShare: 'Shareable image copied, without private details.', copyFail: 'This browser did not allow copying. Use Print / image instead.', note: 'Text note', noteHint: 'Tap where the note should go', noteDel: 'Delete note', noteNew: 'New note', select: 'Select several', selAll: 'Select everyone', selAdd: 'Shift+click', selHint: 'Tap people, or drag a box around them', selNoneYet: 'No one selected yet', selNote: 'Undo reverses each change for the whole group.', selDel: 'The proband cannot be deleted.', selRow: 'Several people', symCol: 'Symbol colour', textBtn: 'Text', symBtn: 'Symbol', textColQ: 'For all text on the diagram', symColQ: 'For the selected person', look: 'Font, size and colour', colors: { '': 'Black', grey: 'Grey', red: 'Red', orange: 'Orange', green: 'Green', teal: 'Teal', blue: 'Blue', purple: 'Purple' }, mEdit: 'Edit', mView: 'View', mHelp: 'Help', pickFirst: 'Select a person first', dxBtn: 'Condition', tieBtn: 'Relationship', otherDx: 'Another condition…', dxOf: 'Tap to mark or unmark', lineTo: 'Then tap the other person',
     pullTo: 'or drag to a person to link as partners', pullNo: 'Cannot be linked as partners',
     editText: 'Edit text', autoText: 'Leave empty to use the automatic text.', condName: 'Condition',
     sibBtn: 'Sibling', childBtn: 'Child', selNow: 'Selected', selNone: 'No one', partnerNew: 'New partner', partnerMore: 'Partner options', keysT: 'Keyboard shortcuts', keysNote: 'Letter keys act on the selected person and wait while you type in a box.', keysOn: 'Use letter keys', keysMenu: 'Show this list',
     kinQ: 'Partner is a relative', kinIs: "The partner is this person's", kinT: { c1: '1st cousin', c2: '2nd cousin', cc: "1st cousin's child", pc: "Parent's 1st cousin", ua: 'Uncle or aunt', nn: 'Niece or nephew', other: 'Other' }, kinMine: 'Related through this person’s', kinTheirs: 'Related through the partner’s', father: 'Father', mother: 'Mother', kinDraw: 'Draw the shared ancestors', kinHint: 'Shared ancestors are added to the drawing. Check that the lines match the history.', kinBad: 'These families cannot be joined this way, because their earlier generations are already drawn or a donor or adoption breaks the blood line', kinOr: 'If the relative is already on the drawing:', half: (x) => `half ${x}`, dbl: (x) => `double ${x}`, fCoef: 'Inbreeding coefficient (F) of their children', fNote: 'Estimate from the relatives drawn. Relatedness that is not drawn is not counted.',
-    crash: 'Something went wrong', crashDo: 'Your drawing is kept in this tab. Reload to continue; the last change may be missing.', reload: 'Reload', legend: 'Legend', export: 'Print / image', review: 'Criteria', guide: 'Short guide', example: 'See an example', exPick: 'Examples', exOpen: 'Opens in place of the current drawing. Undo brings it back.', cases: { family: ['Made-up family', 'Breast and ovarian cancer over three generations, with relationships and a household'], victoria: ['Queen Victoria and haemophilia', 'History. X-linked inheritance: carrier mothers, affected sons in four royal families'], thrones: ['Daenerys Targaryen and Jon Snow', 'Fiction. Aunt and nephew, after two generations of brother and sister marriages'] }, version: 'Version', full: 'Full record', shareable: 'Shareable',
-    shareHides: 'Leaves out names, notes, residence, ethnicity, sex at birth, occupation, smoking, alcohol, caregiver, reasons and years, relationship lines, households and the sheet heading. Ages from 90 are shown as 90+.', shareWarn: 'This is not full anonymisation: a family can still be recognised from its shape, ages or a rare disease. Check the preview first.', fullWarn: 'Includes everything entered, such as names, abuse and conflict.', paper: 'Paper', onePage: 'One page', manyPages: (n) => `${n} pages, larger`, pageOf: (a, b, r, c) => `Page ${a} of ${b} (row ${r}, column ${c})`, preview: 'Preview',
+    crash: 'Something went wrong', crashDo: 'Your drawing is kept in this tab. Reload to continue; the last change may be missing.', reload: 'Reload', legend: 'Legend', export: 'Print / image', review: 'Criteria', guide: 'Short guide', example: 'See an example', exPick: 'Examples', exOpen: 'Opens in place of the current drawing. Undo brings it back.', cases: { family: ['Made-up family', 'Breast and ovarian cancer over three generations, with relationships and a household'], victoria: ['Queen Victoria and haemophilia', 'History. X-linked inheritance: carrier mothers, affected sons in four royal families'], oedipus: ['Oedipus', 'Greek myth. Mother and son, and their four children'], thrones: ['Daenerys Targaryen and Jon Snow', 'Fiction. Aunt and nephew, after two generations of brother and sister marriages'], rudeus: ['Mushoku Tensei: Rudeus Greyrat', 'Fiction, with spoilers. Three partners, half-siblings, and a second cousin'] }, version: 'Version', full: 'Full record', shareable: 'Shareable',
+    shareHides: 'Leaves out names, notes, text notes, residence, ethnicity, sex at birth, occupation, smoking, alcohol, caregiver, reasons and years, relationship lines, households and the sheet heading. Ages from 90 are shown as 90+.', shareWarn: 'This is not full anonymisation: a family can still be recognised from its shape, ages or a rare disease. Check the preview first.', fullWarn: 'Includes everything entered, such as names, abuse and conflict.', paper: 'Paper', onePage: 'One page', manyPages: (n) => `${n} pages, larger`, pageOf: (a, b, r, c) => `Page ${a} of ${b} (row ${r}, column ${c})`, preview: 'Preview',
     carrierOf: 'carrier:', carrierK: 'Lines = carrier', affectedK: 'Solid = affected', presymK: 'Upright line = gene found, no symptoms yet', common: 'Common conditions', birthSex: 'Sex assigned at birth, if different', AMAB: 'Male (AMAB)', AFAB: 'Female (AFAB)', UAAB: 'Unassigned (UAAB)', noKids: 'No children', reason: 'Reason', reasonPh: 'e.g. vasectomy',
     social: 'Social history', smoke: 'Smoking', drink: 'Alcohol', never: 'Never', ex: 'Ex-smoker', now: 'Smoker', no: 'None', yes: 'Drinks', harm: 'Harmful use', notRec: 'Not recorded', job: 'Occupation', carer: 'Main caregiver', year: 'Year married or together', endYear: 'Year separated or divorced', m_: 'm.', sep_: 'sep.', div_: 'div.',
     art: 'Assisted conception', egg: 'Egg donor', sperm: 'Sperm donor', gest: 'Gestational carrier', artHint: { egg: 'Tap the egg donor, if already drawn', sperm: 'Tap the sperm donor, if already drawn', gest: 'Tap the gestational carrier, if already drawn' }, newPerson: 'Add a new person', artBad: 'This person cannot have that role for this child', donorK: 'Egg or sperm donor', gestK: 'Gestational carrier', childK1: 'No children (by choice or not known)', childK2: 'Infertility',
@@ -82,7 +83,7 @@ const TEXT = {
     rule: { fhs: 'Hereditary breast cancer (FHS-7)', lynch: 'Lynch syndrome (Amsterdam II)', heart: 'Early heart disease in the family' },
     ruleDo: { fhs: 'One positive answer is enough to consider referral for genetic risk assessment. Tested in women in primary care in Brazil.', lynch: 'Three or more relatives with a Lynch-related cancer, one a first-degree relative of the other two, over two generations, one diagnosed before 50. Exclude familial adenomatous polyposis and confirm by pathology. Consider genetics referral.', heart: 'First-degree relative affected before 55 (male) or 65 (female). A risk-enhancing factor when estimating cardiovascular risk. Only coronary heart disease is checked.' },
     fhsQ: { 1: 'First-degree relative with breast or ovarian cancer', 3: 'Man with breast cancer', 4: 'Woman with both breast and ovarian cancer', 5: 'Woman with breast cancer before 50', 6: 'Two or more relatives with breast or ovarian cancer', 7: 'Two or more relatives with breast or colorectal cancer' },
-    steps: [['Start', 'Enter the family size in New. Parents and grandparents are drawn for you.'], ['Add people', 'Tap a person, then a + beside them, or choose a relative (toolbar on a computer, Family tab on a phone). Type the age straight away.'], ['Partner is a relative', 'Open the arrow beside Partner on the toolbar (Family tab on a phone) and choose how. The shared ancestors are drawn, and the inbreeding coefficient (F) is estimated.'], ['Record illness', 'Open Health, choose a condition and type the age at diagnosis. Next person moves on.'], ['Link two people already drawn', 'Tap one person, then drag the + beside them onto the other. They become partners, with a double line if they are related.'], ['Edit text on the drawing', 'Click a number, name, age, diagnosis or note and type. On a phone, tap the person first, then the text.'], ['Edit a line', 'Tap a partner line, a relationship line or the edge of a household.'], ['Move someone', 'Tap a person, then drag them sideways. Use two fingers to zoom.'], ['Keep it', 'Press Save to keep a file. Use Print / image to share, and choose Shareable to hide private details.']],
+    steps: [['Start', 'Enter the family size in New. Parents and grandparents are drawn for you.'], ['Add people', 'Tap a person, then a + beside them, or choose a relative (toolbar on a computer, Family tab on a phone). Type the age straight away.'], ['Partner is a relative', 'Open the arrow beside Partner on the toolbar (Family tab on a phone) and choose how. The shared ancestors are drawn, and the inbreeding coefficient (F) is estimated.'], ['Record illness', 'Open Health, choose a condition and type the age at diagnosis. Next person moves on.'], ['Link two people already drawn', 'Tap one person, then drag the + beside them onto the other. They become partners, with a double line if they are related.'], ['Edit text on the drawing', 'Click a number, name, age, diagnosis or note and type. On a phone, tap the person first, then the text.'], ['Edit a line', 'Tap a partner line, a relationship line or the edge of a household.'], ['Move someone', 'Tap a person, then drag them sideways. Use two fingers to zoom.'], ['Work with several people', 'Press Select several, then tap people or drag a box. On a computer, Shift+click also works.'], ['Add a text note', 'Press Text note, tap a place and type. Drag the note to move it. Shareable leaves it out.'], ['Keep it', 'Press Save to keep a file. Use Print / image to share, and choose Shareable to hide private details.']],
   },
   th: {
     title: 'Genogram Maker', newF: 'สร้างใหม่', open: 'เปิด', save: 'บันทึก', image: 'รูปภาพ', print: 'พิมพ์', details: 'รายละเอียด', key: 'สัญลักษณ์', undo: 'เลิกทำ', redo: 'ทำซ้ำ',
@@ -109,13 +110,13 @@ const TEXT = {
     kin: { '0,1': 'พ่อ/แม่กับลูก', '1,1': 'พี่น้อง', '1,2': 'ลุงป้าน้าอากับหลาน', '2,2': 'ลูกพี่ลูกน้อง', '2,3': '1st cousins once removed', '3,3': '2nd cousins', '3,4': '2nd cousins once removed', '4,4': '3rd cousins' }, related: 'เป็นญาติกัน',
     dxAt: 'วินิจฉัย', yr: 'ปี', dAt: 'เสียชีวิต',
     tabs: { fam: 'ครอบครัว', health: 'สุขภาพ', more: 'อื่น ๆ' }, menu: 'เมนู', next: 'ถัดไป', nextP: 'คนถัดไป', prevP: 'คนก่อนหน้า', added: 'เพิ่มแล้ว', plus: { parents: 'เพิ่มพ่อแม่', partner: 'เพิ่มคู่', sib: 'เพิ่มพี่น้อง', child: 'เพิ่มลูก' }, shortDx: 'ใช้ชื่อโรคแบบย่อในแผนผัง (เช่น DM 50)', dxK: 'ได้รับการวินิจฉัย (ตัวเลข = อายุที่วินิจฉัย)',
-    mFile: 'ไฟล์', mHome: 'หน้าแรก', font: 'แบบอักษร', fonts: { '': 'มาตรฐาน', arial: 'Arial', times: 'Times New Roman', sarabun: 'TH Sarabun New' }, textCol: 'สีข้อความ', symCol: 'สีสัญลักษณ์', textBtn: 'ข้อความ', symBtn: 'สัญลักษณ์', textColQ: 'ใช้กับข้อความทั้งหมดบนแผนผัง', symColQ: 'ใช้กับบุคคลที่เลือก', look: 'แบบอักษรและสี', colors: { '': 'ดำ', grey: 'เทา', red: 'แดง', orange: 'ส้ม', green: 'เขียว', teal: 'เขียวอมฟ้า', blue: 'น้ำเงิน', purple: 'ม่วง' }, mEdit: 'แก้ไข', mView: 'มุมมอง', mHelp: 'วิธีใช้', pickFirst: 'เลือกบุคคลก่อน', dxBtn: 'โรค', tieBtn: 'ความสัมพันธ์', otherDx: 'โรคอื่น…', dxOf: 'แตะเพื่อเลือกหรือยกเลิก', lineTo: 'จากนั้นแตะอีกคน',
+    mFile: 'ไฟล์', mHome: 'หน้าแรก', mFindHl: 'ค้นหาและเลือก', findBtn: 'ค้นหา', font: 'แบบอักษร', fonts: { '': 'มาตรฐาน', arial: 'Arial', times: 'Times New Roman', sarabun: 'TH Sarabun New' }, textCol: 'สีข้อความ', sizeT: 'ขนาดตัวอักษร', sizes: { s: 'เล็ก', '': 'มาตรฐาน', l: 'ใหญ่', xl: 'ใหญ่มาก' }, find: 'ค้นหาบุคคล', findPh: 'ชื่อ หมายเลข โรค ความสัมพันธ์', findNo: 'ไม่พบ', findN: (n) => `${n} คน`, hl: 'เน้น', hlNote: 'เฉพาะบนหน้าจอ ภาพและงานพิมพ์ยังครบทุกคน', hlDx: 'ผู้ที่เป็นโรคหรือเป็นพาหะ', hlBlood: (x) => `ญาติทางสายเลือดของ ${x}`, hlOff: 'แสดงทุกคน', hlNone: 'เพิ่มโรคหรือเลือกบุคคลก่อน', copy: 'คัดลอกภาพ', copied: 'คัดลอกภาพแล้ว มีชื่อและหมายเหตุอยู่ด้วย', copiedShare: 'คัดลอกภาพสำหรับแบ่งปันแล้ว ไม่มีข้อมูลส่วนตัว', copyFail: 'เบราว์เซอร์นี้ไม่อนุญาตให้คัดลอก ใช้ พิมพ์ / รูปภาพ แทน', note: 'ข้อความอิสระ', noteHint: 'แตะตำแหน่งที่ต้องการวางข้อความ', noteDel: 'ลบข้อความ', noteNew: 'ข้อความใหม่', select: 'เลือกหลายคน', selAll: 'เลือกทุกคน', selAdd: 'Shift+คลิก', selHint: 'แตะทีละคน หรือลากกรอบล้อมรอบ', selNoneYet: 'ยังไม่ได้เลือก', selNote: 'เลิกทำ จะย้อนการเปลี่ยนแปลงของทั้งกลุ่ม', selDel: 'ลบ proband ไม่ได้', selRow: 'หลายคน', symCol: 'สีสัญลักษณ์', textBtn: 'ข้อความ', symBtn: 'สัญลักษณ์', textColQ: 'ใช้กับข้อความทั้งหมดบนแผนผัง', symColQ: 'ใช้กับบุคคลที่เลือก', look: 'แบบอักษร ขนาด และสี', colors: { '': 'ดำ', grey: 'เทา', red: 'แดง', orange: 'ส้ม', green: 'เขียว', teal: 'เขียวอมฟ้า', blue: 'น้ำเงิน', purple: 'ม่วง' }, mEdit: 'แก้ไข', mView: 'มุมมอง', mHelp: 'วิธีใช้', pickFirst: 'เลือกบุคคลก่อน', dxBtn: 'โรค', tieBtn: 'ความสัมพันธ์', otherDx: 'โรคอื่น…', dxOf: 'แตะเพื่อเลือกหรือยกเลิก', lineTo: 'จากนั้นแตะอีกคน',
     pullTo: 'หรือลากไปยังบุคคลเพื่อเชื่อมเป็นคู่', pullNo: 'เชื่อมเป็นคู่ไม่ได้',
     editText: 'แก้ไขข้อความ', autoText: 'เว้นว่างเพื่อใช้ข้อความอัตโนมัติ', condName: 'ชื่อโรค',
     sibBtn: 'พี่น้อง', childBtn: 'ลูก', selNow: 'เลือกอยู่', selNone: 'ยังไม่เลือก', partnerNew: 'เพิ่มคู่', partnerMore: 'ตัวเลือกของคู่', keysT: 'ปุ่มลัด', keysNote: 'ปุ่มตัวอักษรใช้กับบุคคลที่เลือก และไม่ทำงานขณะพิมพ์ในช่อง', keysOn: 'ใช้ปุ่มตัวอักษร', keysMenu: 'แสดงรายการนี้',
     kinQ: 'คู่เป็นญาติกัน', kinIs: 'คู่มีความเกี่ยวข้องเป็น', kinT: { c1: 'ลูกพี่ลูกน้อง (1st cousin)', c2: '2nd cousin', cc: 'ลูกของลูกพี่ลูกน้อง', pc: 'ลูกพี่ลูกน้องของพ่อ/แม่', ua: 'ลุง ป้า น้า อา', nn: 'หลาน (ลูกของพี่น้อง)', other: 'อื่น ๆ' }, kinMine: 'เป็นญาติผ่านทางฝ่ายบุคคลนี้', kinTheirs: 'เป็นญาติผ่านทางฝ่ายคู่', father: 'พ่อ', mother: 'แม่', kinDraw: 'วาดบรรพบุรุษร่วม', kinHint: 'ระบบจะเพิ่มบรรพบุรุษร่วมในแผนผัง โปรดตรวจว่าเส้นตรงกับประวัติ', kinBad: 'เชื่อมสองครอบครัวแบบนี้ไม่ได้ เพราะวาดรุ่นก่อนหน้าไว้แล้ว หรือมีผู้บริจาคหรือการรับบุตรบุญธรรมคั่นสายเลือด', kinOr: 'หากญาติคนนี้อยู่ในแผนผังแล้ว', half: (x) => `${x} (half)`, dbl: (x) => `${x} (double)`, fCoef: 'สัมประสิทธิ์การผสมเลือดชิด (F) ของลูก', fNote: 'ประมาณจากญาติที่วาดไว้ ไม่นับความเป็นญาติที่ไม่ได้วาด',
-    crash: 'เกิดข้อผิดพลาด', crashDo: 'แผนผังยังอยู่ในแท็บนี้ โหลดใหม่เพื่อทำต่อ การแก้ไขล่าสุดอาจหายไป', reload: 'โหลดใหม่', legend: 'คำอธิบาย', export: 'พิมพ์/รูปภาพ', review: 'เกณฑ์', guide: 'วิธีใช้ย่อ', example: 'ดูตัวอย่าง', exPick: 'ตัวอย่าง', exOpen: 'เปิดแทนแผนผังปัจจุบัน กดเลิกทำเพื่อเรียกคืนได้', cases: { family: ['ครอบครัวสมมติ', 'มะเร็งเต้านมและรังไข่ในสามรุ่น พร้อมความสัมพันธ์และครัวเรือน'], victoria: ['สมเด็จพระราชินีนาถวิกตอเรียกับโรคฮีโมฟีเลีย', 'ประวัติศาสตร์ การถ่ายทอดผ่านโครโมโซม X แม่เป็นพาหะ ลูกชายเป็นโรค ในสี่ราชวงศ์'], thrones: ['Daenerys Targaryen และ Jon Snow', 'เรื่องแต่ง ป้า/น้ากับหลาน หลังการแต่งงานระหว่างพี่น้องสองรุ่น'] }, version: 'รูปแบบ', full: 'ข้อมูลครบ', shareable: 'สำหรับเผยแพร่',
-    shareHides: 'ตัดชื่อ หมายเหตุ ที่อยู่ เชื้อชาติ เพศกำเนิด อาชีพ บุหรี่ แอลกอฮอล์ ผู้ดูแล เหตุผลและปี เส้นความสัมพันธ์ ครัวเรือน และหัวกระดาษออก อายุตั้งแต่ 90 ปีแสดงเป็น 90+', shareWarn: 'ไม่ใช่การทำให้ระบุตัวตนไม่ได้โดยสมบูรณ์ ครอบครัวอาจยังถูกจำได้จากโครงสร้าง อายุ หรือโรคหายาก ตรวจตัวอย่างก่อนทุกครั้ง', fullWarn: 'มีข้อมูลทั้งหมดที่กรอก เช่น ชื่อ การทำร้าย และความขัดแย้ง', paper: 'กระดาษ', onePage: 'หน้าเดียว', manyPages: (n) => `${n} หน้า ขนาดใหญ่ขึ้น`, pageOf: (a, b, r, c) => `หน้า ${a} จาก ${b} (แถว ${r} คอลัมน์ ${c})`, preview: 'ตัวอย่าง',
+    crash: 'เกิดข้อผิดพลาด', crashDo: 'แผนผังยังอยู่ในแท็บนี้ โหลดใหม่เพื่อทำต่อ การแก้ไขล่าสุดอาจหายไป', reload: 'โหลดใหม่', legend: 'คำอธิบาย', export: 'พิมพ์/รูปภาพ', review: 'เกณฑ์', guide: 'วิธีใช้ย่อ', example: 'ดูตัวอย่าง', exPick: 'ตัวอย่าง', exOpen: 'เปิดแทนแผนผังปัจจุบัน กดเลิกทำเพื่อเรียกคืนได้', cases: { family: ['ครอบครัวสมมติ', 'มะเร็งเต้านมและรังไข่ในสามรุ่น พร้อมความสัมพันธ์และครัวเรือน'], victoria: ['สมเด็จพระราชินีนาถวิกตอเรียกับโรคฮีโมฟีเลีย', 'ประวัติศาสตร์ การถ่ายทอดผ่านโครโมโซม X แม่เป็นพาหะ ลูกชายเป็นโรค ในสี่ราชวงศ์'], oedipus: ['Oedipus', 'เทพปกรณัมกรีก แม่กับลูกชาย และลูกสี่คนของทั้งคู่'], thrones: ['Daenerys Targaryen และ Jon Snow', 'เรื่องแต่ง ป้า/น้ากับหลาน หลังการแต่งงานระหว่างพี่น้องสองรุ่น'], rudeus: ['Mushoku Tensei: Rudeus Greyrat', 'เรื่องแต่ง มีการเปิดเผยเนื้อเรื่อง คู่สามคน พี่น้องต่างแม่ และลูกพี่ลูกน้องชั้นที่สอง'] }, version: 'รูปแบบ', full: 'ข้อมูลครบ', shareable: 'สำหรับเผยแพร่',
+    shareHides: 'ตัดชื่อ หมายเหตุ ข้อความอิสระ ที่อยู่ เชื้อชาติ เพศกำเนิด อาชีพ บุหรี่ แอลกอฮอล์ ผู้ดูแล เหตุผลและปี เส้นความสัมพันธ์ ครัวเรือน และหัวกระดาษออก อายุตั้งแต่ 90 ปีแสดงเป็น 90+', shareWarn: 'ไม่ใช่การทำให้ระบุตัวตนไม่ได้โดยสมบูรณ์ ครอบครัวอาจยังถูกจำได้จากโครงสร้าง อายุ หรือโรคหายาก ตรวจตัวอย่างก่อนทุกครั้ง', fullWarn: 'มีข้อมูลทั้งหมดที่กรอก เช่น ชื่อ การทำร้าย และความขัดแย้ง', paper: 'กระดาษ', onePage: 'หน้าเดียว', manyPages: (n) => `${n} หน้า ขนาดใหญ่ขึ้น`, pageOf: (a, b, r, c) => `หน้า ${a} จาก ${b} (แถว ${r} คอลัมน์ ${c})`, preview: 'ตัวอย่าง',
     carrierOf: 'พาหะ', carrierK: 'ลายเส้น = พาหะ', affectedK: 'ทึบ = เป็นโรค', presymK: 'เส้นตั้ง = พบยีน ยังไม่มีอาการ', common: 'โรคที่พบบ่อย', birthSex: 'เพศกำเนิด หากต่างจากปัจจุบัน', AMAB: 'ชาย (AMAB)', AFAB: 'หญิง (AFAB)', UAAB: 'ไม่ได้ระบุ (UAAB)', noKids: 'ไม่มีบุตร', reason: 'เหตุผล', reasonPh: 'เช่น ทำหมันชาย',
     social: 'ประวัติทางสังคม', smoke: 'บุหรี่', drink: 'แอลกอฮอล์', never: 'ไม่เคยสูบ', ex: 'เคยสูบ เลิกแล้ว', now: 'สูบบุหรี่', no: 'ไม่ดื่ม', yes: 'ดื่ม', harm: 'ดื่มแบบอันตราย', notRec: 'ไม่ได้บันทึก', job: 'อาชีพ', carer: 'ผู้ดูแลหลัก', year: 'ปีที่แต่งงานหรืออยู่ด้วยกัน', endYear: 'ปีที่แยกหรือหย่า', m_: 'แต่ง', sep_: 'แยก', div_: 'หย่า',
     art: 'เทคโนโลยีช่วยการเจริญพันธุ์', egg: 'ผู้บริจาคไข่', sperm: 'ผู้บริจาคอสุจิ', gest: 'ผู้ตั้งครรภ์แทน', artHint: { egg: 'แตะผู้บริจาคไข่ หากมีในแผนผังแล้ว', sperm: 'แตะผู้บริจาคอสุจิ หากมีในแผนผังแล้ว', gest: 'แตะผู้ตั้งครรภ์แทน หากมีในแผนผังแล้ว' }, newPerson: 'เพิ่มคนใหม่', artBad: 'คนนี้มีบทบาทนั้นกับเด็กคนนี้ไม่ได้', donorK: 'ผู้บริจาคไข่หรืออสุจิ', gestK: 'ผู้ตั้งครรภ์แทน', childK1: 'ไม่มีบุตร (โดยตั้งใจหรือไม่ทราบเหตุผล)', childK2: 'มีบุตรยาก',
@@ -125,7 +126,7 @@ const TEXT = {
     rule: { fhs: 'มะเร็งเต้านมทางพันธุกรรม (FHS-7)', lynch: 'กลุ่มอาการลินช์ (Amsterdam II)', heart: 'โรคหัวใจก่อนวัยในครอบครัว' },
     ruleDo: { fhs: 'เข้าเกณฑ์เพียงข้อเดียวก็ควรพิจารณาส่งประเมินความเสี่ยงทางพันธุกรรม ศึกษาในผู้หญิงในหน่วยปฐมภูมิ ประเทศบราซิล', lynch: 'ญาติอย่างน้อย 3 คนเป็นมะเร็งที่เกี่ยวกับลินช์ โดยคนหนึ่งเป็นญาติสายตรงลำดับแรกของอีกสองคน อย่างน้อย 2 รุ่น และมีผู้ได้รับการวินิจฉัยก่อนอายุ 50 ปี ต้องแยก familial adenomatous polyposis และยืนยันด้วยผลพยาธิวิทยา พิจารณาส่งปรึกษาพันธุศาสตร์', heart: 'ญาติสายตรงลำดับแรกเป็นโรคก่อนอายุ 55 ปี (ชาย) หรือ 65 ปี (หญิง) เป็นปัจจัยเพิ่มความเสี่ยงเมื่อประเมินความเสี่ยงโรคหัวใจและหลอดเลือด ตรวจเฉพาะโรคหลอดเลือดหัวใจ' },
     fhsQ: { 1: 'ญาติสายตรงลำดับแรกเป็นมะเร็งเต้านมหรือรังไข่', 3: 'ผู้ชายเป็นมะเร็งเต้านม', 4: 'ผู้หญิงเป็นทั้งมะเร็งเต้านมและรังไข่', 5: 'ผู้หญิงเป็นมะเร็งเต้านมก่อนอายุ 50 ปี', 6: 'ญาติ 2 คนขึ้นไปเป็นมะเร็งเต้านมหรือรังไข่', 7: 'ญาติ 2 คนขึ้นไปเป็นมะเร็งเต้านมหรือลำไส้ใหญ่' },
-    steps: [['เริ่มต้น', 'กด สร้างใหม่ แล้วใส่จำนวนคนในครอบครัว ระบบวาดพ่อแม่และปู่ย่าตายายให้'], ['เพิ่มคน', 'แตะที่บุคคล แล้วแตะ + ข้างตัว หรือเลือกญาติ (แถบเครื่องมือบนคอมพิวเตอร์ แท็บ ครอบครัว บนโทรศัพท์) จากนั้นพิมพ์อายุได้ทันที'], ['คู่เป็นญาติกัน', 'กดลูกศรข้างปุ่ม คู่ บนแถบเครื่องมือ (แท็บ ครอบครัว บนโทรศัพท์) แล้วเลือกความเกี่ยวข้อง ระบบวาดบรรพบุรุษร่วมและประมาณค่า F ให้'], ['บันทึกโรค', 'เปิดแท็บ สุขภาพ เลือกโรค แล้วพิมพ์อายุที่วินิจฉัย แตะ คนถัดไป เพื่อทำต่อ'], ['เชื่อมสองคนที่วาดไว้แล้ว', 'แตะคนหนึ่ง แล้วลาก + ข้างตัวไปวางบนอีกคน ทั้งสองจะเป็นคู่กัน และเป็นเส้นคู่หากเป็นญาติกัน'], ['แก้ไขข้อความบนแผนผัง', 'คลิกที่หมายเลข ชื่อ อายุ โรค หรือหมายเหตุ แล้วพิมพ์ บนโทรศัพท์ให้แตะบุคคลก่อน แล้วแตะข้อความ'], ['แก้ไขเส้น', 'แตะเส้นคู่ เส้นความสัมพันธ์ หรือขอบของครัวเรือน'], ['ย้ายตำแหน่ง', 'แตะที่บุคคล แล้วลากไปด้านข้าง ใช้สองนิ้วเพื่อซูม'], ['เก็บงาน', 'กด บันทึก เพื่อเก็บไฟล์ ใช้ พิมพ์/รูปภาพ เพื่อส่งต่อ และเลือก สำหรับเผยแพร่ เพื่อซ่อนข้อมูลส่วนตัว']],
+    steps: [['เริ่มต้น', 'กด สร้างใหม่ แล้วใส่จำนวนคนในครอบครัว ระบบวาดพ่อแม่และปู่ย่าตายายให้'], ['เพิ่มคน', 'แตะที่บุคคล แล้วแตะ + ข้างตัว หรือเลือกญาติ (แถบเครื่องมือบนคอมพิวเตอร์ แท็บ ครอบครัว บนโทรศัพท์) จากนั้นพิมพ์อายุได้ทันที'], ['คู่เป็นญาติกัน', 'กดลูกศรข้างปุ่ม คู่ บนแถบเครื่องมือ (แท็บ ครอบครัว บนโทรศัพท์) แล้วเลือกความเกี่ยวข้อง ระบบวาดบรรพบุรุษร่วมและประมาณค่า F ให้'], ['บันทึกโรค', 'เปิดแท็บ สุขภาพ เลือกโรค แล้วพิมพ์อายุที่วินิจฉัย แตะ คนถัดไป เพื่อทำต่อ'], ['เชื่อมสองคนที่วาดไว้แล้ว', 'แตะคนหนึ่ง แล้วลาก + ข้างตัวไปวางบนอีกคน ทั้งสองจะเป็นคู่กัน และเป็นเส้นคู่หากเป็นญาติกัน'], ['แก้ไขข้อความบนแผนผัง', 'คลิกที่หมายเลข ชื่อ อายุ โรค หรือหมายเหตุ แล้วพิมพ์ บนโทรศัพท์ให้แตะบุคคลก่อน แล้วแตะข้อความ'], ['แก้ไขเส้น', 'แตะเส้นคู่ เส้นความสัมพันธ์ หรือขอบของครัวเรือน'], ['ย้ายตำแหน่ง', 'แตะที่บุคคล แล้วลากไปด้านข้าง ใช้สองนิ้วเพื่อซูม'], ['ทำพร้อมกันหลายคน', 'กด เลือกหลายคน แล้วแตะทีละคนหรือลากกรอบล้อมรอบ บนคอมพิวเตอร์ใช้ Shift+คลิก ได้ด้วย'], ['เพิ่มข้อความอิสระ', 'กด ข้อความอิสระ แตะตำแหน่งแล้วพิมพ์ ลากเพื่อย้าย ฉบับสำหรับแบ่งปันจะไม่มีข้อความนี้'], ['เก็บงาน', 'กด บันทึก เพื่อเก็บไฟล์ ใช้ พิมพ์/รูปภาพ เพื่อส่งต่อ และเลือก สำหรับเผยแพร่ เพื่อซ่อนข้อมูลส่วนตัว']],
   },
 };
 // A typed name that means one of the common conditions gets its code, so the criteria can use it
@@ -153,7 +154,8 @@ const withUnit = (v, t) => (/^\d+\+?$/.test(v.trim()) ? `${v.trim()}\u00A0${t.yr
 const withAge = (c, p) => [c.abbr || c.name, p.aff[c.id].trim().replace(/\s+/g, '\u00A0')].filter(Boolean).join('\u00A0');
 function labelLines(doc, p, t, showNames, relLang) {
   const out = [], from = out.from = []; // from: the field that each line shows, for editing on the drawing
-  const add = (s, field = '') => { if (s) wrapText(s).forEach((x) => { out.push(x); from.push(field); }); };
+  const wide = Math.round(15 / SIZES[doc.look.size]);
+  const add = (s, field = '') => { if (s) wrapText(s, wide).forEach((x) => { out.push(x); from.push(field); }); };
   if (relLang) add(relationTo(doc, p.id, relLang));
   if (showNames) add(p.name, 'name');
   if (p.birth) add(p.birth);
@@ -341,13 +343,15 @@ function Couple({ c, doc, lay, ink, txt, t, brief, edit }) {
   );
 }
 
-function Drawing({ doc, lay, labels, t, ink, paper, uid, sel, fresh, onPick, onLine, dark, brief }) {
+// lit: when set, everyone else is drawn faintly (on the screen only)
+function Drawing({ doc, lay, labels, t, ink, paper, uid, sel, fresh, onPick, onLine, dark, brief, lit, onMemo }) {
+  const z = brief ? 1 : SIZES[doc.look.size];
   const conds = doc.conditions, txt = tint(doc.look.color, dark);
   const picked = (id) => (sel instanceof Set ? sel.has(id) : sel === id);
   return (
     <g fontFamily={FACE[doc.look.font]}>
       {lay.homes.map((m) => <Home key={m.id} m={m} t={t} dark={dark} paper={paper} />)}
-      {lay.y.map((y, g) => <text key={g} x={lay.box.x + 8} y={y + 5} fontSize={brief ? 20 : 14} fontWeight="600" fill={txt}>{ROMAN[g] || g + 1}</text>)}
+      {lay.y.map((y, g) => <text key={g} x={lay.box.x + 8} y={y + 5} fontSize={brief ? 20 : 14 * z} fontWeight="600" fill={txt}>{ROMAN[g] || g + 1}</text>)}
       {lay.couples.map((c) => <Couple key={c.id} c={c} doc={doc} lay={lay} ink={ink} txt={txt} t={t} brief={brief} edit={!!onLine && !brief} />)}
       {lay.arts.map((m) => <path key={m.id} d={`M${m.pts.map((q) => q.join(' ')).join('L')}`} stroke={ink} strokeWidth="1.8" fill="none" strokeLinejoin="round" strokeLinecap="round" opacity={m.o < 1 ? m.o : undefined} />)}
       {onLine && lay.homes.filter((m) => !m.gone).map((m) => <Hit key={m.id} id={m.id} d={homePath(m)} label={`${t.household}: ${m.name || t.homeN(m.n + 1)}`} onPick={onLine} />)}
@@ -362,20 +366,29 @@ function Drawing({ doc, lay, labels, t, ink, paper, uid, sel, fresh, onPick, onL
           onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(id); } },
         } : {};
         return (
-          <g key={id} transform={`translate(${q.x},${q.y})`} opacity={q.o < 1 ? q.o : undefined} className={onPick ? `person${picked(id) ? ' sel' : ''}${fresh && fresh[0] === id ? ' fresh' : ''}` : undefined} {...act}>
+          <g key={id} transform={`translate(${q.x},${q.y})`} opacity={lit && !lit.has(id) ? 0.2 : q.o < 1 ? q.o : undefined} data-dim={lit && !lit.has(id) ? '' : undefined} className={onPick ? `person${picked(id) ? ' sel' : ''}${fresh && fresh[0] === id ? ' fresh' : ''}` : undefined} {...act}>
             {onPick && <rect x="-32" y="-30" width="64" height="74" fill="transparent" />}
             {onPick && <rect className="halo" x="-30" y="-30" width="60" height="60" rx="14" fill="none" stroke="#6366f1" strokeWidth="2.5" />}
             <PersonSymbol p={p} conds={conds} uid={`${uid}-${id}`} ink={p.color ? tint(p.color, dark) : ink} paper={paper} proband={id === doc.proband} letter={artLetter(doc, id)} />
             {p.childless && !unionsOf(doc, id).length && <path d={`M0 ${SYM / 2}V${SYM / 2 + 10}M-9 ${SYM / 2 + 10}H9${p.childless === 'infertile' ? `M-9 ${SYM / 2 + 14}H9` : ''}`} stroke={ink} strokeWidth="1.8" fill="none" />}
-            {p.eth && !brief && !parentsOf(doc, id) && <text textAnchor="middle" y={-SYM / 2 - 10} fontSize="11" fill={txt} {...say('eth')}>{p.eth}</text>}
-            <text textAnchor="middle" fill={txt} fontSize="11" stroke={paper} strokeWidth="3" strokeLinejoin="round" paintOrder="stroke" transform={p.childless && !unionsOf(doc, id).length ? `translate(0,${LINE_H})` : undefined}>
-              <tspan x="0" y={SYM / 2 + (brief ? 20 : 18)} fontSize={brief ? 16 : 10} fontWeight="700" {...say('id')}>{placeName(lay, id)}</tspan>
-              {labels[id].map((s, i) => <tspan key={i} x="0" y={SYM / 2 + (brief ? 40 + i * BIG_H : 31 + i * LINE_H)} fontSize={brief ? BIG : undefined} {...say((labels[id].from || NONE)[i])}>{s}</tspan>)}
+            {p.eth && !brief && !parentsOf(doc, id) && <text textAnchor="middle" y={-SYM / 2 - 10} fontSize={11 * z} fill={txt} {...say('eth')}>{p.eth}</text>}
+            <text textAnchor="middle" fill={txt} fontSize={11 * z} stroke={paper} strokeWidth="3" strokeLinejoin="round" paintOrder="stroke" transform={p.childless && !unionsOf(doc, id).length ? `translate(0,${LINE_H})` : undefined}>
+              <tspan x="0" y={SYM / 2 + (brief ? 20 : 8 + 10 * z)} fontSize={brief ? 16 : 10 * z} fontWeight="700" {...say('id')}>{placeName(lay, id)}</tspan>
+              {labels[id].map((s, i) => <tspan key={i} x="0" y={SYM / 2 + (brief ? 40 + i * BIG_H : 8 + 10 * z + (i + 1) * LINE_H * z)} fontSize={brief ? BIG : undefined} {...say((labels[id].from || NONE)[i])}>{s}</tspan>)}
             </text>
           </g>
         );
       })}
       {lay.homes.map((m) => <Home key={m.id} name m={m} t={t} dark={dark} paper={paper} brief={brief} edit={!!onLine && !brief} />)}
+      {lay.memos.map((m) => {
+        const mark = onMemo ? { 'data-text': `memo|${m.id}` } : undefined;
+        return (
+          <g key={m.id} transform={`translate(${m.x},${m.y})${brief ? ' scale(1.5)' : ''}`} data-memo={m.id} className={onMemo ? 'memo' : undefined} {...(onMemo ? { role: 'button', tabIndex: 0, 'aria-label': `${t.note}: ${m.text}`, onKeyDown: (e) => onMemo(e, m.id) } : {})}>
+            <rect width={m.w} height={m.h} rx="6" fill={paper} stroke={HOME_LINE(dark)} strokeWidth="1" {...mark} />
+            <text fontSize={m.px} fill={txt} {...mark}>{m.lines.map((s, i) => <tspan key={i} x="8" y={(5 + m.px * (0.95 + i * 1.27)).toFixed(1)} {...mark}>{s}</tspan>)}</text>
+          </g>
+        );
+      })}
     </g>
   );
 }
@@ -547,14 +560,14 @@ function KeyModal({ t, dark, onClose }) {
   );
 }
 
-const KEYS = [['editText', 'F2'], ['undo', 'Ctrl+Z'], ['redo', 'Ctrl+Y'], ['save', 'Ctrl+S'], ['open', 'Ctrl+O'], ['export', 'Ctrl+P'], ['keysMenu', '?']];
+const KEYS = [['find', 'Ctrl+F'], ['copy', 'Ctrl+C'], ['selAll', 'Ctrl+A'], ['selRow', (x) => x.selAdd], ['editText', 'F2'], ['undo', 'Ctrl+Z'], ['redo', 'Ctrl+Y'], ['save', 'Ctrl+S'], ['open', 'Ctrl+O'], ['export', 'Ctrl+P'], ['keysMenu', '?']];
 function KeysModal({ t, on, setOn, onClose }) {
   const row = (label, key, off) => <li key={label} className={`flex items-center justify-between gap-3 py-1.5 text-sm text-slate-700 ${off ? 'opacity-50' : ''}`}><span>{label}</span><kbd className="px-2 py-0.5 rounded-md border border-slate-300 bg-slate-50 font-sans text-xs font-bold text-slate-700">{key}</kbd></li>;
   return (
     <Modal title={t.keysT} t={t} onClose={onClose} footer={<button className={PRIMARY} onClick={onClose}>{t.done}</button>}>
       <div className="grid sm:grid-cols-2 gap-x-8">
         <ul>{Object.keys(ADD).map((k) => row(t[k], ADD[k][0].toUpperCase(), !on))}{row(t.dead, 'X', !on)}</ul>
-        <ul>{KEYS.map(([k, x]) => row(t[k], x))}</ul>
+        <ul>{KEYS.map(([k, x]) => row(t[k], typeof x === 'function' ? x(t) : x))}</ul>
       </div>
       <p className="text-xs text-slate-600">{t.keysNote}</p>
       <Toggle data-keys-on on={on} onClick={() => setOn(!on)}>{t.keysOn}</Toggle>
@@ -577,10 +590,10 @@ function GuideModal({ t, onClose, onExample }) {
   );
 }
 
-function ExportModal({ t, doc, lay, labels, share, setShare, many, setMany, onImage, onPrint, onClose }) {
+function ExportModal({ t, doc, lay, labels, share, setShare, many, setMany, onImage, onCopy, onPrint, onClose }) {
   const n = sheetPlan(doc, lay, t).pages.length;
   return (
-    <Modal title={t.export} t={t} onClose={onClose} footer={<div className="flex flex-wrap gap-1.5 justify-end">{['png', 'svg'].map((k) => <button key={k} data-export={k} onClick={() => onImage(k)} className={`${BTN} h-10 px-3`}>{t[k]}</button>)}<button data-print className={PRIMARY} onClick={onPrint}>{t.print}</button></div>}>
+    <Modal title={t.export} t={t} onClose={onClose} footer={<div className="flex flex-wrap gap-1.5 justify-end"><button data-copy onClick={onCopy} className={`${BTN} h-10 px-3`}><Icon d={I.copy} className="w-3.5 h-3.5" />{t.copy}</button>{['png', 'svg'].map((k) => <button key={k} data-export={k} onClick={() => onImage(k)} className={`${BTN} h-10 px-3`}>{t[k]}</button>)}<button data-print className={PRIMARY} onClick={onPrint}>{t.print}</button></div>}>
       <Seg label={t.version} value={share} options={[[false, t.full], [true, t.shareable]]} onChange={setShare} />
       {share ? <div className="space-y-1.5"><p className="text-xs text-slate-600">{t.shareHides}</p><p className="text-xs font-semibold text-slate-700">{t.shareWarn}</p></div> : <p className="text-xs text-slate-600">{t.fullWarn}</p>}
       {n > 1 && <Seg label={t.paper} value={many} options={[[false, t.onePage], [true, t.manyPages(n)]]} onChange={setMany} />}
@@ -889,25 +902,94 @@ function Drop({ k, menu, setMenu, button, wideBox, children, follow }) {
   );
 }
 const MenuItem = ({ ic, icon, on, hint, children, ...rest }) => <button className="w-full min-h-[34px] px-2.5 py-1 rounded-md flex items-center gap-2.5 text-left text-xs font-semibold text-slate-700 hover:bg-slate-100" aria-pressed={on} {...rest}>{icon || (on === undefined ? <Icon d={ic || ''} className="w-4 h-4 shrink-0" /> : <Icon d={on ? I.check : ''} className="w-4 h-4 shrink-0" />)}<span className="flex-1 min-w-0">{children}</span>{hint && <span className="text-[11px] text-slate-500">{hint}</span>}</button>;
-const Tool = ({ icon, label, on, bare, down, ...rest }) => <button aria-label={label} title={label} aria-pressed={on} className={`h-12 rounded-md flex flex-col items-center justify-center gap-1 text-[10px] font-semibold leading-none whitespace-nowrap ${bare ? (down ? 'w-5' : 'w-8') : 'min-w-[42px] px-1.5'} ${on ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-100'}`} {...rest}>{icon || <Icon d={I.down} className="w-3 h-3" />}{!bare && <span className="flex items-center gap-0.5">{label}{down && <Icon d={I.down} className="w-2.5 h-2.5" />}</span>}</button>;
+const Tool = ({ icon, label, on, bare, down, ...rest }) => <button aria-label={label} title={label} aria-pressed={on} className={`h-12 rounded-md flex flex-col items-center justify-center gap-1 text-[10px] font-semibold leading-none whitespace-nowrap ${bare ? (down ? 'w-5' : 'w-7') : 'min-w-[42px] px-1.5'} ${on ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-100'}`} {...rest}>{icon || <Icon d={I.down} className="w-3 h-3" />}{!bare && <span className="flex items-center gap-0.5">{label}{down && <Icon d={I.down} className="w-2.5 h-2.5" />}</span>}</button>;
 const Group = ({ label, children }) => <div role="group" aria-label={label} className="flex items-center px-1 border-r border-slate-200 last:border-r-0">{children}</div>;
 // Eight colours that stay readable on white and on the dark screen
 const Colors = ({ t, name, value, dark, onChange }) => (
   <div role="group" aria-label={name} className="grid grid-cols-4 gap-1">{COLORS.map((c) => <button key={c} type="button" data-color={c || 'black'} aria-pressed={value === c} onClick={() => onChange(c)} className={`min-h-[52px] px-1 rounded-lg border flex flex-col items-center justify-center gap-1 text-[10px] font-semibold leading-tight text-slate-700 ${value === c ? 'border-indigo-600 bg-indigo-50' : 'border-transparent hover:bg-slate-100'}`}><span className="w-5 h-5 rounded-full" style={{ background: tint(c, dark) }} />{t.colors[c]}</button>)}</div>
 );
 const setLook = (act, k, v) => act((d) => { d.look[k] = v; });
+// Everyone whose number, name, age, relationship, condition or details hold all the words typed
+function findPeople(doc, lay, lang, text) {
+  const words = text.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  return lay.rows.flat().filter((id) => {
+    const p = doc.people[id], hay = [placeName(lay, id), p.name, p.age, relationTo(doc, id, lang) || (id === doc.proband ? 'proband' : ''), p.notes, p.job, p.place, p.eth, ...doc.conditions.filter((c) => c.id in p.aff || c.id in p.car).flatMap((c) => [c.name, c.abbr])].join(' ').toLowerCase();
+    return words.every((w) => hay.includes(w));
+  });
+}
+function FindList({ t, lang, doc, lay, onPick }) {
+  const [q, setQ] = useState(''), box = useRef(null), hits = useMemo(() => findPeople(doc, lay, lang, q), [q, doc, lay, lang]);
+  useEffect(() => { const id = setTimeout(() => box.current && box.current.focus(), 30); return () => clearTimeout(id); }, []);
+  return (
+    <form data-find onSubmit={(e) => { e.preventDefault(); if (hits.length) onPick(hits[0]); }} className="space-y-2">
+      <input ref={box} aria-label={t.find} placeholder={t.findPh} className={FIELD} value={q} maxLength={60} autoComplete="off" enterKeyHint="search" onChange={(e) => setQ(e.target.value)} />
+      {q.trim() && <p role="status" className="text-[11px] text-slate-600">{hits.length ? t.findN(hits.length) : t.findNo}</p>}
+      {hits.length > 0 && <div className="max-h-64 overflow-y-auto">{hits.map((id) => <button key={id} type="button" data-hit={id} onClick={() => onPick(id)} className="w-full min-h-[40px] px-2 py-1 rounded-md flex items-center gap-2.5 text-left text-xs text-slate-700 hover:bg-slate-100">{mini(doc.people[id].sex)}<b className="w-12 shrink-0">{placeName(lay, id)}</b><span className="flex-1 min-w-0 break-words">{[doc.people[id].name, relationTo(doc, id, lang) || (id === doc.proband ? t.proband : '')].filter(Boolean).join(' · ')}</span></button>)}</div>}
+    </form>
+  );
+}
+// hl = { k: 'dx', id: condition } or { k: 'blood', id: person }
+const litBy = (doc, hl) => {
+  if (!hl || !(hl.k === 'dx' ? doc.conditions.some((c) => c.id === hl.id) : doc.people[hl.id])) return null;
+  return new Set(Object.keys(doc.people).filter((x) => (hl.k === 'dx' ? hl.id in doc.people[x].aff || hl.id in doc.people[x].car : !!kinship(doc, hl.id, x))));
+};
+const hlName = (doc, lay, hl, t) => (hl.k === 'dx' ? doc.conditions.find((c) => c.id === hl.id).name : t.hlBlood(placeName(lay, hl.id)));
+function HighlightList({ t, doc, lay, id, hl, setHl }) {
+  const row = (v, icon, label) => { const on = !!hl && hl.k === v.k && hl.id === v.id; return <MenuItem key={v.k + v.id} data-hl={v.k === 'dx' ? v.id : 'blood'} aria-pressed={on} icon={icon} hint={on ? '✓' : String(litBy(doc, v).size)} onClick={() => setHl(on ? null : v)}>{label}</MenuItem>; };
+  return (
+    <div data-hl-list className="space-y-1">
+      {doc.conditions.length > 0 && <p className="text-[11px] text-slate-600">{t.hlDx}</p>}
+      {doc.conditions.map((c, i) => row({ k: 'dx', id: c.id }, <Swatch i={i} n={doc.conditions.length} size={14} />, c.name))}
+      {id && row({ k: 'blood', id }, <Icon d={I.link} className="w-4 h-4 shrink-0" />, t.hlBlood(placeName(lay, id)))}
+      {!id && !doc.conditions.length && <p className="text-xs text-slate-700">{t.hlNone}</p>}
+      {hl && <MenuItem ic={I.x} data-hl="off" onClick={() => setHl(null)}>{t.hlOff}</MenuItem>}
+      <p className="pt-2 text-[11px] text-slate-600">{t.hlNote}</p>
+    </div>
+  );
+}
+// Changes for everyone chosen; each is one undo step
+function GroupPanel({ t, doc, lay, ids, act, dark, onAll, onHome, onClose }) {
+  const born = ids.filter((x) => isBorn(doc.people[x])), n = ids.length, all = (f, l = ids) => l.length > 0 && l.every((x) => f(doc.people[x]));
+  const gone = useMemo(() => removeMany(cloneDoc(doc), ids), [doc, ids.join()]);
+  const color = n && ids.every((x) => doc.people[x].color === doc.people[ids[0]].color) ? doc.people[ids[0]].color : null;
+  const setAll = (k, v, l = ids) => act((d) => { l.forEach((x) => { d.people[x][k] = v; }); });
+  const rest = DX_CODES.filter((k) => !doc.conditions.some((c) => c.code === k));
+  return (
+    <section data-group aria-label={t.selRow} className={SIDE}>
+      <SideHead t={t} title={<span aria-live="polite">{t.chosen(n)}</span>} onClose={onClose} />
+      <div className="flex-1 overflow-y-auto p-4 space-y-5">
+        <div className="space-y-2"><p className="text-xs text-slate-600">{n ? ids.map((x) => placeName(lay, x)).join(', ') : t.selNoneYet}</p><p className="text-xs text-slate-600">{t.selHint}</p><button data-sel-all onClick={onAll} className={`${BTN} min-h-[34px] px-3`}>{t.selAll}</button></div>
+        {n > 0 && <>
+          {born.length > 0 && <Seg label={t.status} value={all((p) => p.status === 'alive', born) ? 'alive' : all((p) => p.status === 'dead', born) ? 'dead' : ''} options={['alive', 'dead'].map((k) => [k, t[k]])} onChange={(v) => setAll('status', v, born)} />}
+          <div role="group" aria-label={t.conditions}><Label>{t.conditions}</Label><div className="flex flex-wrap gap-1.5">
+            {doc.conditions.map((c) => { const has = ids.filter((x) => c.id in doc.people[x].aff).length, on = has === n; return <Toggle key={c.id} data-group-dx={c.code || c.id} on={on} onClick={() => act((d) => { markMany(d, ids, c.id, !on); })}>{c.name}{has > 0 && !on ? ` ${has}/${n}` : ''}</Toggle>; })}
+            {doc.conditions.length < MAX_CONDITIONS && rest.map((k) => <Toggle key={k} data-group-dx={k} on={false} onClick={() => act((d) => { ids.forEach((x) => addDxTo(d, x, '', k)); })}>{t.dx[k]}</Toggle>)}
+          </div></div>
+          <div><Label>{t.symCol}</Label><Colors t={t} name={t.symCol} value={color} dark={dark} onChange={(v) => setAll('color', v)} /></div>
+          <div className="flex flex-wrap gap-1.5 pt-1"><button data-group-home onClick={onHome} className={`${BTN} h-10 px-3`}><Icon d={I.home} className="w-3.5 h-3.5" />{t.household}</button>
+            <button data-group-del disabled={!gone} onClick={() => { act((d) => { removeMany(d, ids); return null; }, null, t.removed(gone)); onClose(); }} className="inline-flex items-center gap-1.5 h-10 px-3 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold"><Icon d={I.trash} className="w-3.5 h-3.5" />{gone > 1 ? t.delMore(gone) : t.del}</button></div>
+          {ids.includes(doc.proband) && <p className="text-[11px] text-slate-600">{t.selDel}</p>}
+          <p className="text-[11px] text-slate-600">{t.selNote}</p>
+        </>}
+      </div>
+    </section>
+  );
+}
 // The same choices for phones, and from the Home menu
 function LookModal({ t, doc, lay, id, act, setField, dark, onClose }) {
   return (
     <Modal title={t.look} t={t} onClose={onClose} footer={<button className={PRIMARY} onClick={onClose}>{t.done}</button>}>
       <Seg label={t.font} value={doc.look.font} options={FONTS.map((f) => [f, <span style={{ fontFamily: FACE[f] }}>{t.fonts[f]}</span>])} onChange={(v) => setLook(act, 'font', v)} />
+      <Seg label={t.sizeT} value={doc.look.size} options={Object.keys(SIZES).map((s) => [s, t.sizes[s]])} onChange={(v) => setLook(act, 'size', v)} />
       <div><Label>{t.textCol}</Label><Colors t={t} name={t.textCol} value={doc.look.color} dark={dark} onChange={(v) => setLook(act, 'color', v)} /></div>
       {id && <div><Label>{t.symCol}: {placeName(lay, id)}</Label><Colors t={t} name={t.symCol} value={doc.people[id].color} dark={dark} onChange={(v) => setField(id, 'color', v)} /></div>}
     </Modal>
   );
 }
 // The toolbar acts on the selected person; without one those buttons wait
-function Ribbon({ t, doc, lay, id, act, grow, onKin, startLink, save, keys, setField, startTie, onHealth, household, review, met, print, undo, redo, menu, setMenu, dark }) {
+function Ribbon({ t, doc, lay, id, act, grow, onKin, startLink, save, keys, setField, startTie, onHealth, household, review, met, print, undo, redo, menu, setMenu, dark, lang, find, hl, setHl, copy, note, noting, select, selecting }) {
+  const large = window.innerWidth >= 1500; // names beside the pictures when there is room
   const roomy = window.innerWidth >= 800; // smaller windows find these in the Home menu
   const p = id && doc.people[id], born = p && (p.status === 'alive' || p.status === 'dead'), off = !p, why = off ? { title: t.pickFirst } : {};
   const tip = (label, key) => (off ? t.pickFirst : keys ? `${label} (${key.toUpperCase()})` : label);
@@ -927,10 +1009,12 @@ function Ribbon({ t, doc, lay, id, act, grow, onKin, startLink, save, keys, setF
         <Tool bare icon={<Icon d={I.redo} />} label={t.redo} data-tool="redo" title={`${t.redo} (Ctrl+Y)`} disabled={!redo} onClick={redo} />
         <Tool bare icon={<Icon d={I.disk} />} label={t.save} data-tool="save" title={`${t.save} (Ctrl+S)`} onClick={save} />
         <Tool bare icon={<Icon d={I.print} />} label={t.export} data-tool="export" title={`${t.export} (Ctrl+P)`} onClick={print} />
+        <Tool bare icon={<Icon d={I.copy} />} label={t.copy} data-tool="copy" title={`${t.copy} (Ctrl+C)`} onClick={copy} />
       </Group>
       {roomy && <Group label={t.mHome}>
-        <Drop k="font" menu={menu} setMenu={setMenu} button={(b) => <button data-tool="font" aria-label={`${t.font}: ${t.fonts[doc.look.font]}`} title={t.font} className="h-8 w-36 mx-1 px-2 rounded-md border border-slate-300 bg-white hover:bg-slate-50 flex items-center justify-between gap-1 text-xs text-slate-800" {...b}><span className="truncate" style={{ fontFamily: FACE[doc.look.font] }}>{t.fonts[doc.look.font]}</span><Icon d={I.down} className="w-3 h-3 shrink-0" /></button>}>
+        <Drop k="font" menu={menu} setMenu={setMenu} button={(b) => <button data-tool="font" aria-label={`${t.font}: ${t.fonts[doc.look.font]}`} title={t.font} className="h-8 w-28 mx-1 px-2 rounded-md border border-slate-300 bg-white hover:bg-slate-50 flex items-center justify-between gap-1 text-xs text-slate-800" {...b}><span className="truncate" style={{ fontFamily: FACE[doc.look.font] }}>{t.fonts[doc.look.font]}</span><Icon d={I.down} className="w-3 h-3 shrink-0" /></button>}>
           {FONTS.map((f) => <MenuItem key={f} data-font={f || 'plain'} on={doc.look.font === f} onClick={() => { setMenu(''); setLook(act, 'font', f); }}><span className="text-sm font-normal" style={{ fontFamily: FACE[f] }}>{t.fonts[f]}</span></MenuItem>)}
+          <div className="mt-1 px-1.5 pt-2 pb-1 border-t border-slate-200"><p className="text-[11px] text-slate-600 mb-1">{t.sizeT}</p><div role="group" aria-label={t.sizeT} className="grid grid-cols-4 gap-1">{Object.keys(SIZES).map((s) => <button key={s} type="button" data-size={s || 'm'} aria-label={t.sizes[s]} title={t.sizes[s]} aria-pressed={doc.look.size === s} onClick={() => setLook(act, 'size', s)} className={`h-10 rounded-lg border font-semibold leading-none text-slate-700 ${doc.look.size === s ? 'border-indigo-600 bg-indigo-50' : 'border-slate-200 hover:bg-slate-100'}`} style={{ fontSize: 13 * SIZES[s] }}>A</button>)}</div></div>
         </Drop>
         <Drop k="textcol" menu={menu} setMenu={setMenu} button={(b) => <Tool down icon={<span className="w-5 h-5 flex flex-col items-center justify-between leading-none"><b className="text-sm leading-none">A</b><i className="w-4 h-1 rounded-sm" style={{ background: tint(doc.look.color, dark) }} /></span>} label={t.textBtn} aria-label={t.textCol} title={t.textCol} data-tool="textcol" {...b} />}>
           <p className="px-1.5 pt-1 pb-1.5 text-[11px] text-slate-600">{t.textColQ}</p><Colors t={t} name={t.textCol} value={doc.look.color} dark={dark} onChange={(v) => { setMenu(''); setLook(act, 'color', v); }} />
@@ -939,6 +1023,12 @@ function Ribbon({ t, doc, lay, id, act, grow, onKin, startLink, save, keys, setF
           {p && <><p className="px-1.5 pt-1 pb-1.5 text-[11px] text-slate-600">{t.symColQ}</p><Colors t={t} name={t.symCol} value={p.color} dark={dark} onChange={(v) => { setMenu(''); setField(id, 'color', v); }} /></>}
         </Drop>
       </Group>}
+      <Group label={t.mFindHl}>
+        <Drop k="find" menu={menu} setMenu={setMenu} wideBox button={(b) => <Tool bare={!large} icon={<Icon d={I.find} />} label={large ? t.findBtn : t.find} aria-label={t.find} title={`${t.find} (Ctrl+F)`} data-tool="find" {...b} />}><FindList t={t} lang={lang} doc={doc} lay={lay} onPick={(x) => { setMenu(''); find(x); }} /></Drop>
+        <Drop k="hl" menu={menu} setMenu={setMenu} wideBox button={(b) => <Tool bare={!large} down={large} icon={<Icon d={I.hl} />} label={t.hl} on={hl ? true : undefined} data-tool="hl" {...b} />}><HighlightList t={t} doc={doc} lay={lay} id={id} hl={hl} setHl={(v) => { setMenu(''); setHl(v); }} /></Drop>
+        <Tool bare={!large} icon={<Icon d={I.select} />} label={t.select} on={selecting ? true : undefined} data-tool="select" onClick={select} />
+        <Tool bare={!large} icon={<Icon d={I.note} />} label={t.note} on={noting ? true : undefined} data-tool="note" onClick={note} />
+      </Group>
       <Group label={t.addRel}>
         <span data-who className={`w-[68px] h-10 mr-1 rounded-md flex flex-col items-center justify-center gap-1 leading-none text-center ${off ? 'text-slate-500' : 'bg-indigo-50 text-indigo-700'}`}><b className="text-sm leading-none">{off ? '–' : placeName(lay, id)}</b><span className="text-[10px] font-semibold leading-none">{off ? t.selNone : t.selNow}</span></span>
         {add('parents')}
@@ -980,7 +1070,18 @@ function Ribbon({ t, doc, lay, id, act, grow, onKin, startLink, save, keys, setF
 
 /* ---------- Editing text on the drawing ---------- */
 // What the clicked text stands for: rows of [label, value, max length, how to save]; null when it is gone
-function textRows(doc, t, field, id) {
+function textRows(doc, t, field, id, spot) {
+  if (field === 'memo') {
+    const had = doc.memos.find((m) => m.id === id);
+    if (!had && id !== 'new') return null;
+    const cut = (d, x) => { d.memos = d.memos.filter((m) => m.id !== x); };
+    return [[t.note, had ? had.text : '', MEMO_TEXT, (d, v) => {
+      const x = id === 'new' ? spot.made : id, m = d.memos.find((q) => q.id === x);
+      if (!v) cut(d, x);
+      else if (m) m.text = v;
+      else { spot.made = 'm' + d.next++; d.memos.push({ id: spot.made, text: v, near: spot.near, dx: Math.round(spot.dx), dy: Math.round(spot.dy) }); }
+    }, true, had && ((d) => cut(d, id))]];
+  }
   const p = doc.people[id], u = doc.unions[id], own = (o) => (k, label, max) => [label, o[k], max, (d, v) => { (p ? d.people : d.unions)[id][k] = v; }];
   if (p) {
     const f = own(p), age = f('age', p.status === 'dead' ? t.ageDead : isBorn(p) ? t.age : t.ageGest, 40), name = f('name', t.name, 80);
@@ -1001,7 +1102,7 @@ function textRows(doc, t, field, id) {
 function TextEdit({ t, rows, x, y, W, H, auto, act, onClose }) {
   const [v, setV] = useState(() => rows.map((q) => q[1])), form = useRef(null), over = useRef(false), last = useRef(v), was = useRef(rows);
   last.current = v;
-  useEffect(() => { const e = form.current.querySelector('input'); e.focus({ preventScroll: true }); e.select(); }, []);
+  useEffect(() => { const e = form.current.querySelector('input,textarea'); e.focus({ preventScroll: true }); e.select(); }, []);
   const save = () => {
     if (over.current) return;
     const now = last.current.map((q) => q.trim());
@@ -1012,14 +1113,16 @@ function TextEdit({ t, rows, x, y, W, H, auto, act, onClose }) {
   const keys = (e) => {
     if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'p' || e.code === 'KeyS' || e.code === 'KeyP')) save(); // before the file is written
     if (e.key === 'Escape') { e.stopPropagation(); shut(false); }
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && big) { e.preventDefault(); shut(true); }
   };
-  const w = Math.min(220, W - 12), h = rows.length * 58 + 20 + (auto ? 32 : 0);
+  const big = rows[0][4], cut = rows[0][5];
+  const w = Math.min(big ? 260 : 220, W - 12), h = rows.length * (big ? 150 : 58) + 20 + (auto ? 32 : 0);
   return (
     <form ref={form} data-text-edit role="group" aria-label={t.editText} onKeyDown={keys} onSubmit={(e) => { e.preventDefault(); shut(true); }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) shut(true); }}
       style={{ width: w, left: Math.max(6, Math.min(W - w - 6, x - w / 2)), top: Math.max(6, Math.min(H - h - 6, y - 38)) }} className="menu absolute z-10 p-2.5 space-y-2 rounded-xl border border-slate-300 bg-white shadow-sm">
-      {rows.map((q, i) => <label key={i} className="block"><span className="block text-[11px] font-semibold text-slate-600 mb-1 truncate">{q[0]}</span><input className={FIELD} maxLength={q[2]} value={v[i] || ''} autoComplete="off" enterKeyHint="done" onChange={(e) => { const n = e.target.value; setV((o) => o.map((z, k) => (k === i ? n : z))); }} /></label>)}
+      {rows.map((q, i) => <label key={i} className="block"><span className="block text-[11px] font-semibold text-slate-600 mb-1 truncate">{q[0]}</span>{big ? <textarea className={`${FIELD} !h-20 py-1.5 resize-none`} maxLength={q[2]} value={v[i] || ''} onChange={(e) => { const n = e.target.value; setV((o) => o.map((z, k) => (k === i ? n : z))); }} /> : <input className={FIELD} maxLength={q[2]} value={v[i] || ''} autoComplete="off" enterKeyHint="done" onChange={(e) => { const n = e.target.value; setV((o) => o.map((z, k) => (k === i ? n : z))); }} />}</label>)}
       {auto && <p className="text-[11px] text-slate-600">{t.autoText}</p>}
-      <button className="sr-only">{t.done}</button>
+      {big ? <div className="flex gap-1.5"><button data-note-done className={PRIMARY}>{t.done}</button>{cut && <button type="button" data-note-del onClick={() => { over.current = true; act(cut); onClose(); }} className="h-10 px-3 rounded-lg text-rose-700 hover:bg-rose-50 text-xs font-bold">{t.noteDel}</button>}</div> : <button className="sr-only">{t.done}</button>}
     </form>
   );
 }
@@ -1063,12 +1166,13 @@ function Plus({ t, doc, id, x, y, k, low, W, mates, onAdd, pulling, onPull }) {
   );
 }
 
-function Canvas({ doc, lay: fullLay, labels: fullLabels, briefLay, briefLabels, t, dark, sel, fresh, onAdd, onPick, onClear, linking, onLasso, grab, onGrab, onDrop, onTidy, api, act, onJoin }) {
+function Canvas({ doc, lay: fullLay, labels: fullLabels, briefLay, briefLabels, t, dark, sel, fresh, onAdd, onPick, onClear, linking, onLasso, grab, onGrab, onDrop, onTidy, api, act, onJoin, lit, boxing, onBox, onShift, placing, onPlaced }) {
   const wrap = useRef(null), ptr = useRef(new Map()), drag = useRef(null);
   const [size, setSize] = useState([0, 0]);
   const [view, setView] = useState(null); // null = fitted; otherwise {k, x, y, brief} set by the user
   const [whole, setWhole] = useState(false); // the Fit button shows everyone, however small
   const [loop, setLoop] = useState(null);
+  const [haul, setHaul] = useState(null); // a text note being dragged: {id, dx, dy}
   const [edit, setEdit] = useState(null); // the text being changed: { field, id, near: a person, dx, dy } in drawing units from that person
   const legend = useRef(null), [leg, setLeg] = useState([0, 0]), [legOpen, setLegOpen] = useState(false);
   const rows = doc.conditions.length + marks(doc, t).length + TIES.filter((k) => doc.ties.some((x) => x.type === k)).length + (doc.homes.length ? 1 : 0);
@@ -1150,21 +1254,31 @@ function Canvas({ doc, lay: fullLay, labels: fullLabels, briefLay, briefLabels, 
     const g = e.target.closest('[data-person],[data-line]');
     // text under a line's wide touch area counts too
     const word = !linking && document.elementsFromPoint(e.clientX, e.clientY).find((x) => x.hasAttribute('data-text') && wrap.current.contains(x));
-    if (ptr.current.size === 1) drag.current = { x: e.clientX, y: e.clientY, moved: false, word: word && word.getAttribute('data-text'), mouse: e.pointerType === 'mouse', hit: g && (g.getAttribute('data-person') || g.getAttribute('data-line')) };
-    else if (drag.current) { if (drag.current.grab) onDrop(null); drag.current.grab = false; drag.current.moved = true; drag.current.loop = null; setLoop(null); }
+    if (ptr.current.size === 1) drag.current = { x: e.clientX, y: e.clientY, moved: false, word: word && word.getAttribute('data-text'), mouse: e.pointerType === 'mouse', shift: e.shiftKey && !!onBox, hit: g && (g.getAttribute('data-person') || g.getAttribute('data-line')) };
+    else if (drag.current) { setHaul(null); drag.current.haul = null; if (drag.current.grab) onDrop(null); drag.current.grab = false; drag.current.moved = true; drag.current.loop = null; setLoop(null); }
     wrap.current.setPointerCapture(e.pointerId);
   };
   const move = (e) => {
     const old = ptr.current.get(e.pointerId), dr = drag.current;
     if (!old || !dr) return;
     const now = [e.clientX, e.clientY];
-    if (onLasso && ptr.current.size === 1 && (dr.loop || !dr.moved)) {
+    const boxed = !onLasso && onBox && (boxing || dr.shift);
+    if ((onLasso || boxed) && ptr.current.size === 1 && (dr.loop || !dr.moved)) {
       // household mode: one finger draws a circle, two fingers still zoom
       if (!dr.loop && Math.hypot(now[0] - dr.x, now[1] - dr.y) <= 6) return;
       const b = wrap.current.getBoundingClientRect();
-      dr.loop = [...(dr.loop || [[dr.x - b.left, dr.y - b.top]]), [now[0] - b.left, now[1] - b.top]];
+      const p0 = [dr.x - b.left, dr.y - b.top], p1 = [now[0] - b.left, now[1] - b.top];
+      dr.loop = boxed ? [p0, [p1[0], p0[1]], p1, [p0[0], p1[1]]] : [...(dr.loop || [p0]), p1];
       dr.moved = true;
       setLoop(dr.loop);
+      ptr.current.set(e.pointerId, now);
+      return;
+    }
+    if (ptr.current.size === 1 && (dr.haul || (!dr.moved && dr.word && dr.word.startsWith('memo|')))) {
+      if (!dr.haul && Math.hypot(now[0] - dr.x, now[1] - dr.y) <= 6) return;
+      if (!dr.haul) { dr.moved = true; byHand({ ...cur.current }); }
+      dr.haul = { id: dr.word.split('|')[1], dx: (now[0] - dr.x) / cur.current.k, dy: (now[1] - dr.y) / cur.current.k };
+      setHaul(dr.haul);
       ptr.current.set(e.pointerId, now);
       return;
     }
@@ -1192,14 +1306,32 @@ function Canvas({ doc, lay: fullLay, labels: fullLabels, briefLay, briefLabels, 
     const dr = drag.current;
     drag.current = null;
     if (dr && dr.grab) { onDrop(e.type === 'pointerup' ? (e.clientX - dr.x) / cur.current.k : null); return; }
-    setLoop(null);
+    setLoop(null); setHaul(null);
+    if (dr && dr.haul) { if (e.type === 'pointerup') shiftMemo(dr.haul); return; }
+    const b0 = wrap.current.getBoundingClientRect();
+    if (placing) { if (e.type === 'pointerup' && dr && !dr.moved) placeMemo(e.clientX - b0.left, e.clientY - b0.top); return; }
+    if (e.type === 'pointerup' && dr && dr.loop && !onLasso) { const c = cur.current, xs = dr.loop.map((q) => q[0]), ys = dr.loop.map((q) => q[1]); onBox(Object.keys(lay.pos).filter((p) => { const x = lay.pos[p].x * c.k + c.x, y = lay.pos[p].y * c.k + c.y; return x > Math.min(...xs) && x < Math.max(...xs) && y > Math.min(...ys) && y < Math.max(...ys); })); return; }
+    if (e.type === 'pointerup' && dr && !dr.moved && dr.shift && doc.people[dr.hit]) { onShift(dr.hit); return; }
     if (e.type === 'pointerup' && dr && dr.loop && onLasso) { const c = cur.current; onLasso(Object.keys(lay.pos).filter((p) => inLoops([dr.loop], lay.pos[p].x * c.k + c.x, lay.pos[p].y * c.k + c.y))); return; }
     if (e.type === 'pointerup' && dr && !dr.moved && dr.word) {
       // a mouse edits at once; a finger first selects the person, so that a tap near someone does not open the keyboard
       const id = dr.word.split('|')[1], b = wrap.current.getBoundingClientRect(), who = !!doc.people[id];
       if (dr.mouse || !who || sel === id) { if (who && sel !== id) onPick(id); openText(dr.word, e.clientX - b.left, e.clientY - b.top); return; }
     }
-    if (e.type === 'pointerup' && dr && !dr.moved) { if (dr.hit) onPick(dr.hit); else onClear(); }
+    if (e.type === 'pointerup' && dr && !dr.moved) { if (dr.hit) onPick(dr.hit); else onClear(dr.mouse); }
+  };
+  // A note belongs to whoever is nearest to where it is put down
+  const shiftMemo = ({ id, dx, dy }, tag) => act((d) => {
+    const m = d.memos.find((q) => q.id === id), P = lay.pos;
+    if (!m) return false;
+    const x = P[m.near].x + m.dx + dx, y = P[m.near].y + m.dy + dy, far = (q) => Math.hypot(P[q].x - x, P[q].y - y), near = tag ? m.near : Object.keys(P).reduce((a, q) => (far(q) < far(a) ? q : a));
+    Object.assign(m, { near, dx: Math.round(x - P[near].x), dy: Math.round(y - P[near].y) });
+    return undefined;
+  }, tag);
+  const placeMemo = (px, py) => { openText('memo|new', px, py); onPlaced(); };
+  const memoKey = (e, id) => {
+    const step = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key], m = move1.memos.find((q) => q.id === id), c = cur.current;
+    if (step) { e.preventDefault(); shiftMemo({ id, dx: step[0], dy: step[1] }, `memo.${id}`); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openText(`memo|${id}`, m.x * c.k + c.x, m.y * c.k + c.y); }
   };
   // Pulling a line from the selected person: who is under the pointer, and could they be partners?
   const [pull, setPull] = useState(null), pullAt = useRef(null);
@@ -1233,18 +1365,18 @@ function Canvas({ doc, lay: fullLay, labels: fullLabels, briefLay, briefLabels, 
     const near = move1.pos[id] ? id : Object.keys(move1.pos).reduce((m, q) => (far(q) < far(m) ? q : m));
     setEdit({ field, id, near, dx: (px - c.x) / c.k - move1.pos[near].x, dy: (py - c.y) / c.k - move1.pos[near].y, n: Date.now() });
   };
-  const rowsOf = edit && !linking && !brief ? textRows(doc, t, edit.field, edit.id) : null, at = rowsOf && rowsOf.length ? move1.pos[edit.near] : null;
+  const rowsOf = edit && !linking && (!brief || edit.field === 'memo') ? textRows(doc, t, edit.field, edit.id, edit) : null, at = rowsOf && rowsOf.length ? move1.pos[edit.near] : null;
   const zoom = (f) => zoomAt(f, W / 2, H / 2, true), fitAll = () => { setWhole(true); setView(null); };
-  if (api) api.current = { zoom, fitAll, edit: (id) => { const c = cur.current, q = move1.pos[id]; if (q && !brief) openText(`id|${id}`, q.x * c.k + c.x, (q.y + SYM) * c.k + c.y); } };
+  if (api) api.current = { zoom, fitAll, note: () => placeMemo(W / 2, H / 2), edit: (id) => { const c = cur.current, q = move1.pos[id]; if (q && !brief) openText(`id|${id}`, q.x * c.k + c.x, (q.y + SYM) * c.k + c.y); } };
   const ctl = (ic, label, go) => <button onClick={go} aria-label={label} title={label} className={`${BTN} w-9 h-9`}><Icon d={ic} /></button>;
   return (
     <div className="relative flex-1 min-h-0 min-w-0">
       <div ref={wrap} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} className={`canvas absolute inset-0 overflow-hidden bg-white ${linking ? 'linking' : ''}`}>
-        {W > 0 && <svg width={W} height={H} aria-label={t.canvas} role="group" className="block"><g transform={`translate(${v.x},${v.y}) scale(${v.k})`}><Drawing doc={doc} lay={move1} labels={labels} t={t} ink={dark ? '#e2e8f0' : '#0f172a'} paper={dark ? '#151f32' : '#ffffff'} uid="m" sel={sel} fresh={fresh} onPick={onPick} onLine={linking ? null : onPick} dark={dark} brief={brief} /></g>{loop && <path d={`M${loop.map((p) => p.join(' ')).join('L')}Z`} fill="#6366f1" fillOpacity=".1" stroke="#6366f1" strokeWidth="2" />}{tug && tug.svg}</svg>}
+        {W > 0 && <svg width={W} height={H} aria-label={t.canvas} role="group" className="block"><g transform={`translate(${v.x},${v.y}) scale(${v.k})`}><Drawing doc={doc} lay={haul ? { ...move1, memos: move1.memos.map((m) => (m.id === haul.id ? { ...m, x: m.x + haul.dx, y: m.y + haul.dy } : m)) } : move1} lit={lit} onMemo={linking ? null : memoKey} labels={labels} t={t} ink={dark ? '#e2e8f0' : '#0f172a'} paper={dark ? '#151f32' : '#ffffff'} uid="m" sel={sel} fresh={fresh} onPick={onPick} onLine={linking ? null : onPick} dark={dark} brief={brief} /></g>{loop && <path d={`M${loop.map((p) => p.join(' ')).join('L')}Z`} fill="#6366f1" fillOpacity=".1" stroke="#6366f1" strokeWidth="2" />}{tug && tug.svg}</svg>}
       </div>
       {tug && tug.word && <p role="status" data-pull-word style={{ left: tug.x, top: tug.y }} className={`absolute z-10 -translate-x-1/2 whitespace-nowrap pointer-events-none rounded-full px-3 py-1 text-xs font-semibold shadow-sm ${tug.can ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-300 text-slate-700'}`}>{tug.word}</p>}
       {at && <TextEdit key={edit.n} t={t} rows={rowsOf} x={(at.x + edit.dx) * v.k + v.x} y={(at.y + edit.dy) * v.k + v.y} W={W} H={H} auto={edit.field === 'degree' && !!kinship(doc, doc.unions[edit.id].a, doc.unions[edit.id].b)} act={act} onClose={() => setEdit((c) => (c === edit ? null : c))} />}
-      {doc.people[sel] && move1.pos[sel] && !at && !linking && !grab && !brief && v.k >= 0.6 && <Plus t={t} doc={doc} id={sel} x={move1.pos[sel].x * v.k + v.x} y={move1.pos[sel].y * v.k + v.y} k={v.k} low={SYM / 2 + 20 + labels[sel].length * LINE_H} W={W} mates={unionsOf(doc, sel).map((u) => { const n = lay.geo[u.id] && lay.geo[u.id].line; return n ? (n.low === sel ? n.sd : n.s) : Math.sign(lay.pos[partnerIn(u, sel)].x - lay.pos[sel].x); })} onAdd={(q) => onAdd(q, sel)} pulling={!!pull} onPull={onPull} />}
+      {doc.people[sel] && move1.pos[sel] && !at && !linking && !grab && !brief && v.k >= 0.6 && <Plus t={t} doc={doc} id={sel} x={move1.pos[sel].x * v.k + v.x} y={move1.pos[sel].y * v.k + v.y} k={v.k} low={SYM / 2 + 20 + roomLines(labels[sel].length, SIZES[doc.look.size]) * LINE_H} W={W} mates={unionsOf(doc, sel).map((u) => { const n = lay.geo[u.id] && lay.geo[u.id].line; return n ? (n.low === sel ? n.sd : n.s) : Math.sign(lay.pos[partnerIn(u, sel)].x - lay.pos[sel].x); })} onAdd={(q) => onAdd(q, sel)} pulling={!!pull} onPull={onPull} />}
       <div className="absolute right-3 bottom-3 flex flex-col gap-1.5"><div className={`${sel ? 'hidden lg:flex' : 'flex'} flex-col gap-1.5`}>{ctl(I.plus, t.zoomIn, () => zoom(1.25))}{ctl(I.minus, t.zoomOut, () => zoom(0.8))}</div>{Object.values(doc.people).some((p) => p.nudge) && <div data-tidy>{ctl(I.tidy, t.tidy, onTidy)}</div>}{ctl(I.fit, t.fit, fitAll)}</div>
       {(doc.conditions.length > 0 || doc.ties.length > 0 || marks(doc, t).length > 0) && !onLasso && !(sel && !desk()) && (W < 800 && rows > 4 && !legOpen ? <button data-legend onClick={() => setLegOpen(true)} className={`${BTN} absolute left-3 bottom-3 h-9 px-3`}>{t.legend}</button> : <ul ref={legend} onClick={() => setLegOpen(false)} className={`${W < 800 && rows > 4 ? 'cursor-pointer' : 'pointer-events-none'} absolute left-3 bottom-3 max-w-[60%] space-y-1 bg-white rounded-lg border border-slate-200 px-2.5 py-2 text-slate-800`}>{doc.conditions.map((c, i) => <li key={c.id} className="flex items-center gap-2 text-[11px]"><Swatch i={i} n={doc.conditions.length} size={14} />{c.code ? <span className="min-w-0 break-words">{legendName(c)}</span> : <button type="button" data-legend-text title={t.editText} onClick={(e) => { e.stopPropagation(); const b = wrap.current.getBoundingClientRect(), q = e.currentTarget.getBoundingClientRect(); openText(`cond|${c.id}`, q.left - b.left + 110, q.top - b.top); }} className="min-w-0 break-words text-left pointer-events-auto cursor-text hover:underline">{legendName(c)}</button>}</li>)}{marks(doc, t).map(([pic, label, bare], i) => <li key={'m' + i} className="flex items-center gap-2 text-[11px]"><svg viewBox="-10 -10 20 20" className="w-3.5 h-3.5 shrink-0" stroke="currentColor" strokeWidth="1.6" fill="none" aria-hidden="true">{pic}{!bare && <rect x="-9" y="-9" width="18" height="18" />}</svg><span className="min-w-0 break-words">{label}</span></li>)}{TIES.filter((k) => doc.ties.some((x) => x.type === k)).map((k) => <li key={k} className="hidden lg:flex items-center gap-2 text-[11px]"><TieIcon type={k} dark={dark} /><span className="min-w-0 break-words">{t[k]}</span></li>)}</ul>)}
     </div>
@@ -1280,6 +1412,9 @@ function App() {
   const [sel, setSel] = useState(null);
   const [dlg, setDlg] = useState(saved ? null : 'new');
   const [link, setLink] = useState(null);
+  const [group, setGroup] = useState(null); // several people chosen: a Set of ids
+  const [hl, setHl] = useState(null); // what is highlighted on the screen
+  const [placing, setPlacing] = useState(false); // the next tap puts a text note
   const [home, setHome] = useState(null); // household being drawn: {id, name, members}
   const [toast, setToast] = useState(null);
   const [grab, setGrab] = useState(null); // {id, dx} while someone is dragged
@@ -1290,6 +1425,11 @@ function App() {
   const doc = useMemo(() => named(h.doc, t, short), [h.doc, t, short]);
   const picked = doc.people[sel] ? sel : null, line = doc.unions[sel] || doc.ties.some((x) => x.id === sel) ? sel : null;
 
+  const lit = useMemo(() => litBy(doc, hl), [doc, hl]), chosen = useMemo(() => (group ? [...group].filter((x) => doc.people[x]) : NONE), [group, doc]), busy = !!link || !!home || !!group || placing;
+  const pickGroup = () => { setMenu(''); setLink(null); setHome(null); setPlacing(false); if (group) setGroup(null); else { setGroup(new Set(picked ? [picked] : [])); setSel(null); } };
+  const pickAll = () => { setLink(null); setHome(null); setPlacing(false); setSel(null); setGroup(new Set(Object.keys(doc.people))); };
+  const shiftPick = (ids) => { const g = new Set(group || (picked ? [picked] : [])); if (Array.isArray(ids)) ids.forEach((x) => g.add(x)); else if (!g.delete(ids)) g.add(ids); setSel(null); setGroup(group || g.size ? g : null); };
+  const putNote = () => { setMenu(''); setLink(null); setHome(null); setGroup(null); setPlacing(!placing); };
   const fresh = useMemo(() => added.filter((x) => doc.people[x]), [added, doc]);
   useEffect(() => { setFresh([]); setUid(''); }, [sel]);
   useEffect(() => { const f = () => { setNarrow(window.innerWidth < 800); setWide(desk()); }; window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
@@ -1326,7 +1466,7 @@ function App() {
   };
   // Draws the ancestors that two partners share; asks for the age of a partner added with them
   const onKin = (id, uid, kind, mine, theirs) => { let r; if (act((d) => { r = joinKin(d, id, uid, kind, mine, theirs); return r ? undefined : false; })) setFresh(r.added ? [r.added] : []); else say(t.kinBad); };
-  const load = (d) => { act(() => {}); live.current = { ...live.current, doc: refit(d) }; setH(live.current); setLink(null); setHome(null); };
+  const load = (d) => { act(() => {}); live.current = { ...live.current, doc: refit(d) }; setH(live.current); setLink(null); setHome(null); setGroup(null); setHl(null); setPlacing(false); };
   const undo = () => { const c = live.current; if (c.past.length) { dirty.current = true; setToast(null); setLink(null); setHome(null); setH({ past: c.past.slice(0, -1), doc: c.past[c.past.length - 1], next: [c.doc, ...c.next], tag: null }); } };
   const redo = () => { const c = live.current; if (c.next.length) { dirty.current = true; setLink(null); setHome(null); setH({ past: [...c.past, c.doc], doc: c.next[0], next: c.next.slice(1), tag: null }); } };
   const setField = (id, k, v) => act((d) => { d.people[id][k] = v; if (k === 'status' && TRIANGLE[v]) d.people[id].count = 1; }, ['age', 'name', 'notes', 'eth', 'place', 'reason', 'job'].includes(k) ? `${id}.${k}` : null);
@@ -1339,15 +1479,16 @@ function App() {
     const key = (e) => {
       if (dlg) return;
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
-      if (e.key === 'Escape') { if (menu) setMenu(''); else if (home) setHome(null); else if (link) setLink(null); else setSel(null); return; }
+      if (e.key === 'Escape') { if (menu) setMenu(''); else if (placing) setPlacing(false); else if (home) setHome(null); else if (link) setLink(null); else if (group) setGroup(null); else setSel(null); return; }
       // the letter itself, or its place on the keyboard when the layout is Thai
       const k = /^[a-z]$/i.test(e.key) ? e.key.toLowerCase() : /^Key[A-Z]$/.test(e.code || '') ? e.code[3].toLowerCase() : '';
       if ((e.ctrlKey || e.metaKey) && !e.altKey) {
-        const go = { s: saveFile, o: () => file.current.click(), p: () => setDlg('export'), ...(typing ? {} : { z: e.shiftKey ? redo : undo, y: redo }) }[k];
+        const go = { s: saveFile, o: () => file.current.click(), p: () => setDlg('export'), f: () => { if (wide) setMenu('find'); else setDlg('find'); }, ...(typing || String(window.getSelection()) ? {} : { c: copyImage }), ...(typing ? {} : { a: pickAll, z: e.shiftKey ? redo : undo, y: redo }) }[k];
         if (go) { e.preventDefault(); setMenu(''); if (!e.repeat || k === 'z' || k === 'y') go(); }
         return;
       }
-      if (typing || e.ctrlKey || e.metaKey || e.altKey || e.repeat || link || home) return;
+      if (placing && e.key === 'Enter' && !/^(BUTTON|INPUT|TEXTAREA)$/.test(e.target.tagName)) { e.preventDefault(); view.current.note(); return; }
+      if (typing || e.ctrlKey || e.metaKey || e.altKey || e.repeat || busy) return;
       if (e.key === 'F2') { e.preventDefault(); setMenu(''); if (picked) view.current.edit(picked); else say(t.pickFirst); return; }
       if (e.key === '?') { e.preventDefault(); setMenu(''); setDlg('keys'); return; }
       const how = Object.keys(ADD).find((x) => ADD[x][0] === k);
@@ -1364,9 +1505,9 @@ function App() {
   const labels = useMemo(() => Object.fromEntries(Object.values(doc.people).map((p) => [p.id, labelLines(doc, p, t, showNames, showRel && lang)])), [doc, t, showNames, showRel, lang]);
   // Typing changes labels, not positions, but line counts move the rows
   const shown = useMemo(() => { if (!home) return doc; const d = { ...doc, homes: doc.homes.map((m) => ({ ...m })) }; saveHome(d, home.id, home.name, [...home.members]); return d; }, [doc, home]);
-  const lay = useMemo(() => layout(shown, labels, grab && shown.people[grab.id] ? grab : null), [shown, labels, grab]);
+  const lay = useMemo(() => layout(shown, rooms(shown, labels), grab && shown.people[grab.id] ? grab : null), [shown, labels, grab]);
   // what is printed or saved as an image: the drawing itself, or a copy without private details
-  const paper = useMemo(() => { if (!share) return { doc, labels, lay: home || grab ? layout(doc, labels) : lay }; const d = shareDoc(doc), l = Object.fromEntries(Object.values(d.people).map((p) => [p.id, labelLines(d, p, t, false, showRel && lang)])); return { doc: d, labels: l, lay: layout(d, l) }; }, [share, doc, labels, lay, home, grab, t, showRel, lang]);
+  const paper = useMemo(() => { if (!share) return { doc, labels, lay: home || grab ? layout(doc, rooms(doc, labels)) : lay }; const d = shareDoc(doc), l = Object.fromEntries(Object.values(d.people).map((p) => [p.id, labelLines(d, p, t, false, showRel && lang)])); return { doc: d, labels: l, lay: layout(d, rooms(d, l)) }; }, [share, doc, labels, lay, home, grab, t, showRel, lang]);
   const small = useMemo(() => { if (!narrow) return null; const l = Object.fromEntries(Object.values(doc.people).map((p) => [p.id, briefLines(doc, p, t)])); return { briefLabels: l, briefLay: layout(shown, Object.fromEntries(Object.keys(l).map((x) => [x, briefRoom(l[x])])), grab && shown.people[grab.id] ? grab : null) }; }, [narrow, doc, shown, t, grab]);
   // through the family in reading order: generation by generation, left to right
   const step = (n, age) => { const o = lay.rows.flat(), i = o.indexOf(sel); setSel(o[(i + n + o.length) % o.length]); if (age) { setTab('health'); setAgeAt((x) => x + 1); } };
@@ -1377,6 +1518,7 @@ function App() {
   const endHome = (members) => { act((d) => { saveHome(d, home.id, home.name.trim(), members); }); setHome(null); };
 
   const pick = (id) => {
+    if (group) { if (doc.people[id]) shiftPick(id); return; }
     if (home) { const m = new Set(home.members); if (!m.delete(id)) m.add(id); setHome({ ...home, members: m }); return; }
     if (!link) { if (/^h/.test(id)) editHome(id); else setSel(id); return; }
     if (id === link.from) return;
@@ -1393,11 +1535,9 @@ function App() {
     if (!f) return;
     try { const d = parseDoc(await f.text()); load(d); setSel(null); dirty.current = false; say(t.opened); } catch (err) { say(t.bad); }
   };
-  const exportImage = async (kind) => {
-    const svg = document.querySelector('#sheet svg');
-    const blob = new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml;charset=utf-8' });
-    if (kind === 'svg') { download(blob, `pedigree-${share ? 'shareable-' : ''}${today()}.svg`); return; }
-    const url = URL.createObjectURL(blob);
+  const svgBlob = (svg) => new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml;charset=utf-8' });
+  const makePng = async () => {
+    const svg = document.querySelector('#sheet svg'), url = URL.createObjectURL(svgBlob(svg));
     try {
       const img = new Image();
       await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = url; });
@@ -1407,8 +1547,18 @@ function App() {
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       const png = await new Promise((ok) => c.toBlob(ok, 'image/png'));
       if (!png) throw new Error('no image');
-      download(png, `pedigree-${share ? 'shareable-' : ''}${today()}.png`);
-    } catch (err) { say(t.imgFail); } finally { URL.revokeObjectURL(url); }
+      return png;
+    } finally { URL.revokeObjectURL(url); }
+  };
+  const exportImage = async (kind) => {
+    const name = `pedigree-${share ? 'shareable-' : ''}${today()}.${kind}`;
+    if (kind === 'svg') { download(svgBlob(document.querySelector('#sheet svg')), name); return; }
+    try { download(await makePng(), name); } catch (err) { say(t.imgFail); }
+  };
+  // The picture is handed over as a promise: some browsers only allow copying straight after the click
+  const copyImage = async () => {
+    setMenu('');
+    try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': makePng() })]); say(share ? t.copiedShare : t.copied); } catch (err) { say(t.copyFail); }
   };
 
   // Phone: the four most used buttons with a word under each, the rest in the menu. Wider screens show them all.
@@ -1416,12 +1566,12 @@ function App() {
   const flag = (k, set, on) => (v = !on) => { set(v); store('localStorage', k, v ? '1' : '0'); }, goneN = picked && picked !== doc.proband ? removalSet(doc, picked).length : 0;
   const menus = !wide ? NONE : [
     ['file', t.mFile, [['newF', I.file, t.newF, () => setDlg('new')], ['open', I.open, t.open, () => file.current.click(), { hint: 'Ctrl+O' }], ['save', I.disk, t.save, saveFile, { hint: 'Ctrl+S' }], [], ['details', I.edit, t.details, () => setDlg('details')], ['export', I.print, t.export, () => setDlg('export'), { hint: 'Ctrl+P' }]]],
-    ['home', t.mHome, [...FONTS.map((f) => ['font-' + (f || 'plain'), '', <span className="text-sm font-normal" style={{ fontFamily: FACE[f] }}>{t.fonts[f]}</span>, () => setLook(act, 'font', f), { on: doc.look.font === f }]), [], ['look', I.edit, t.look, () => setDlg('look')]]],
-    ['edit', t.mEdit, [['undo', I.undo, t.undo, undo, { hint: 'Ctrl+Z', disabled: !h.past.length }], ['redo', I.redo, t.redo, redo, { hint: 'Ctrl+Y', disabled: !h.next.length }], [], ['clear', I.x, t.clear, () => act((d) => { clearPerson(d, picked); }), { disabled: !picked }], ['del', I.trash, goneN > 1 ? t.delMore(goneN) : t.del, () => act((d) => { removePerson(d, picked); return null; }, null, t.removed(goneN)), { disabled: !goneN }]]],
-    ['view', t.mView, [['zoomIn', I.plus, t.zoomIn, () => view.current.zoom(1.25)], ['zoomOut', I.minus, t.zoomOut, () => view.current.zoom(0.8)], ['fit', I.fit, t.fit, () => view.current.fitAll()], [], ['names', '', t.showNames, () => setShowNames(!showNames), { on: showNames }], ['rel', '', t.showRel, flag('ped-show-rel', setShowRel, showRel), { on: showRel }], ['short', '', t.shortDx, flag('ped-short', setShort, short), { on: short }]]],
+    ['home', t.mHome, [...FONTS.map((f) => ['font-' + (f || 'plain'), '', <span className="text-sm font-normal" style={{ fontFamily: FACE[f] }}>{t.fonts[f]}</span>, () => setLook(act, 'font', f), { on: doc.look.font === f }]), [], ['look', I.edit, t.look, () => setDlg('look')], ['note', I.note, t.note, putNote]]],
+    ['edit', t.mEdit, [['undo', I.undo, t.undo, undo, { hint: 'Ctrl+Z', disabled: !h.past.length }], ['redo', I.redo, t.redo, redo, { hint: 'Ctrl+Y', disabled: !h.next.length }], [], ['find', I.find, t.find, () => setMenu('find'), { hint: 'Ctrl+F' }], ['copy', I.copy, t.copy, copyImage, { hint: 'Ctrl+C' }], ['select', I.select, t.select, pickGroup], ['selAll', '', t.selAll, pickAll, { hint: 'Ctrl+A' }], [], ['clear', I.x, t.clear, () => act((d) => { clearPerson(d, picked); }), { disabled: !picked }], ['del', I.trash, goneN > 1 ? t.delMore(goneN) : t.del, () => act((d) => { removePerson(d, picked); return null; }, null, t.removed(goneN)), { disabled: !goneN }]]],
+    ['view', t.mView, [['zoomIn', I.plus, t.zoomIn, () => view.current.zoom(1.25)], ['zoomOut', I.minus, t.zoomOut, () => view.current.zoom(0.8)], ['fit', I.fit, t.fit, () => view.current.fitAll()], ['hl', I.hl, t.hl, () => setMenu('hl')], [], ['names', '', t.showNames, () => setShowNames(!showNames), { on: showNames }], ['rel', '', t.showRel, flag('ped-show-rel', setShowRel, showRel), { on: showRel }], ['short', '', t.shortDx, flag('ped-short', setShort, short), { on: short }]]],
     ['help', t.mHelp, [['guide', I.info, t.guide, () => setDlg('guide')], ['keys', I.edit, t.keysT, () => setDlg('keys'), { hint: '?' }], ['key', I.menu, t.key, () => setDlg('key')], ['example', I.image, t.example, () => setDlg('examples')]]],
   ];
-  const files = [['newF', I.file, () => setDlg('new')], ['open', I.open, () => file.current.click()], ['save', I.save, saveFile], ['details', I.edit, () => setDlg('details')], ['look', I.image, () => setDlg('look')]];
+  const files = [['newF', I.file, () => setDlg('new')], ['open', I.open, () => file.current.click()], ['save', I.save, saveFile], ['details', I.edit, () => setDlg('details')], ['look', I.image, () => setDlg('look')], ['find', I.find, () => setDlg('find')], ['hl', I.hl, () => setDlg('hl')], ['copy', I.copy, copyImage], ['note', I.note, putNote], ['select', I.select, pickGroup]];
   return (
     <>
       <div className="app flex flex-col bg-slate-100">
@@ -1441,11 +1591,11 @@ function App() {
           </div>
         </header>
         <input ref={file} type="file" accept=".json,application/json" className="hidden" onChange={openFile} aria-hidden="true" tabIndex={-1} />
-        {wide ? <div className="pt-2"><Ribbon t={t} doc={doc} lay={lay} onKin={onKin} startLink={() => setLink({ from: picked })} save={saveFile} keys={keys} id={link || home ? null : picked} act={act} grow={grow} setField={setField} startTie={(type) => setLink({ from: picked, type })} onHealth={(x, other) => { setSel(x); setTab('health'); if (other) setTimeout(() => { const e = document.querySelector('[data-cond]'); if (e) e.focus(); }, 60); }} household={() => editHome(null)} review={() => setDlg('review')} met={met} print={() => setDlg('export')} undo={h.past.length ? undo : null} redo={h.next.length ? redo : null} menu={menu} setMenu={setMenu} dark={dark} /></div> :
+        {wide ? <div className="pt-2"><Ribbon t={t} doc={doc} lay={lay} onKin={onKin} startLink={() => setLink({ from: picked })} save={saveFile} keys={keys} lang={lang} find={(x) => { if (busy && !placing) pick(x); else { setPlacing(false); setSel(x); } }} hl={lit ? hl : null} setHl={setHl} copy={copyImage} note={putNote} noting={placing} select={pickGroup} selecting={!!group} id={busy ? null : picked} act={act} grow={grow} setField={setField} startTie={(type) => setLink({ from: picked, type })} onHealth={(x, other) => { setSel(x); setTab('health'); if (other) setTimeout(() => { const e = document.querySelector('[data-cond]'); if (e) e.focus(); }, 60); }} household={() => editHome(null)} review={() => setDlg('review')} met={met} print={() => setDlg('export')} undo={h.past.length ? undo : null} redo={h.next.length ? redo : null} menu={menu} setMenu={setMenu} dark={dark} /></div> :
         <div className="flex items-center gap-1 md:gap-1.5 px-3 py-2" role="toolbar" aria-label={t.title}>
           <span data-menu-box className="relative flex-1 min-w-0 md:hidden">
             {tool('menu', I.menu, () => setMenu(menu ? '' : 'phone'), { 'aria-expanded': !!menu, 'aria-haspopup': 'true' })}
-            {menu && <div data-menu className="menu absolute left-0 top-full mt-1.5 z-30 w-52 p-1.5 rounded-xl border border-slate-200 bg-white shadow-sm">{files.map(([k, ic, go]) => <button key={k} data-menu-item={k} onClick={() => { setMenu(''); go(); }} className="w-full h-11 px-3 rounded-lg flex items-center gap-3 text-sm font-semibold text-slate-700 hover:bg-slate-100"><Icon d={ic} />{t[k]}</button>)}</div>}
+            {menu && <div data-menu className="menu absolute left-0 top-full mt-1.5 z-30 w-60 max-h-[calc(100vh-120px)] overflow-y-auto p-1.5 rounded-xl border border-slate-200 bg-white shadow-sm">{files.map(([k, ic, go]) => <button key={k} data-menu-item={k} onClick={() => { setMenu(''); go(); }} className="w-full h-11 px-3 rounded-lg flex items-center gap-3 text-sm font-semibold text-slate-700 hover:bg-slate-100"><Icon d={ic} />{t[k]}</button>)}</div>}
           </span>
           {files.slice(0, 3).map(([k, ic, go]) => tool(k, ic, go, { wide: true }))}
           <span className="flex-1 md:flex-none min-w-0">{tool('household', I.home, () => editHome(null))}</span>
@@ -1457,8 +1607,9 @@ function App() {
           <button onClick={redo} disabled={!h.next.length} aria-label={t.redo} title={`${t.redo} (Ctrl+Y)`} data-tool="redo" className={`${BTN} h-11 md:h-9 w-9 shrink-0`}><Icon d={I.redo} /></button>
         </div>}
         <main className="flex-1 min-h-0 overflow-hidden bg-white flex flex-col lg:flex-row border-t border-slate-200 relative">
-          <Canvas api={view} act={act} onJoin={(a, b) => { if (!canPair(doc, a, b) || !act((d) => linkPartners(d, a, b) && unionsOf(d, a).slice(-1)[0].id)) say(t.linkBad); }} doc={doc} lay={lay} labels={labels} t={t} dark={dark} grab={grab} onGrab={link || home ? null : setGrab} onDrop={drop} onTidy={() => act((d) => { Object.values(d.people).forEach((p) => { p.nudge = 0; }); })} sel={home ? home.members : picked || line} onPick={pick} onClear={() => { if (!link && !home) setSel(null); }} linking={!!link || !!home} {...small} fresh={picked && !link && !home ? fresh : NONE} onAdd={grow} onLasso={home ? (ids) => setHome({ ...home, members: new Set([...home.members, ...ids]) }) : null} />
-          {(link || home || !(picked || line)) && !toast && <div className="absolute top-3 left-0 right-0 flex justify-center pointer-events-none px-3"><p className="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-full px-3 py-1.5 flex items-center gap-2" role="status">{home ? t.homeHint : link ? <>{link.art ? t.artHint[link.art] : link.type ? t.tieHint[link.type] || `${t[link.type]}: ${t.tieHint.any}` : t.linkHint} {!link.art && placeName(lay, link.from)}{link.art && <button data-new-donor className="pointer-events-auto font-bold text-indigo-600 underline" onClick={() => { act((d) => { setArt(d, link.from, link.art, null); return link.from; }); setLink(null); }}>{t.newPerson}</button>}<button className="pointer-events-auto font-bold text-indigo-600 underline" onClick={() => setLink(null)}>{t.cancel}</button></> : t.hint}</p></div>}
+          <Canvas api={view} act={act} onJoin={(a, b) => { if (!canPair(doc, a, b) || !act((d) => linkPartners(d, a, b) && unionsOf(d, a).slice(-1)[0].id)) say(t.linkBad); }} doc={doc} lay={lay} labels={labels} t={t} dark={dark} grab={grab} lit={lit} boxing={!!group} onBox={link || home || placing ? null : shiftPick} onShift={shiftPick} placing={placing} onPlaced={() => setPlacing(false)} onGrab={busy ? null : setGrab} onDrop={drop} onTidy={() => act((d) => { Object.values(d.people).forEach((p) => { p.nudge = 0; }); })} sel={home ? home.members : group ? group : picked || line} onPick={pick} onClear={(mouse) => { if (group) { if (mouse) setGroup(null); } else if (!link && !home) setSel(null); }} linking={busy} {...small} fresh={picked && !busy ? fresh : NONE} onAdd={grow} onLasso={home ? (ids) => setHome({ ...home, members: new Set([...home.members, ...ids]) }) : null} />
+          {lit && !busy && !toast && <div data-hl-pill className="absolute top-3 left-0 right-0 flex justify-center pointer-events-none px-3 z-10"><p role="status" className="text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-full pl-3 pr-1 py-1 flex items-center gap-2" style={{ backgroundColor: dark ? '#1e2650' : '#eef2ff' }}>{t.hl}: {hlName(doc, lay, hl, t)} ({lit.size})<button data-hl-off onClick={() => setHl(null)} aria-label={t.hlOff} title={t.hlOff} className="pointer-events-auto w-6 h-6 rounded-full flex items-center justify-center hover:bg-indigo-100"><Icon d={I.x} className="w-3.5 h-3.5" /></button></p></div>}
+          {(busy || (!(picked || line) && !lit)) && !toast && <div className="absolute top-3 left-0 right-0 flex justify-center pointer-events-none px-3"><p className="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-full px-3 py-1.5 flex items-center gap-2" role="status">{placing ? <>{t.noteHint}<button className="pointer-events-auto font-bold text-indigo-600 underline" onClick={() => setPlacing(false)}>{t.cancel}</button></> : group ? t.selHint : home ? t.homeHint : link ? <>{link.art ? t.artHint[link.art] : link.type ? t.tieHint[link.type] || `${t[link.type]}: ${t.tieHint.any}` : t.linkHint} {!link.art && placeName(lay, link.from)}{link.art && <button data-new-donor className="pointer-events-auto font-bold text-indigo-600 underline" onClick={() => { act((d) => { setArt(d, link.from, link.art, null); return link.from; }); setLink(null); }}>{t.newPerson}</button>}<button className="pointer-events-auto font-bold text-indigo-600 underline" onClick={() => setLink(null)}>{t.cancel}</button></> : t.hint}</p></div>}
           <Leaving>{toast && <div className="toast absolute top-3 left-0 right-0 flex justify-center pointer-events-none px-3 z-20"><p role="status" className="text-xs font-semibold text-slate-800 bg-white border border-slate-300 shadow-sm rounded-full px-4 py-2">{toast.text}</p></div>}</Leaving>
           <Leaving>{home && (
             <form data-home-bar onSubmit={(e) => { e.preventDefault(); endHome([...home.members]); }} className="side shrink-0 lg:w-72 [@media(min-width:700px)]:!w-80 bg-white border-t lg:border-t-0 lg:border-l border-slate-200 p-4 space-y-3">
@@ -1467,8 +1618,9 @@ function App() {
               <div className="flex flex-wrap gap-1.5"><button data-home-done disabled={!home.members.size} className={PRIMARY}>{t.done}</button><button type="button" onClick={() => setHome(null)} className={`${BTN} h-10 px-3`}>{t.cancel}</button>{home.id && <button type="button" onClick={() => endHome([])} className="inline-flex items-center gap-1.5 h-10 px-3 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold"><Icon d={I.trash} className="w-3.5 h-3.5" />{t.del}</button>}</div>
             </form>
           )}</Leaving>
-          <Leaving>{picked && !link && !home && <Panel t={t} lang={lang} doc={doc} lay={lay} id={picked} act={act} grow={grow} fresh={fresh} setFresh={setFresh} tab={tab} setTab={setTab} step={step} ageAt={ageAt} onHealth={(x) => { setSel(x); setTab('health'); }} pickU={pickU} setUid={setUid} wide={wide} setField={setField} setUnion={setUnion} onKin={onKin} startLink={() => setLink({ from: picked })} startTie={(type) => setLink({ from: picked, type })} startArt={(art) => setLink({ from: picked, art })} editHome={editHome} dark={dark} onClose={() => setSel(null)} />}</Leaving>
-          <Leaving>{line && !link && !home && <LinePanel key={line} t={t} doc={doc} lay={lay} id={line} act={act} setUnion={setUnion} onKin={onKin} dark={dark} onClose={() => setSel(null)} />}</Leaving>
+          <Leaving>{group && <GroupPanel t={t} doc={doc} lay={lay} ids={chosen} act={act} dark={dark} onAll={pickAll} onHome={() => { setHome({ id: null, name: '', members: new Set(chosen) }); setGroup(null); }} onClose={() => setGroup(null)} />}</Leaving>
+          <Leaving>{picked && !busy && <Panel t={t} lang={lang} doc={doc} lay={lay} id={picked} act={act} grow={grow} fresh={fresh} setFresh={setFresh} tab={tab} setTab={setTab} step={step} ageAt={ageAt} onHealth={(x) => { setSel(x); setTab('health'); }} pickU={pickU} setUid={setUid} wide={wide} setField={setField} setUnion={setUnion} onKin={onKin} startLink={() => setLink({ from: picked })} startTie={(type) => setLink({ from: picked, type })} startArt={(art) => setLink({ from: picked, art })} editHome={editHome} dark={dark} onClose={() => setSel(null)} />}</Leaving>
+          <Leaving>{line && !busy && <LinePanel key={line} t={t} doc={doc} lay={lay} id={line} act={act} setUnion={setUnion} onKin={onKin} dark={dark} onClose={() => setSel(null)} />}</Leaving>
         </main>
       </div>
       <div id="sheet" aria-hidden="true" className={many && pages.length > 1 ? 'many' : ''}>
@@ -1477,10 +1629,12 @@ function App() {
       </div>
       <Leaving>{dlg === 'new' ? <QuickStart t={t} hasWork={Object.keys(doc.people).length > 1} onClose={() => setDlg(null)} onCreate={(q) => { const d = buildFamily(q); d.meta.date = today(); load(d); setSel(d.proband); setDlg(null); }} onGuide={() => setDlg('guide')} onExample={() => setDlg('examples')} />
         : dlg === 'look' ? <LookModal t={t} doc={doc} lay={lay} id={picked} act={act} setField={setField} dark={dark} onClose={() => setDlg(null)} />
+        : dlg === 'find' ? <Modal title={t.find} t={t} onClose={() => setDlg(null)}><FindList t={t} lang={lang} doc={doc} lay={lay} onPick={(x) => { setDlg(null); if (busy && !placing) pick(x); else { setPlacing(false); setSel(x); } }} /></Modal>
+        : dlg === 'hl' ? <Modal title={t.hl} t={t} onClose={() => setDlg(null)}><HighlightList t={t} doc={doc} lay={lay} id={picked} hl={lit ? hl : null} setHl={(v) => { setDlg(null); setHl(v); }} /></Modal>
         : dlg === 'examples' ? <ExamplesModal t={t} onPick={example} onClose={() => setDlg(null)} />
         : dlg === 'keys' ? <KeysModal t={t} on={keys} setOn={(v) => { setKeys(v); store('localStorage', 'ped-keys', v ? '1' : '0'); }} onClose={() => setDlg(null)} />
         : dlg === 'guide' ? <GuideModal t={t} onClose={() => setDlg(null)} onExample={() => setDlg('examples')} />
-        : dlg === 'export' ? <ExportModal t={t} {...paper} share={share} setShare={setShare} many={many} setMany={setMany} onImage={exportImage} onPrint={() => window.print()} onClose={() => setDlg(null)} />
+        : dlg === 'export' ? <ExportModal t={t} {...paper} share={share} setShare={setShare} many={many} setMany={setMany} onImage={exportImage} onCopy={copyImage} onPrint={() => window.print()} onClose={() => setDlg(null)} />
         : dlg === 'review' ? <ReviewModal t={t} lay={lay} found={found} onPerson={(x) => { setSel(x); setTab('health'); setDlg(null); }} onClose={() => setDlg(null)} />
         : dlg === 'key' ? <KeyModal t={t} dark={dark} onClose={() => setDlg(null)} />
         : dlg === 'details' ? <DetailsModal t={t} doc={doc} setMeta={(k, v) => act((d) => { d.meta[k] = v; }, 'meta.' + k)} showNames={showNames} setShowNames={setShowNames} showRel={showRel} setShowRel={(v) => { setShowRel(v); store('localStorage', 'ped-show-rel', v ? '1' : '0'); }} short={short} setShort={(v) => { setShort(v); store('localStorage', 'ped-short', v ? '1' : '0'); }} onClose={() => setDlg(null)} /> : null}</Leaving>
