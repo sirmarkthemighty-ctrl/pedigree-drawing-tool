@@ -1,1 +1,35 @@
-# pedigree-drawing-tool
+# Pedigree Drawing Tool
+
+A pedigree (family tree) drawing tool for clinicians. One offline file, English and Thai, for phone and computer.
+Nothing is uploaded: the drawing stays in the browser tab until you save a file.
+
+It is a drawing aid for healthcare professionals. Check the pedigree against the history before using it.
+
+- Symbols follow the NSGC standard ([Bennett 2022](https://doi.org/10.1002/jgc4.1621), [corrected 2025](https://doi.org/10.1002/jgc4.2020)).
+- Relationship lines and households are genogram marks.
+- The family-history criteria (FHS-7, Amsterdam II, AHA/ACC 2018 early heart disease) and their sources are in `src/model.js`.
+
+## Files
+
+- `index.html`: the built app. Do not edit it; edit the source.
+- `src/`: the source.
+- `build.js`: builds the app. `test.js`: runs the tests in headless Edge or Chrome.
+
+## Build and test
+
+Requires Node.js. The build installs its own tools on first run.
+
+```bash
+node build.js --test
+```
+
+## Origin
+
+Moved from the [Adult Bronchodilator Device Guide](https://github.com/sirmarkthemighty-ctrl/Adult-Bronchodilator-Guide-App) repository, whose Bedside UI style it uses.
+
+## Licence
+
+Copyright (c) 2026 Warodom Phaenthong, M.D. Licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): share and adapt for non-commercial use,
+with credit, under the same licence. See `LICENSE` and `NOTICE` (which also lists the third-party software
+included in the built file).

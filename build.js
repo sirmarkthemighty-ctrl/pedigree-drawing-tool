@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Builds pedigree.html from pedigree-src/ (model.js + app.jsx, styles.css, shell.html) into one offline file.
-// Same tools and tool folder as build-bronchodilator.js; installed with npm on the first run.
+// Builds index.html from src/ (model.js + app.jsx, styles.css, shell.html) into one offline file.
+// The build tools are installed with npm on the first run.
 //
-// Usage:  node .claude/build-pedigree.js [--test]
+// Usage:  node build.js [--test]
 
 const fs = require('fs');
 const os = require('os');
@@ -10,9 +10,9 @@ const path = require('path');
 const { execFileSync, execSync } = require('child_process');
 process.env.BROWSERSLIST_IGNORE_OLD_DATA = '1';
 
-const ROOT = path.resolve(__dirname, '..');
-const SRC = path.join(ROOT, 'pedigree-src');
-const OUT = path.join(ROOT, 'pedigree.html');
+const ROOT = __dirname;
+const SRC = path.join(ROOT, 'src');
+const OUT = path.join(ROOT, 'index.html');
 const TOOLS = path.join(process.env.LOCALAPPDATA || os.homedir(), 'med-apps-build');
 const DEPS = { tailwindcss: '3.4.17', '@babel/standalone': '7.26.4', react: '18.3.1', 'react-dom': '18.3.1', terser: '5.36.0' };
 const mod = (...p) => path.join(TOOLS, 'node_modules', ...p);
@@ -39,7 +39,7 @@ const mod = (...p) => path.join(TOOLS, 'node_modules', ...p);
     .map((v) => `<script>\n${fs.readFileSync(mod(v), 'utf8').replace(/<\/script/gi, '<\\/script')}\n</script>`).join('\n');
   const html = read('shell.html').replace('<!--__VENDOR__-->', () => vendor).replace('/*__CSS__*/', () => css).replace('/*__JS__*/', () => js);
   fs.writeFileSync(OUT, html);
-  console.log(`Built pedigree.html: ${(html.length / 1024).toFixed(0)} KB`);
+  console.log(`Built index.html: ${(html.length / 1024).toFixed(0)} KB`);
 
-  if (process.argv.includes('--test')) execFileSync(process.execPath, [path.join(__dirname, 'test-pedigree.js')], { stdio: 'inherit' });
+  if (process.argv.includes('--test')) execFileSync(process.execPath, [path.join(__dirname, 'test.js')], { stdio: 'inherit' });
 })().catch((e) => { console.error('Build failed:', e.message); process.exitCode = 1; });

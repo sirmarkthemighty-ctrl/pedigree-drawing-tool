@@ -1,4 +1,4 @@
-// Runs inside pedigree.html (see .claude/test-pedigree.js). Returns a list of [name, passed, detail].
+// Runs inside index.html (see test.js). Returns a list of [name, passed, detail].
 window.__pedigreeTests = async () => {
   const out = [];
   const ok = (name, cond, detail) => out.push([name, !!cond, cond ? '' : String(detail === undefined ? '' : detail)]);
