@@ -1,4 +1,4 @@
-const { useState, useEffect, useMemo, useRef, useCallback } = React;
+const { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback } = React;
 
 /* ---------- Icons ---------- */
 const Icon = ({ d, className = 'w-4 h-4' }) => (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">{d.split('|').map((p, i) => <path key={i} d={p} />)}</svg>);
@@ -612,7 +612,7 @@ function UnionFields({ t, doc, u, me, act, setUnion, onKin }) {
   );
 }
 const ROUND = 'w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 hover:bg-slate-100';
-const SIDE = 'side bg-white border-t lg:border-t-0 lg:border-l border-slate-200 shrink-0 h-[44%] lg:h-auto lg:w-80 flex flex-col min-h-0';
+const SIDE = 'side bg-white border-t lg:border-t-0 lg:border-l border-slate-200 shrink-0 h-[44%] lg:h-auto lg:w-72 [@media(min-width:700px)]:!w-80 flex flex-col min-h-0';
 const SideHead = ({ t, title, sub, onClose, children }) => (
   <div className="flex items-center justify-between pl-4 pr-2 py-1.5 border-b border-slate-200 shrink-0">
     <h2 className="text-lg font-extrabold text-slate-800 leading-tight min-w-0">{title}<span data-relation className="text-xs font-semibold text-slate-500 ml-2">{sub}</span></h2>
@@ -627,8 +627,8 @@ function QuickAge({ t, lang, doc, lay, fresh, act, onNext, onHealth }) {
   return (
     <form data-quick onSubmit={(e) => { e.preventDefault(); if (fresh.length < 2 && box.current) box.current.blur(); onNext(); }} className="shrink-0 px-4 py-2 border-b border-slate-200 bg-slate-50 space-y-1.5">
       <p className="text-xs text-slate-700" aria-live="polite">{t.added}: <b>{placeName(lay, id)}</b> {relationTo(doc, id, lang)}</p>
-      <div className="flex items-center gap-1.5">
-        <input ref={box} data-quick-age aria-label={`${born ? t.age : t.ageGest}: ${placeName(lay, id)}`} placeholder={born ? t.age : t.ageGest} enterKeyHint={fresh.length > 1 ? 'next' : 'done'} className={`${FIELD} flex-1 min-w-0`} maxLength={40} autoComplete="off" value={p.age} onChange={(e) => { const v = e.target.value; act((d) => { d.people[id].age = v; }, `${id}.age`); }} />
+      <div className="flex flex-wrap items-center gap-1.5">
+        <input ref={box} data-quick-age aria-label={`${born ? t.age : t.ageGest}: ${placeName(lay, id)}`} placeholder={born ? t.age : t.ageGest} enterKeyHint={fresh.length > 1 ? 'next' : 'done'} className={`${FIELD} flex-1 min-w-[60px]`} maxLength={40} autoComplete="off" value={p.age} onChange={(e) => { const v = e.target.value; act((d) => { d.people[id].age = v; }, `${id}.age`); }} />
         {born && <Toggle on={p.status === 'dead'} onClick={() => act((d) => { d.people[id].status = p.status === 'dead' ? 'alive' : 'dead'; })}>{t.dead}</Toggle>}
         <Toggle data-quick-health onClick={() => onHealth(id)}>{t.tabs.health}</Toggle>
         <button data-quick-next className={`${PRIMARY} !h-9 !px-3 !text-xs`}>{fresh.length > 1 ? t.next : t.done}</button>
@@ -821,9 +821,12 @@ function Panel({ t, lang, doc, lay, id, act, grow, fresh, setFresh, tab, setTab,
 }
 
 /* ---------- Menus and toolbar on a computer ---------- */
+const DESK = '(min-width: 600px) and (min-height: 480px)', desk = () => window.matchMedia(DESK).matches;
 // One menu: the button and what drops from it. Arrow keys move inside, Escape closes, and an open menu follows the mouse along the bar.
-function Drop({ k, menu, setMenu, button, right, wideBox, children, follow }) {
-  const box = useRef(null), open = menu === k;
+function Drop({ k, menu, setMenu, button, wideBox, children, follow }) {
+  const box = useRef(null), open = menu === k, [dx, setDx] = useState(0);
+  // keeps the menu inside the window
+  useLayoutEffect(() => { const m = open && box.current.querySelector('[data-menu]'); setDx(m ? Math.min(0, document.documentElement.clientWidth - 8 - box.current.getBoundingClientRect().left - m.offsetWidth) : 0); }, [open]);
   const keys = (e) => {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     e.preventDefault();
@@ -834,13 +837,13 @@ function Drop({ k, menu, setMenu, button, right, wideBox, children, follow }) {
   return (
     <span ref={box} data-menu-box={k} className="relative" onKeyDown={keys} onMouseEnter={follow && menu && !open ? () => setMenu(k) : undefined}>
       {button({ onClick: () => setMenu(open ? '' : k), 'aria-haspopup': 'true', 'aria-expanded': open })}
-      {open && <div data-menu className={`menu absolute ${right ? 'right-0' : 'left-0'} top-full mt-1 z-30 ${wideBox ? 'w-80 p-3' : 'w-60 p-1.5'} rounded-xl border border-slate-200 bg-white shadow-sm`}>{children}</div>}
+      {open && <div data-menu style={{ left: dx }} className={`menu absolute top-full mt-1 z-30 ${wideBox ? 'w-80 p-3' : 'w-60 p-1.5'} rounded-xl border border-slate-200 bg-white shadow-sm`}>{children}</div>}
     </span>
   );
 }
 const MenuItem = ({ ic, on, hint, children, ...rest }) => <button className="w-full min-h-[34px] px-2.5 py-1 rounded-md flex items-center gap-2.5 text-left text-xs font-semibold text-slate-700 hover:bg-slate-100" aria-pressed={on} {...rest}>{on === undefined ? <Icon d={ic || ''} className="w-4 h-4 shrink-0" /> : <Icon d={on ? I.check : ''} className="w-4 h-4 shrink-0" />}<span className="flex-1 min-w-0">{children}</span>{hint && <span className="text-[11px] text-slate-500">{hint}</span>}</button>;
 const Tool = ({ icon, label, on, bare, down, ...rest }) => <button aria-label={label} title={label} aria-pressed={on} className={`h-12 rounded-md flex flex-col items-center justify-center gap-1 text-[10px] font-semibold leading-none whitespace-nowrap ${bare ? 'w-8' : 'min-w-[42px] px-1.5'} ${on ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-100'}`} {...rest}>{icon}{!bare && <span className="flex items-center gap-0.5">{label}{down && <Icon d={I.down} className="w-2.5 h-2.5" />}</span>}</button>;
-const Group = ({ label, children }) => <div role="group" aria-label={label} className="flex items-center px-1 border-l border-slate-200 first:border-l-0">{children}</div>;
+const Group = ({ label, children }) => <div role="group" aria-label={label} className="flex items-center px-1 border-r border-slate-200 last:border-r-0">{children}</div>;
 // The toolbar acts on the selected person; without one those buttons wait
 function Ribbon({ t, doc, id, act, grow, setField, startTie, onHealth, household, review, met, print, undo, redo, menu, setMenu, dark }) {
   const p = id && doc.people[id], born = p && (p.status === 'alive' || p.status === 'dead'), us = p ? unionsOf(doc, id) : [], off = !p, why = off ? { title: t.pickFirst } : {};
@@ -848,7 +851,7 @@ function Ribbon({ t, doc, id, act, grow, setField, startTie, onHealth, household
   const rest = DX_CODES.filter((k) => !doc.conditions.some((c) => c.code === k)), full = doc.conditions.length >= MAX_CONDITIONS;
   const chip = 'min-h-[32px] px-2.5 rounded-lg border text-xs font-semibold text-left';
   return (
-    <div role="toolbar" aria-label={t.title} data-ribbon className="mx-3 mb-2 px-1 h-14 flex items-center rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div role="toolbar" aria-label={t.title} data-ribbon className="mx-3 mb-2 px-1 py-1 min-h-[56px] flex flex-wrap items-center gap-y-1 rounded-xl border border-slate-200 bg-white shadow-sm">
       <Group label={t.mEdit}>
         <Tool bare icon={<Icon d={I.undo} />} label={t.undo} data-tool="undo" title={`${t.undo} (Ctrl+Z)`} disabled={!undo} onClick={undo} />
         <Tool bare icon={<Icon d={I.redo} />} label={t.redo} data-tool="redo" title={`${t.redo} (Ctrl+Y)`} disabled={!redo} onClick={redo} />
@@ -1050,7 +1053,7 @@ function Canvas({ doc, lay: fullLay, labels: fullLabels, briefLay, briefLabels, 
       </div>
       {doc.people[sel] && move1.pos[sel] && !linking && !grab && !brief && v.k >= 0.6 && <Plus t={t} doc={doc} id={sel} x={move1.pos[sel].x * v.k + v.x} y={move1.pos[sel].y * v.k + v.y} k={v.k} low={SYM / 2 + 20 + labels[sel].length * LINE_H} W={W} mates={unionsOf(doc, sel).map((u) => Math.sign(lay.pos[partnerIn(u, sel)].x - lay.pos[sel].x))} onAdd={(q) => onAdd(q, sel)} />}
       <div className="absolute right-3 bottom-3 flex flex-col gap-1.5"><div className={`${sel ? 'hidden lg:flex' : 'flex'} flex-col gap-1.5`}>{ctl(I.plus, t.zoomIn, () => zoom(1.25))}{ctl(I.minus, t.zoomOut, () => zoom(0.8))}</div>{Object.values(doc.people).some((p) => p.nudge) && <div data-tidy>{ctl(I.tidy, t.tidy, onTidy)}</div>}{ctl(I.fit, t.fit, fitAll)}</div>
-      {(doc.conditions.length > 0 || doc.ties.length > 0 || marks(doc, t).length > 0) && !onLasso && !(sel && window.innerWidth < 1024) && (W < 800 && rows > 4 && !legOpen ? <button data-legend onClick={() => setLegOpen(true)} className={`${BTN} absolute left-3 bottom-3 h-9 px-3`}>{t.legend}</button> : <ul ref={legend} onClick={() => setLegOpen(false)} className={`${W < 800 && rows > 4 ? 'cursor-pointer' : 'pointer-events-none'} absolute left-3 bottom-3 max-w-[60%] space-y-1 bg-white rounded-lg border border-slate-200 px-2.5 py-2 text-slate-800`}>{doc.conditions.map((c, i) => <li key={c.id} className="flex items-center gap-2 text-[11px]"><Swatch i={i} n={doc.conditions.length} size={14} /><span className="min-w-0 break-words">{legendName(c)}</span></li>)}{marks(doc, t).map(([pic, label, bare], i) => <li key={'m' + i} className="flex items-center gap-2 text-[11px]"><svg viewBox="-10 -10 20 20" className="w-3.5 h-3.5 shrink-0" stroke="currentColor" strokeWidth="1.6" fill="none" aria-hidden="true">{pic}{!bare && <rect x="-9" y="-9" width="18" height="18" />}</svg><span className="min-w-0 break-words">{label}</span></li>)}{TIES.filter((k) => doc.ties.some((x) => x.type === k)).map((k) => <li key={k} className="hidden lg:flex items-center gap-2 text-[11px]"><TieIcon type={k} dark={dark} /><span className="min-w-0 break-words">{t[k]}</span></li>)}</ul>)}
+      {(doc.conditions.length > 0 || doc.ties.length > 0 || marks(doc, t).length > 0) && !onLasso && !(sel && !desk()) && (W < 800 && rows > 4 && !legOpen ? <button data-legend onClick={() => setLegOpen(true)} className={`${BTN} absolute left-3 bottom-3 h-9 px-3`}>{t.legend}</button> : <ul ref={legend} onClick={() => setLegOpen(false)} className={`${W < 800 && rows > 4 ? 'cursor-pointer' : 'pointer-events-none'} absolute left-3 bottom-3 max-w-[60%] space-y-1 bg-white rounded-lg border border-slate-200 px-2.5 py-2 text-slate-800`}>{doc.conditions.map((c, i) => <li key={c.id} className="flex items-center gap-2 text-[11px]"><Swatch i={i} n={doc.conditions.length} size={14} /><span className="min-w-0 break-words">{legendName(c)}</span></li>)}{marks(doc, t).map(([pic, label, bare], i) => <li key={'m' + i} className="flex items-center gap-2 text-[11px]"><svg viewBox="-10 -10 20 20" className="w-3.5 h-3.5 shrink-0" stroke="currentColor" strokeWidth="1.6" fill="none" aria-hidden="true">{pic}{!bare && <rect x="-9" y="-9" width="18" height="18" />}</svg><span className="min-w-0 break-words">{label}</span></li>)}{TIES.filter((k) => doc.ties.some((x) => x.type === k)).map((k) => <li key={k} className="hidden lg:flex items-center gap-2 text-[11px]"><TieIcon type={k} dark={dark} /><span className="min-w-0 break-words">{t[k]}</span></li>)}</ul>)}
     </div>
   );
 }
@@ -1074,7 +1077,7 @@ function App() {
   const [ageAt, setAgeAt] = useState(0); // changes when the cursor should go to Age
   const [menu, setMenu] = useState(''); // the open menu, if any
   const [uid, setUid] = useState('');
-  const [wide, setWide] = useState(() => window.innerWidth >= 1024);
+  const [wide, setWide] = useState(desk);
   const view = useRef({}); // zoom and fit, given by the drawing
   const [narrow, setNarrow] = useState(() => window.innerWidth < 800);
   const t = TEXT[lang];
@@ -1095,7 +1098,7 @@ function App() {
 
   const fresh = useMemo(() => added.filter((x) => doc.people[x]), [added, doc]);
   useEffect(() => { setFresh([]); setUid(''); }, [sel]);
-  useEffect(() => { const f = () => { setNarrow(window.innerWidth < 800); setWide(window.innerWidth >= 1024); }; window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
+  useEffect(() => { const f = () => { setNarrow(window.innerWidth < 800); setWide(desk()); }; window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
   useEffect(() => { if (!menu) return undefined; const f = (e) => { if (!e.target.closest || !e.target.closest('[data-menu-box]')) setMenu(''); }; document.addEventListener('pointerdown', f); return () => document.removeEventListener('pointerdown', f); }, [menu]);
   const say = (text) => setToast({ text, k: Date.now() });
   useEffect(() => { if (!toast) return undefined; const id = setTimeout(() => setToast(null), 5000); return () => clearTimeout(id); }, [toast]);
@@ -1251,7 +1254,7 @@ function App() {
           {(link || home || !(picked || line)) && !toast && <div className="absolute top-3 left-0 right-0 flex justify-center pointer-events-none px-3"><p className="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-full px-3 py-1.5 flex items-center gap-2" role="status">{home ? t.homeHint : link ? <>{link.art ? t.artHint[link.art] : link.type ? t.tieHint[link.type] || `${t[link.type]}: ${t.tieHint.any}` : t.linkHint} {!link.art && placeName(lay, link.from)}{link.art && <button data-new-donor className="pointer-events-auto font-bold text-indigo-600 underline" onClick={() => { act((d) => { setArt(d, link.from, link.art, null); return link.from; }); setLink(null); }}>{t.newPerson}</button>}<button className="pointer-events-auto font-bold text-indigo-600 underline" onClick={() => setLink(null)}>{t.cancel}</button></> : t.hint}</p></div>}
           <Leaving>{toast && <div className="toast absolute top-3 left-0 right-0 flex justify-center pointer-events-none px-3 z-20"><p role="status" className="text-xs font-semibold text-slate-800 bg-white border border-slate-300 shadow-sm rounded-full px-4 py-2">{toast.text}</p></div>}</Leaving>
           <Leaving>{home && (
-            <form data-home-bar onSubmit={(e) => { e.preventDefault(); endHome([...home.members]); }} className="side shrink-0 lg:w-80 bg-white border-t lg:border-t-0 lg:border-l border-slate-200 p-4 space-y-3">
+            <form data-home-bar onSubmit={(e) => { e.preventDefault(); endHome([...home.members]); }} className="side shrink-0 lg:w-72 [@media(min-width:700px)]:!w-80 bg-white border-t lg:border-t-0 lg:border-l border-slate-200 p-4 space-y-3">
               <div className="flex items-baseline justify-between"><h2 className="text-lg font-extrabold text-slate-800">{t.household}</h2><span className="text-xs text-slate-600" aria-live="polite">{t.chosen(home.members.size)}</span></div>
               <Input label={t.homeName} placeholder={t.homeN(home.id ? doc.homes.findIndex((m) => m.id === home.id) + 1 : doc.homes.length + 1)} value={home.name} maxLength={40} onChange={(v) => setHome({ ...home, name: v })} />
               <div className="flex flex-wrap gap-1.5"><button data-home-done disabled={!home.members.size} className={PRIMARY}>{t.done}</button><button type="button" onClick={() => setHome(null)} className={`${BTN} h-10 px-3`}>{t.cancel}</button>{home.id && <button type="button" onClick={() => endHome([])} className="inline-flex items-center gap-1.5 h-10 px-3 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold"><Icon d={I.trash} className="w-3.5 h-3.5" />{t.del}</button>}</div>
