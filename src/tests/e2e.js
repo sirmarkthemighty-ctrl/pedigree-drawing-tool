@@ -241,6 +241,7 @@ window.__pedigreeTests = async () => {
       ok('and an outline from another drawing does too', [0, 0.05, 0.3, 0.6, 0.9].every((q) => mixLayout(two, one, b2, q).homes.every((h) => h.loops.every((x) => x.every(Boolean))))); }
     { const g = buildRudeus(), by = (n) => Object.keys(g.people).find((x) => g.people[x].name === n), us = unionsOf(g, 'p1');
       ok('Rudeus: valid, three partners, Eris a second cousin (F = 1/64)', !throws(() => parseDoc(JSON.stringify(g))) && !check(g) && us.length === 3 && kinCoef(g, 'p1', by('Eris')) === 1 / 64 && !kinship(g, 'p1', by('Roxy')), [check(g), kinCoef(g, 'p1', by('Eris'))].join());
+      const au = unionsOf(g, by('Aisha'))[0]; ok('Ars and Aisha: half aunt and nephew, F = 9/128', kinName(g, au, TEXT.en) === 'half aunt and nephew' && kinCoef(g, au.a, au.b) === 9 / 128, `${kinName(g, au, TEXT.en)} ${kinCoef(g, au.a, au.b)}`);
       ok('Aisha is a half-sister', sharedCount(g, 'p1', by('Aisha')) === 1 && sharedCount(g, 'p1', by('Norn')) === 2); }
     for (const [n, g] of [['Rudeus', buildRudeus()], ...[3, 4, 5].map((k) => { const d = newDoc('M'); for (let i = 0; i < k; i++) { const q = addPartner(d, 'p1'), u = unionsOf(d, 'p1').slice(-1)[0]; u.children.push(mkPerson(d, 'M'), mkPerson(d, 'F')); if (!q) break; } return [`${k} partners`, d]; })]) {
       const l = layout(g, {}), xs = {}; let same = '';

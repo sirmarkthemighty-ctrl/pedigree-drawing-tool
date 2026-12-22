@@ -1172,16 +1172,18 @@ function buildOedipus() {
 // Fiction: Mushoku Tensei. Rudeus has three partners; Eris is his second cousin, because his father's mother and her grandfather Sauros are siblings.
 function buildRudeus() {
   const d = newDoc('M'), who = (sex, name, dead, id = mkPerson(d, sex)) => { Object.assign(d.people[id], { name, status: dead ? 'dead' : 'alive' }); return id; };
-  const sauros = who('M', 'Sauros', 1), gran = who('F', ''), paul = who('M', 'Paul', 1), philip = who('M', 'Philip', 1), rudeus = who('M', 'Rudeus', 0, 'p1'), eris = who('F', 'Eris');
+  const sauros = who('M', 'Sauros', 1), gran = who('F', ''), paul = who('M', 'Paul', 1), philip = who('M', 'Philip', 1), rudeus = who('M', 'Rudeus', 0, 'p1'), eris = who('F', 'Eris'), norn = who('F', 'Norn'), aisha = who('F', 'Aisha'), ars = who('M', 'Ars');
   mkUnion(d, who('M', ''), who('F', ''), [gran, sauros]);
   mkUnion(d, who('M', ''), gran, [paul, who('M', 'Pilemon')]);
   mkUnion(d, sauros, who('F', ''), [philip]);
-  mkUnion(d, paul, who('F', 'Zenith'), [rudeus, who('F', 'Norn')]);
-  mkUnion(d, paul, who('F', 'Lilia'), [who('F', 'Aisha')]);
+  mkUnion(d, paul, who('F', 'Zenith'), [rudeus, norn]);
+  mkUnion(d, paul, who('F', 'Lilia'), [aisha]);
   mkUnion(d, philip, who('F', 'Hilda', 1), [eris]);
   mkUnion(d, rudeus, who('F', 'Sylphiette'), [who('F', 'Lucie'), who('M', 'Sieghart')]);
   mkUnion(d, rudeus, who('F', 'Roxy'), [who('F', 'Lara'), who('F', 'Lily')]);
-  mkUnion(d, rudeus, eris, [who('M', 'Ars'), who('F', 'Christina')]);
+  mkUnion(d, rudeus, eris, [ars, who('F', 'Christina')]);
+  mkUnion(d, norn, who('M', 'Ruijerd'), [who('F', 'Luicelia')]);
+  mkUnion(d, aisha, ars, [who('M', 'Leroy')]); // his father's half-sister, and related through his mother too
   return d;
 }
 const EXAMPLES = { family: buildExample, victoria: buildVictoria, oedipus: buildOedipus, thrones: buildThrones, rudeus: buildRudeus };
