@@ -229,6 +229,16 @@ window.__pedigreeTests = async () => {
       ok('Queen Victoria: valid, 9 affected men', !throws(() => parseDoc(JSON.stringify(g))) && !check(g) && sick.length === 9 && sick.every((p) => p.sex === 'M'), [check(g), sick.length].join());
       ok('Queen Victoria: X-linked, every affected man has a carrier mother', sick.every((p) => mum(p) && c in mum(p).car));
       ok('Queen Victoria: each carrier has an affected father or a carrier mother', Object.values(Q).filter((p) => c in p.car && p.name !== 'Queen Victoria').every((p) => { const u = parentsOf(g, p.id), [f, m] = fatherMother(g, u); return c in Q[f].aff || c in Q[m].car; })); }
+    { const g = newDoc(); g.look = { font: 'times', color: 'blue' }; g.people.p1.color = 'red'; const b = parseDoc(JSON.stringify(g));
+      ok('font and colours are saved in the file', b.look.font === 'times' && b.look.color === 'blue' && b.people.p1.color === 'red');
+      g.look = { font: 'x;}', color: 7 }; g.people.p1.color = 'url(#a)'; const c = parseDoc(JSON.stringify(g)); delete g.look; const o = parseDoc(JSON.stringify(g));
+      ok('unknown font or colour, and older files, fall back to standard', c.look.font === '' && c.look.color === '' && c.people.p1.color === '' && o.look.font === '');
+      const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0), con = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+      ok('every colour is readable on paper and on the dark screen', COLORS.every((k) => con(TINT[k][0], '#ffffff') >= 4.5 && con(TINT[k][1], '#151f32') >= 4.5)); }
+    { const nx = 12, ny = 12, f = new Float64Array(nx * ny).map((_, c) => Math.hypot((c % nx) - 1, Math.floor(c / nx) - 6) - 4), l = traceField({ f, nx, ny, X0: 0, Y0: 0 });
+      ok('a moving outline that passes the edge still closes', l.length === 1 && l[0].every(Boolean));
+      const one = layout(buildThrones(), {}), two = buildExample(), b2 = layout(two, {}); one.homes = b2.homes.map((h) => ({ ...h, X0: h.X0 - 900, Y0: h.Y0 - 300 }));
+      ok('and an outline from another drawing does too', [0, 0.05, 0.3, 0.6, 0.9].every((q) => mixLayout(two, one, b2, q).homes.every((h) => h.loops.every((x) => x.every(Boolean))))); }
     ok('example family opens and is valid', !throws(() => parseDoc(JSON.stringify(buildExample()))) && !check(buildExample()));
   }
 
@@ -381,7 +391,7 @@ window.__pedigreeTests = async () => {
   }
   {
     const n = () => all('.canvas [data-person]').length, was = n();
-    ok('computer: one toolbar and a menu bar', all('[role=toolbar]').length === 1 && all('[data-menu-bar]').length === 4);
+    ok('computer: one toolbar and a menu bar', all('[role=toolbar]').length === 1 && all('[data-menu-bar]').length === 5);
     ok('toolbar names the selected person', /^[IVX]+-\d+/.test($('[data-who]').textContent));
     $('[data-tool=sib]').click(); await tick(); $('[data-rib=sister]').click(); await tick();
     ok('toolbar adds a relative of the selected person', n() === was + 1 && $('[data-quick-age]'));
