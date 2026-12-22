@@ -14,7 +14,9 @@ const MAX_CONDITIONS = 8;
 const DX_CODES = ['dm', 'htn', 'chd', 'stroke', 'lipid', 'thal', 'haem', 'asthma', 'breast', 'ovary', 'bowel', 'endo', 'lynchx'];
 const ART = ['egg', 'sperm', 'gest'];
 // Look of the drawing: '' is the standard font and black. person.color colours one symbol, doc.look.color all text.
-const FONTS = ['', 'arial', 'times', 'sarabun'], COLORS = ['', 'grey', 'red', 'orange', 'green', 'teal', 'blue', 'purple'];
+const FONTS = ['', 'arial', 'times', 'sarabun'], COLORS = ['', 'grey', 'red', 'orange', 'green', 'teal', 'blue', 'purple'], SIZES = { s: 0.85, '': 1, l: 1.2, xl: 1.4 };
+// Free text on the drawing keeps its distance (dx, dy) from the person nearest to it, so it moves along when the family grows
+const MAX_MEMOS = 60, MEMO_TEXT = 300;
 
 const blankPerson = (id, sex) => ({
   id, sex, name: '', age: '', status: 'alive', aff: {}, gene: '', adopted: '', consultand: false,
@@ -24,7 +26,7 @@ const blankPerson = (id, sex) => ({
 const cloneDoc = (d) => JSON.parse(JSON.stringify(d));
 const newDoc = (sex = 'F') => ({
   v: 1, proband: 'p1', next: 2, people: { p1: blankPerson('p1', sex) }, unions: {}, conditions: [], ties: [], homes: [], arts: [],
-  meta: { title: '', why: '', informant: '', recorder: '', date: '' }, look: { font: '', color: '' },
+  meta: { title: '', why: '', informant: '', recorder: '', date: '' }, look: { font: '', color: '', size: '' }, memos: [],
 });
 
 // The add functions change the doc they are given; callers pass a clone.
@@ -183,11 +185,16 @@ function removePerson(d, id) {
   d.arts = d.arts.filter((x) => !gone.has(x.person) && !gone.has(x.child));
   d.homes.forEach((x) => { x.members = x.members.filter((m) => !gone.has(m)); });
   d.homes = d.homes.filter((x) => x.members.length);
+  d.memos.forEach((m) => { if (gone.has(m.near)) m.near = d.proband; });
   const twins = {};
   Object.values(d.people).forEach((p) => { if (p.twin) twins[p.twin] = (twins[p.twin] || 0) + 1; });
   Object.values(d.people).forEach((p) => { if (p.twin && twins[p.twin] < 2) { p.twin = ''; p.zyg = ''; } });
   return gone.size;
 }
+
+// Changes to several people at once
+function removeMany(d, ids) { const n = Object.keys(d.people).length; ids.forEach((id) => { if (d.people[id] && id !== d.proband) removePerson(d, id); }); return n - Object.keys(d.people).length; }
+function markMany(d, ids, cond, on) { ids.forEach((id) => { const p = d.people[id]; if (!on) delete p.aff[cond]; else if (!(cond in p.aff)) { p.aff[cond] = ''; delete p.car[cond]; } }); }
 
 // Genetic parents: none known when adopted in; a donor takes the place of the parent they donated for
 function bioParents(d, id) {
@@ -325,6 +332,11 @@ function parseDoc(text) {
     if (!s || !Array.isArray(s.members) || !s.members.length || !s.members.every(known)) throw new Error('broken link');
     d.homes.push({ id: extraId(s.id, 'h'), name: str(s.name), members: [...new Set(s.members)] });
   });
+  (Array.isArray(r.memos) ? r.memos : []).slice(0, MAX_MEMOS).forEach((s) => {
+    const n = (v) => (Number.isFinite(v) ? Math.max(-20000, Math.min(20000, Math.round(v))) : 0);
+    if (!s || !known(s.near)) throw new Error('broken link');
+    if (str(s.text).trim()) d.memos.push({ id: extraId(s.id, 'm'), text: str(s.text).slice(0, MEMO_TEXT), near: s.near, dx: n(s.dx), dy: n(s.dy) });
+  });
   // nobody may be their own ancestor
   const state = {};
   const walk = (x) => {
@@ -338,7 +350,7 @@ function parseDoc(text) {
   };
   Object.keys(d.people).forEach(walk);
   Object.keys(d.meta).forEach((k) => { d.meta[k] = str(r.meta && r.meta[k]); });
-  d.look = { font: pick(r.look && r.look.font, FONTS, ''), color: pick(r.look && r.look.color, COLORS, '') };
+  d.look = { font: pick(r.look && r.look.font, FONTS, ''), color: pick(r.look && r.look.color, COLORS, ''), size: pick(r.look && r.look.size, Object.keys(SIZES), '') };
   d.next = max + 1;
   // people with no link to the proband cannot be drawn
   const lost = removalSet(d, null);
@@ -670,6 +682,18 @@ function buildArts(d, pos, geo) {
 
 // grab = {id, dx} while someone is being dragged: only they move, the others make room when they are let go.
 // labels: {id: [lines]}; returns positions, numbers and line routes ready to draw
+// Text that is not standard size takes up more or fewer of the ordinary lines that the layout counts in
+const roomLines = (n, k) => (k === 1 ? n : Math.max(0, Math.ceil((10 * (k - 1) + LINE_H * k * n) / LINE_H - 0.01)));
+const rooms = (d, labels) => { const k = SIZES[d.look.size]; return k === 1 ? labels : Object.fromEntries(Object.keys(labels).map((x) => [x, Array(roomLines(labels[x].length, k)).fill('')])); };
+const pen = { c: null };
+const textWidth = (s, px, face) => { pen.c = pen.c || document.createElement('canvas').getContext('2d'); pen.c.font = `${px}px ${face}`; return pen.c.measureText(s).width; };
+// Size and lines of a text note
+function memoBox(d, m) {
+  const px = 11 * SIZES[d.look.size], lines = m.text.split('\n').flatMap((x) => (x.trim() ? wrapText(x, 30) : ['']));
+  return { lines, px, w: Math.ceil(Math.max(20, ...lines.map((x) => textWidth(x, px, FACE[d.look.font])))) + 16, h: Math.ceil(lines.length * px * 1.27) + 11 };
+}
+const placeMemos = (memos, pos) => memos.map((m) => ({ ...m, x: pos[m.near].x + m.dx, y: pos[m.near].y + m.dy }));
+
 function layout(d, labels, grab) {
   const auto = autoPlaces(d), gen = auto.gen, { rows, x } = withNudges(d, auto.rows, auto.x);
   if (grab) x[grab.id] += grab.dx;
@@ -689,10 +713,25 @@ function layout(d, labels, grab) {
     }
   });
   const side = lineSides(d, rows);
+  // a lifted couple's line to its children comes down where no other couple's does, or the children would seem to be theirs
+  const drops = {}, liftDrop = {};
+  const beside = us.filter((u) => !lifted[u.id] && !side[u.id] && gen[u.a] === gen[u.b]);
+  beside.forEach((u) => { if (barKids(d, u).length) (drops[gen[u.a]] = drops[gen[u.a]] || []).push((x[u.a] + x[u.b]) / 2); });
+  us.filter((u) => lifted[u.id]).forEach((u) => {
+    const g = gen[u.a], row = rows[g], at = drops[g] = drops[g] || [], i0 = Math.min(col[u.a], col[u.b]), i1 = Math.max(col[u.a], col[u.b]);
+    let best = null;
+    for (let i = i0; i < i1; i++) {
+      const p = row[i], q = row[i + 1], m = (x[p] + x[q]) / 2, cost = (at.some((v) => Math.abs(v - m) < 16) ? 2 : 0) + (beside.some((w) => (w.a === p && w.b === q) || (w.a === q && w.b === p)) ? 1 : 0);
+      if (!best || cost < best.cost) best = { cost, m };
+    }
+    let m = best.m;
+    while (at.some((v) => Math.abs(v - m) < 8)) m += 10;
+    liftDrop[u.id] = m;
+    if (barKids(d, u).length) at.push(m);
+  });
   const dropX = (u) => {
     if (side[u.id]) return x[side[u.id].low] + side[u.id].sd * LINE_DROP;
-    const l = x[u.a] < x[u.b] ? u.a : u.b;
-    return Math.round(lifted[u.id] ? x[l] + GX / 2 : (x[u.a] + x[u.b]) / 2);
+    return Math.round(lifted[u.id] ? liftDrop[u.id] : (x[u.a] + x[u.b]) / 2);
   };
   // each sibship bar in a row gets its own height when it would touch another one
   const barRows = {};
@@ -746,9 +785,10 @@ function layout(d, labels, grab) {
   const lastText = Math.max(0, ...rows[rows.length - 1].map((p) => (labels[p] || []).length));
   const homes = d.homes.map((m, i) => ({ ...m, n: i, ...homeOutline(pos, labels, m.members, i) }));
   const ties = tieRoutes(d, pos, labels);
+  const memos = placeMemos(d.memos.map((m) => ({ ...m, ...memoBox(d, m) })), pos);
   const box = { x: minX - GX / 2 - 34, y: y[0] - SYM / 2 - 34 - lanes(liftRows, 0) * 10, w: maxX - minX + GX + 40, h: y[y.length - 1] - y[0] + SYM + 52 + 14 + lastText * LINE_H + lanes(liftRows, 0) * 10 };
   // make room for outlines and curves that reach past the symbols
-  const far = [...couples.flatMap((c) => (c.pts || []).map(([a, b]) => [a, b - 14])), ...homes.flatMap((m) => m.loops.flat().map(([a, b]) => [a, b - 14])), ...ties.flatMap((m) => m.pts)];
+  const far = [...couples.flatMap((c) => (c.pts || []).map(([a, b]) => [a, b - 14])), ...homes.flatMap((m) => m.loops.flat().map(([a, b]) => [a, b - 14])), ...ties.flatMap((m) => m.pts), ...memos.flatMap((m) => [[m.x, m.y], [m.x + m.w, m.y + m.h - 18]])];
   far.forEach(([a, b]) => {
     const l = a - 8, t = b - 8;
     if (l < box.x + 34) { box.w += box.x + 34 - l; box.x = l - 34; } // keeps the generation numbers clear
@@ -756,7 +796,7 @@ function layout(d, labels, grab) {
     box.w = Math.max(box.w, a + 8 - box.x); box.h = Math.max(box.h, b + 28 - box.y);
   });
   const sig = JSON.stringify([pos, geo, d.ties, d.homes.map((m) => [m.id, m.members, m.name])]);
-  return { pos, rows, y, geo, couples, arts: buildArts(d, pos, geo), homes, ties, box, sig, auto: auto.x };
+  return { pos, rows, y, geo, couples, arts: buildArts(d, pos, geo), homes, ties, memos, box, sig, auto: auto.x };
 }
 /* ---------- Genogram: relationship lines and households ---------- */
 const CELL = 8; // grid size of the household outlines
@@ -990,7 +1030,7 @@ function mixLayout(d, a, b, p) {
   });
   const e = (1 - Math.cos(Math.PI * p)) / 2, homes = b.homes.map((h) => mixHome(a.homes.find((x) => x.id === h.id), h, e, b.pos));
   a.homes.forEach((h) => { if (!b.homes.some((x) => x.id === h.id)) homes.push(mixHome(h, null, e, b.pos)); });
-  return { ...b, pos, geo, ties, homes, y: b.rows.map((r) => pos[r[0]].y), couples: buildCouples(d, pos, geo), arts: buildArts(d, pos, geo) };
+  return { ...b, pos, geo, ties, homes, y: b.rows.map((r) => pos[r[0]].y), couples: buildCouples(d, pos, geo), arts: buildArts(d, pos, geo), memos: placeMemos(b.memos, pos) };
 }
 
 /* ---------- A version to share ---------- */
@@ -1008,7 +1048,7 @@ function shareDoc(d) {
     Object.keys(p.aff).forEach((c) => { p.aff[c] = cap(p.aff[c]); });
   });
   Object.values(s.unions).forEach((u) => { u.reason = ''; u.year = ''; u.endYear = ''; });
-  s.ties = []; s.homes = [];
+  s.ties = []; s.homes = []; s.memos = [];
   Object.keys(s.meta).forEach((k) => { s.meta[k] = ''; });
   return s;
 }
@@ -1121,7 +1161,30 @@ function buildVictoria() {
   kids(who('M', 'Alfonso XIII', '54'), ena, [['M', 'Alfonso', '31', '+'], ['M', 'Jaime', '66'], ['F', 'Beatriz', '93'], ['F', 'Maria Cristina', '84'], ['M', 'Juan', '79'], ['M', 'Gonzalo', '19', '+']]);
   return d;
 }
-const EXAMPLES = { family: buildExample, victoria: buildVictoria, thrones: buildThrones };
+// Greek myth, after Sophocles: Oedipus, his mother Jocasta and their children. The order of the children is not meant as birth order.
+function buildOedipus() {
+  const d = newDoc('M'), who = (sex, name, id = mkPerson(d, sex)) => { Object.assign(d.people[id], { name, status: 'dead' }); return id; };
+  const laius = who('M', 'Laius'), jocasta = who('F', 'Jocasta'), son = who('M', 'Oedipus', 'p1');
+  mkUnion(d, laius, jocasta, [son]);
+  mkUnion(d, son, jocasta, [who('M', 'Eteocles'), who('M', 'Polynices'), who('F', 'Antigone'), who('F', 'Ismene')]);
+  return d;
+}
+// Fiction: Mushoku Tensei. Rudeus has three partners; Eris is his second cousin, because his father's mother and her grandfather Sauros are siblings.
+function buildRudeus() {
+  const d = newDoc('M'), who = (sex, name, dead, id = mkPerson(d, sex)) => { Object.assign(d.people[id], { name, status: dead ? 'dead' : 'alive' }); return id; };
+  const sauros = who('M', 'Sauros', 1), gran = who('F', ''), paul = who('M', 'Paul', 1), philip = who('M', 'Philip', 1), rudeus = who('M', 'Rudeus', 0, 'p1'), eris = who('F', 'Eris');
+  mkUnion(d, who('M', ''), who('F', ''), [gran, sauros]);
+  mkUnion(d, who('M', ''), gran, [paul, who('M', 'Pilemon')]);
+  mkUnion(d, sauros, who('F', ''), [philip]);
+  mkUnion(d, paul, who('F', 'Zenith'), [rudeus, who('F', 'Norn')]);
+  mkUnion(d, paul, who('F', 'Lilia'), [who('F', 'Aisha')]);
+  mkUnion(d, philip, who('F', 'Hilda', 1), [eris]);
+  mkUnion(d, rudeus, who('F', 'Sylphiette'), [who('F', 'Lucie'), who('M', 'Sieghart')]);
+  mkUnion(d, rudeus, who('F', 'Roxy'), [who('F', 'Lara'), who('F', 'Lily')]);
+  mkUnion(d, rudeus, eris, [who('M', 'Ars'), who('F', 'Christina')]);
+  return d;
+}
+const EXAMPLES = { family: buildExample, victoria: buildVictoria, oedipus: buildOedipus, thrones: buildThrones, rudeus: buildRudeus };
 
 const placeName = (lay, id) => (lay.pos[id] ? `${ROMAN[lay.pos[id].gen] || lay.pos[id].gen + 1}-${lay.pos[id].num}` : '');
 
