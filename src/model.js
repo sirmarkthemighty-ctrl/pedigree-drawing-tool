@@ -82,6 +82,25 @@ function linkPartners(d, a, b) {
   mkUnion(d, a, b);
   return true;
 }
+/* Partners who are relatives. [n, m]: steps up from the person, and from the partner, to the couple they both come from. */
+const KIN = { c1: [2, 2], c2: [3, 3], cc: [2, 3], pc: [3, 2], ua: [2, 1], nn: [1, 2] };
+// Draws the shared ancestors. uid: an existing couple, or '' to add a partner. mine, theirs: the parent (0 father, 1 mother) each is related through.
+// Returns { union, added } or false when the drawn families cannot be joined that way.
+function joinKin(d, id, uid, kind, mine, theirs) {
+  const u = d.unions[uid] || null, q = u ? partnerIn(u, id) : addPartner(d, id), [n, m] = KIN[kind], added = u ? null : q;
+  const un = u || unionsOf(d, id).find((x) => partnerIn(x, id) === q);
+  const climb = (x, steps, side) => { for (let i = 1; i < steps; i++) x = fatherMother(d, addParents(d, x))[i === 1 ? side : 0]; return x; };
+  const a = climb(id, n, mine), b = climb(q, m, theirs), ua = parentsOf(d, a), ub = parentsOf(d, b);
+  if (a === b || (ua && ub)) return false;
+  const top = ua || ub || addParents(d, a), low = top.children.includes(a) ? b : a, near = low === b ? a : b;
+  if ([top.a, top.b].some((x) => x === low || above(d, x).has(low))) return false;
+  let at = top.children.indexOf(near) + 1;
+  while (d.people[near].twin && top.children[at] && d.people[top.children[at]].twin === d.people[near].twin) at++;
+  top.children.splice(at, 0, low);
+  un.consang = 'auto'; un.degree = '';
+  const k = kinship(d, id, q); // a donor or an adoption on the way breaks the blood line
+  return k && k[0] + k[1] <= n + m ? { union: un.id, added } : false;
+}
 /* Assisted reproduction */
 const artOf = (d, child, kind) => { const x = d.arts.find((y) => y.child === child && y.kind === kind); return x ? x.person : null; };
 const artLetter = (d, id) => { const k = d.arts.filter((x) => x.person === id).map((x) => x.kind); return k.some((x) => x !== 'gest') ? 'D' : k.length ? 'G' : ''; };
@@ -189,6 +208,25 @@ function kinship(d, a, b) {
   return best;
 }
 // Genetic closeness: 0 = not related as drawn, 1 = first degree, 2 = any other blood relative
+// How many nearest shared ancestors: 1 = half, 2 = full, 4 = double first cousins
+function sharedCount(d, a, b) {
+  const A = ancestors(d, a), B = ancestors(d, b), k = kinship(d, a, b);
+  return k ? [...A].filter(([x, n]) => B.has(x) && n + B.get(x) === k[0] + k[1]).length : 0;
+}
+// Coefficient of kinship of two people = inbreeding coefficient F of a child of theirs, over every path in the drawing.
+// People without drawn parents count as unrelated. Identical twins count as one person.
+function kinCoef(d, a, b) {
+  const rep = (x) => { const p = d.people[x]; return p.twin && p.zyg === 'mz' ? Object.keys(d.people).find((y) => d.people[y].twin === p.twin) : x; };
+  const depth = {}, memo = {}, up = (x) => bioParents(d, x).map(rep);
+  const deep = (x) => (depth[x] !== undefined ? depth[x] : (depth[x] = Math.max(0, ...up(x).map((y) => deep(y) + 1))));
+  const f = (x, y) => {
+    const key = x < y ? x + y : y + x;
+    if (memo[key] !== undefined) return memo[key];
+    const p = up(deep(x) >= deep(y) ? x : y), o = deep(x) >= deep(y) ? y : x;
+    return (memo[key] = x === y ? (1 + (p.length === 2 ? f(p[0], p[1]) : 0)) / 2 : p.reduce((s, z) => s + f(z, o), 0) / 2);
+  };
+  return f(rep(a), rep(b));
+}
 function bloodDegree(d, a, b) {
   const A = ancestors(d, a), B = ancestors(d, b);
   let best = Infinity, shared = 0, up = 0;

@@ -224,6 +224,32 @@ window.__pedigreeTests = async () => {
     ok('example family opens and is valid', !throws(() => parseDoc(JSON.stringify(buildExample()))) && !check(buildExample()));
   }
 
+  // partners who are relatives
+  {
+    const want = { c1: ['2,2', 1 / 16], c2: ['3,3', 1 / 64], cc: ['2,3', 1 / 32], pc: ['2,3', 1 / 32], ua: ['1,2', 1 / 8], nn: ['1,2', 1 / 8] }, wrong = [];
+    Object.keys(want).forEach((k) => [0, 1].forEach((x) => [0, 1].forEach((y) => ['new', 'partner', 'parents'].forEach((how) => ['M', 'F'].forEach((sex) => {
+      const g = buildFamily({ ...none, sex, brothers: 1, pUncles: 1 }); let id = 'p1', uid = '';
+      if (how === 'partner') { addPartner(g, id); uid = unionsOf(g, id)[0].id; addChild(g, id, 'M'); }
+      if (how === 'parents') { const u = parentsOf(g, id); id = u.a; uid = u.id; }
+      const r = joinKin(g, id, uid, k, x, y), u = r && g.unions[r.union];
+      // the parents' own grandparents are drawn, so an uncle, aunt, niece or nephew may not fit there; everything else must
+      if (!r) { if (how !== 'parents') wrong.push(k + x + y + how + ' refused'); return; }
+      const c = check(g);
+      if (c || kinship(g, u.a, u.b).join() !== want[k][0] || kinCoef(g, u.a, u.b) !== want[k][1] || sharedCount(g, u.a, u.b) !== 2 || !isConsang(g, u) || throws(() => parseDoc(JSON.stringify(g)))) wrong.push(k + x + y + how + sex + c);
+    })))));
+    ok('every kind of related partner is drawn with the right relationship and F', !wrong.length, wrong.slice(0, 6).join());
+    const g = buildFamily(none), [fa, mo] = fatherMother(g, parentsOf(g, 'p1'));
+    ok('parents who are 1st cousins', joinKin(g, fa, parentsOf(g, 'p1').id, 'c1', 0, 1) && kinCoef(g, fa, mo) === 1 / 16);
+    ok('double 1st cousins: F = 1/8', joinKin(g, fa, parentsOf(g, 'p1').id, 'c1', 1, 0) && kinCoef(g, fa, mo) === 1 / 8 && kinName(g, parentsOf(g, 'p1'), TEXT.en) === 'double 1st cousins', kinName(g, parentsOf(g, 'p1'), TEXT.en));
+    const h = newDoc('F'), hf = fatherMother(h, addParents(h, 'p1'))[0], hs = addHalfSibling(h, hf, 0, 'F'), hc = addChild(h, hs, 'M'); linkPartners(h, 'p1', hc);
+    ok('half 1st cousins: F = 1/32', kinCoef(h, 'p1', hc) === 1 / 32 && kinName(h, unionsOf(h, 'p1')[0], TEXT.en) === 'half 1st cousins', [kinCoef(h, 'p1', hc), kinName(h, unionsOf(h, 'p1')[0], TEXT.en)]);
+    const w = newDoc('F'), wf = fatherMother(w, addParents(w, 'p1'))[0], wt = addTwin(w, wf); w.people[wf].zyg = w.people[wt].zyg = 'mz'; const wc = addChild(w, wt, 'M'); linkPartners(w, 'p1', wc);
+    ok('children of identical twins count as half-siblings: F = 1/8', kinCoef(w, 'p1', wc) === 1 / 8, kinCoef(w, 'p1', wc));
+    const a = newDoc('F'); a.people.p1.adopted = 'in'; ok('no blood relationship through adoption', joinKin(a, 'p1', '', 'c1', 0, 0) === false);
+    ok('unrelated partners: F = 0', (() => { const z = newDoc('F'), q = addPartner(z, 'p1'); return kinCoef(z, 'p1', q) === 0; })());
+    ok('F as a fraction', fraction(1 / 16) === '1/16 (6.25%)' && fraction(3 / 32) === '3/32 (9.38%)' && fraction(1 / 64) === '1/64 (1.56%)', fraction(3 / 32));
+  }
+
   // deletion
   d = buildFamily({ ...none, mAunts: 1 });
   const mum = parentsOf(d, d.proband).b, a = parentsOf(d, mum).children.find((c) => c !== mum);
@@ -247,7 +273,7 @@ window.__pedigreeTests = async () => {
   ok('refuses unlinked people', breaks((b) => { b.people.p900 = blankPerson('p900', 'M'); }));
 
   // random families: every kind of edit, layout rules checked each time
-  let seed = 7;
+  let seed = 7; const kinds = Object.keys(KIN);
   const rnd = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % n; };
   const bad = {}; let slow = 0;
   for (let k = 0; k < 120; k++) {
@@ -256,6 +282,7 @@ window.__pedigreeTests = async () => {
       const ids = Object.keys(f.people), p = ids[rnd(ids.length)], s = rnd(2) ? 'M' : 'F';
       [() => addParents(f, p), () => addSibling(f, p, s), () => addSibling(f, p, s), () => addChild(f, p, s), () => addChild(f, p, s), () => addPartner(f, p), () => addTwin(f, p), () => linkPartners(f, p, ids[rnd(ids.length)]), () => moveSibling(f, p, 1), () => setArt(f, p, ART[rnd(3)], rnd(2) ? null : ids[rnd(ids.length)]), () => { f.people[p].nudge = rnd(400) - 200; }, () => { if (rnd(3) === 0) removePerson(f, p); }][rnd(10)]();
     }
+    if (k % 4 === 1) { const c = cloneDoc(f); if (joinKin(c, 'p1', '', kinds[rnd(6)], rnd(2), rnd(2))) { const r = check(c); if (r) bad['relative: ' + r] = (bad['relative: ' + r] || 0) + 1; } }
     const t0 = performance.now(), r = check(f);
     slow = Math.max(slow, performance.now() - t0);
     if (r) bad[r] = (bad[r] || 0) + 1;
@@ -319,6 +346,31 @@ window.__pedigreeTests = async () => {
   ok('+ on the drawing adds a child to the same couple', all('.canvas [data-person]').length === 12 && $('[data-quick-age]'));
   $('[data-tool=undo]').click(); await tick();
   $('[data-tab=fam]').click(); await tick();
+  {
+    const n = all('.canvas [data-person]').length;
+    $('[data-kin]').open = true; $('[data-kin] [data-kin-draw]').click(); await tick();
+    ok('a cousin as partner is added with the shared ancestors', $('[data-quick-age]') && all('.canvas [data-person]').length > n + 1 && $('[data-f]').textContent.includes('1/16') && $('#sheet').textContent.includes('1st'), $('[data-f]') && $('[data-f]').textContent);
+    $('[data-tool=undo]').click(); await tick();
+  }
+  {
+    const n = () => all('.canvas [data-person]').length, was = n();
+    ok('computer: one toolbar and a menu bar', all('[role=toolbar]').length === 1 && all('[data-menu-bar]').length === 4);
+    $('[data-rib=sister]').click(); await tick();
+    ok('toolbar adds a relative of the selected person', n() === was + 1 && $('[data-quick-age]'));
+    $('[data-tool=undo]').click(); await tick();
+    $('[data-tool=dx]').click(); await tick(); $('[data-rib-dx=dm]').click(); await tick();
+    ok('toolbar marks a condition and opens Health', $('.person.sel').getAttribute('aria-label').includes('Diabetes') && $('[data-tab=health]').getAttribute('aria-selected') === 'true' && $('[data-menu]'));
+    $('[data-rib-dx=dm]').click(); await tick();
+    ok('pressing it again takes the mark away', !$('.person.sel').getAttribute('aria-label').includes('Diabetes'));
+    $('[data-tool=dx]').click(); $('[data-tool=undo]').click(); await tick(); $('[data-tool=undo]').click(); await tick();
+    $('[data-menu-bar=edit]').click(); await tick(); $('[data-menu-item=undo]').click(); await tick();
+    ok('Edit menu undoes and closes', !$('[data-menu]')); $('[data-tool=redo]').click(); await tick();
+    $('[data-tool=tie]').click(); await tick(); $('[data-rib-tie=close]').click(); await tick();
+    ok('while a line is being drawn the person tools wait', $('[data-rib=sister]').disabled && $('.canvas.linking'));
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await tick();
+    ok('Escape goes back to the person', !$('[data-rib=sister]').disabled && n() === was);
+    $('[data-tab=fam]').click(); await tick();
+  }
   $('[data-tie-type=conflict]').click(); await tick();
   const other = all('[data-person]').find((x) => !x.classList.contains('sel'));
   other.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await tick();
