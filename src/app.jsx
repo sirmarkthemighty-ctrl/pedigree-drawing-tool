@@ -42,7 +42,7 @@ const I = {
 /* ---------- Text ---------- */
 const TEXT = {
   en: {
-    title: 'Pedigree', newF: 'New', open: 'Open', save: 'Save', image: 'Image', print: 'Print', details: 'Details', key: 'Key', undo: 'Undo', redo: 'Redo',
+    title: 'Genogram Maker', newF: 'New', open: 'Open', save: 'Save', image: 'Image', print: 'Print', details: 'Details', key: 'Key', undo: 'Undo', redo: 'Redo',
     toLight: 'Light mode', toDark: 'Dark mode', zoomIn: 'Zoom in', zoomOut: 'Zoom out', fit: 'Fit to screen', shut: 'Close', canvas: 'Pedigree drawing',
     hint: 'Tap a person to add relatives or details', linkHint: 'Tap the partner of', cancel: 'Cancel',
     addRel: 'Add relative', parents: 'Parents', partner: 'Partner', brother: 'Brother', sister: 'Sister', son: 'Son', daughter: 'Daughter', twin: 'Twin', pregnancy: 'Pregnancy',
@@ -66,7 +66,7 @@ const TEXT = {
     kin: { '0,1': 'parent and child', '1,1': 'siblings', '1,2': 'uncle/aunt and niece/nephew', '2,2': '1st cousins', '2,3': '1st cousins once removed', '3,3': '2nd cousins', '3,4': '2nd cousins once removed', '4,4': '3rd cousins' }, related: 'related',
     dxAt: 'dx', yr: 'y', dAt: 'd.',
     tabs: { fam: 'Family', health: 'Health', more: 'More' }, menu: 'Menu', next: 'Next', nextP: 'Next person', prevP: 'Previous person', added: 'Added', plus: { parents: 'Add parents', partner: 'Add partner', sib: 'Add brother or sister', child: 'Add child' }, shortDx: 'Short disease names on the drawing (e.g. DM 50)', dxK: 'Diagnosed (number = age at diagnosis)',
-    mFile: 'File', mEdit: 'Edit', mView: 'View', mHelp: 'Help', pickFirst: 'Select a person first', dxBtn: 'Condition', tieBtn: 'Relationship', otherDx: 'Another condition…', dxOf: 'Tap to mark or unmark', lineTo: 'Then tap the other person',
+    mFile: 'File', mHome: 'Home', font: 'Font', fonts: { '': 'Standard', arial: 'Arial', times: 'Times New Roman', sarabun: 'TH Sarabun New' }, textCol: 'Text colour', symCol: 'Symbol colour', textBtn: 'Text', symBtn: 'Symbol', textColQ: 'For all text on the diagram', symColQ: 'For the selected person', look: 'Font and colour', colors: { '': 'Black', grey: 'Grey', red: 'Red', orange: 'Orange', green: 'Green', teal: 'Teal', blue: 'Blue', purple: 'Purple' }, mEdit: 'Edit', mView: 'View', mHelp: 'Help', pickFirst: 'Select a person first', dxBtn: 'Condition', tieBtn: 'Relationship', otherDx: 'Another condition…', dxOf: 'Tap to mark or unmark', lineTo: 'Then tap the other person',
     pullTo: 'or drag to a person to link as partners', pullNo: 'Cannot be linked as partners',
     editText: 'Edit text', autoText: 'Leave empty to use the automatic text.', condName: 'Condition',
     sibBtn: 'Sibling', childBtn: 'Child', selNow: 'Selected', selNone: 'No one', partnerNew: 'New partner', partnerMore: 'Partner options', keysT: 'Keyboard shortcuts', keysNote: 'Letter keys act on the selected person and wait while you type in a box.', keysOn: 'Use letter keys', keysMenu: 'Show this list',
@@ -85,7 +85,7 @@ const TEXT = {
     steps: [['Start', 'Enter the family size in New. Parents and grandparents are drawn for you.'], ['Add people', 'Tap a person, then a + beside them, or choose a relative (toolbar on a computer, Family tab on a phone). Type the age straight away.'], ['Partner is a relative', 'Open the arrow beside Partner on the toolbar (Family tab on a phone) and choose how. The shared ancestors are drawn, and the inbreeding coefficient (F) is estimated.'], ['Record illness', 'Open Health, choose a condition and type the age at diagnosis. Next person moves on.'], ['Link two people already drawn', 'Tap one person, then drag the + beside them onto the other. They become partners, with a double line if they are related.'], ['Edit text on the drawing', 'Click a number, name, age, diagnosis or note and type. On a phone, tap the person first, then the text.'], ['Edit a line', 'Tap a partner line, a relationship line or the edge of a household.'], ['Move someone', 'Tap a person, then drag them sideways. Use two fingers to zoom.'], ['Keep it', 'Press Save to keep a file. Use Print / image to share, and choose Shareable to hide private details.']],
   },
   th: {
-    title: 'พงศาวลี', newF: 'สร้างใหม่', open: 'เปิด', save: 'บันทึก', image: 'รูปภาพ', print: 'พิมพ์', details: 'รายละเอียด', key: 'สัญลักษณ์', undo: 'เลิกทำ', redo: 'ทำซ้ำ',
+    title: 'Genogram Maker', newF: 'สร้างใหม่', open: 'เปิด', save: 'บันทึก', image: 'รูปภาพ', print: 'พิมพ์', details: 'รายละเอียด', key: 'สัญลักษณ์', undo: 'เลิกทำ', redo: 'ทำซ้ำ',
     toLight: 'โหมดสว่าง', toDark: 'โหมดมืด', zoomIn: 'ขยาย', zoomOut: 'ย่อ', fit: 'พอดีหน้าจอ', shut: 'ปิด', canvas: 'แผนผังพงศาวลี',
     hint: 'แตะที่บุคคลเพื่อเพิ่มญาติหรือข้อมูล', linkHint: 'แตะคู่ของ', cancel: 'ยกเลิก',
     addRel: 'เพิ่มญาติ', parents: 'พ่อแม่', partner: 'คู่', brother: 'พี่/น้องชาย', sister: 'พี่/น้องสาว', son: 'ลูกชาย', daughter: 'ลูกสาว', twin: 'แฝด', pregnancy: 'ตั้งครรภ์',
@@ -109,7 +109,7 @@ const TEXT = {
     kin: { '0,1': 'พ่อ/แม่กับลูก', '1,1': 'พี่น้อง', '1,2': 'ลุงป้าน้าอากับหลาน', '2,2': 'ลูกพี่ลูกน้อง', '2,3': '1st cousins once removed', '3,3': '2nd cousins', '3,4': '2nd cousins once removed', '4,4': '3rd cousins' }, related: 'เป็นญาติกัน',
     dxAt: 'วินิจฉัย', yr: 'ปี', dAt: 'เสียชีวิต',
     tabs: { fam: 'ครอบครัว', health: 'สุขภาพ', more: 'อื่น ๆ' }, menu: 'เมนู', next: 'ถัดไป', nextP: 'คนถัดไป', prevP: 'คนก่อนหน้า', added: 'เพิ่มแล้ว', plus: { parents: 'เพิ่มพ่อแม่', partner: 'เพิ่มคู่', sib: 'เพิ่มพี่น้อง', child: 'เพิ่มลูก' }, shortDx: 'ใช้ชื่อโรคแบบย่อในแผนผัง (เช่น DM 50)', dxK: 'ได้รับการวินิจฉัย (ตัวเลข = อายุที่วินิจฉัย)',
-    mFile: 'ไฟล์', mEdit: 'แก้ไข', mView: 'มุมมอง', mHelp: 'วิธีใช้', pickFirst: 'เลือกบุคคลก่อน', dxBtn: 'โรค', tieBtn: 'ความสัมพันธ์', otherDx: 'โรคอื่น…', dxOf: 'แตะเพื่อเลือกหรือยกเลิก', lineTo: 'จากนั้นแตะอีกคน',
+    mFile: 'ไฟล์', mHome: 'หน้าแรก', font: 'แบบอักษร', fonts: { '': 'มาตรฐาน', arial: 'Arial', times: 'Times New Roman', sarabun: 'TH Sarabun New' }, textCol: 'สีข้อความ', symCol: 'สีสัญลักษณ์', textBtn: 'ข้อความ', symBtn: 'สัญลักษณ์', textColQ: 'ใช้กับข้อความทั้งหมดบนแผนผัง', symColQ: 'ใช้กับบุคคลที่เลือก', look: 'แบบอักษรและสี', colors: { '': 'ดำ', grey: 'เทา', red: 'แดง', orange: 'ส้ม', green: 'เขียว', teal: 'เขียวอมฟ้า', blue: 'น้ำเงิน', purple: 'ม่วง' }, mEdit: 'แก้ไข', mView: 'มุมมอง', mHelp: 'วิธีใช้', pickFirst: 'เลือกบุคคลก่อน', dxBtn: 'โรค', tieBtn: 'ความสัมพันธ์', otherDx: 'โรคอื่น…', dxOf: 'แตะเพื่อเลือกหรือยกเลิก', lineTo: 'จากนั้นแตะอีกคน',
     pullTo: 'หรือลากไปยังบุคคลเพื่อเชื่อมเป็นคู่', pullNo: 'เชื่อมเป็นคู่ไม่ได้',
     editText: 'แก้ไขข้อความ', autoText: 'เว้นว่างเพื่อใช้ข้อความอัตโนมัติ', condName: 'ชื่อโรค',
     sibBtn: 'พี่น้อง', childBtn: 'ลูก', selNow: 'เลือกอยู่', selNone: 'ยังไม่เลือก', partnerNew: 'เพิ่มคู่', partnerMore: 'ตัวเลือกของคู่', keysT: 'ปุ่มลัด', keysNote: 'ปุ่มตัวอักษรใช้กับบุคคลที่เลือก และไม่ทำงานขณะพิมพ์ในช่อง', keysOn: 'ใช้ปุ่มตัวอักษร', keysMenu: 'แสดงรายการนี้',
@@ -142,6 +142,11 @@ const REFS = [['Bennett 2022', 'https://doi.org/10.1002/jgc4.1621'], ['Correctio
 const RULE_REF = { fhs: ['Ashton-Prolla 2009', 'https://doi.org/10.1186/1471-2407-9-283'], lynch: ['Vasen 1999', 'https://doi.org/10.1016/s0016-5085(99)70510-x'], heart: ['AHA/ACC 2018', 'https://doi.org/10.1161/CIR.0000000000000625'] };
 const REF_URL = 'https://humangenetics.medicine.uiowa.edu/resources/how-draw-pedigree';
 const FONT = "'IBM Plex Sans','IBM Plex Sans Thai',-apple-system,'Segoe UI',sans-serif";
+// Fonts already on the computer, so nothing is downloaded; the next one in the list steps in when one is missing
+const FACE = { '': FONT, arial: "Arial,'Liberation Sans','Helvetica Neue',sans-serif", times: "'Times New Roman','Liberation Serif',Times,serif", sarabun: "'TH Sarabun New','TH SarabunPSK',Sarabun,'Sarabun New','IBM Plex Sans Thai',sans-serif" };
+// [on white, on the dark screen]; all readable as small text
+const TINT = { '': ['#0f172a', '#e2e8f0'], grey: ['#475569', '#cbd5e1'], red: ['#b91c1c', '#fca5a5'], orange: ['#c2410c', '#fdba74'], green: ['#15803d', '#86efac'], teal: ['#0f766e', '#5eead4'], blue: ['#1d4ed8', '#93c5fd'], purple: ['#7e22ce', '#d8b4fe'] };
+const tint = (c, dark) => TINT[c][dark ? 1 : 0];
 
 const isLoss = (s) => s === 'sb' || s === 'sab' || s === 'top' || s === 'ect';
 const withUnit = (v, t) => (/^\d+\+?$/.test(v.trim()) ? `${v.trim()}\u00A0${t.yr}` : v.trim());
@@ -284,7 +289,7 @@ function Home({ m, t, dark, paper, name, brief, edit }) {
 // a path with square corners, moved sideways by o (for double lines)
 const bentPath = (pts, o = 0) => { const nor = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; }; return `M${pts.map((p, i) => { const m = i ? nor(pts[i - 1], p) : null, n = i < pts.length - 1 ? nor(p, pts[i + 1]) : null, bend = m && n && Math.abs(m[0] * n[0] + m[1] * n[1]) < 0.5, v = bend ? [m[0] + n[0], m[1] + n[1]] : m || n; return `${p[0] + v[0] * o} ${p[1] + v[1] * o}`; }).join('L')}`; };
 const couplePath = (c) => { const r = SYM / 2; if (c.pts) return bentPath(c.pts); return c.liftY != null ? `M${c.l.x + 7} ${c.liftY}H${c.r.x - 7}` : `M${c.l.x + (c.l.y === c.r.y ? r + 6 : 0)} ${c.l.y}L${c.r.x - (c.l.y === c.r.y ? r + 6 : 0)} ${c.r.y}`; };
-function Couple({ c, doc, lay, ink, t, brief, edit }) {
+function Couple({ c, doc, lay, ink, txt, t, brief, edit }) {
   const r = SYM / 2, out = [];
   const dash = c.u.status === 'cohab' ? '6 5' : undefined;
   const lines = (d, dashed) => out.push(<path key={'l' + out.length} d={d} strokeDasharray={dashed ? dash : undefined} />);
@@ -306,7 +311,7 @@ function Couple({ c, doc, lay, ink, t, brief, edit }) {
   if (c.u.childless && !c.u.children.length) {
     const e = my + 32;
     lines(`M${c.dx} ${my}V${e}M${c.dx - 9} ${e}H${c.dx + 9}${c.u.childless === 'infertile' ? `M${c.dx - 9} ${e + 5}H${c.dx + 9}` : ''}`);
-    if (!brief) wrapText(c.u.reason || '', 13).forEach((x, i) => out.push(<text key={'cl' + i} x={c.dx} y={e + 18 + i * 11} fontSize="10" textAnchor="middle" fill={ink} stroke="none" data-text={edit ? `reason|${c.id}` : undefined}>{x}</text>));
+    if (!brief) wrapText(c.u.reason || '', 13).forEach((x, i) => out.push(<text key={'cl' + i} x={c.dx} y={e + 18 + i * 11} fontSize="10" textAnchor="middle" fill={txt} stroke="none" data-text={edit ? `reason|${c.id}` : undefined}>{x}</text>));
   }
   if (k) {
     lines(`M${c.dx} ${my + (c.consang && c.liftY == null ? 2.5 : 0)}V${k.barY}`);
@@ -331,19 +336,19 @@ function Couple({ c, doc, lay, ink, t, brief, edit }) {
   return (
     <g stroke={ink} strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={c.o < 1 ? c.o : undefined}>
       {out}
-      {!brief && kinLines.map((s, i) => <text key={'r' + i} x={c.dx} y={my - up - (kinLines.length - 1 - i) * 11} textAnchor="middle" fontSize="10" fill={ink} stroke="none" data-text={edit ? `${i < kinN.length ? 'degree' : 'years'}|${c.id}` : undefined}>{s}</text>)}
+      {!brief && kinLines.map((s, i) => <text key={'r' + i} x={c.dx} y={my - up - (kinLines.length - 1 - i) * 11} textAnchor="middle" fontSize="10" fill={txt} stroke="none" data-text={edit ? `${i < kinN.length ? 'degree' : 'years'}|${c.id}` : undefined}>{s}</text>)}
     </g>
   );
 }
 
 function Drawing({ doc, lay, labels, t, ink, paper, uid, sel, fresh, onPick, onLine, dark, brief }) {
-  const conds = doc.conditions;
+  const conds = doc.conditions, txt = tint(doc.look.color, dark);
   const picked = (id) => (sel instanceof Set ? sel.has(id) : sel === id);
   return (
-    <g fontFamily={FONT}>
+    <g fontFamily={FACE[doc.look.font]}>
       {lay.homes.map((m) => <Home key={m.id} m={m} t={t} dark={dark} paper={paper} />)}
-      {lay.y.map((y, g) => <text key={g} x={lay.box.x + 8} y={y + 5} fontSize={brief ? 20 : 14} fontWeight="600" fill={ink}>{ROMAN[g] || g + 1}</text>)}
-      {lay.couples.map((c) => <Couple key={c.id} c={c} doc={doc} lay={lay} ink={ink} t={t} brief={brief} edit={!!onLine && !brief} />)}
+      {lay.y.map((y, g) => <text key={g} x={lay.box.x + 8} y={y + 5} fontSize={brief ? 20 : 14} fontWeight="600" fill={txt}>{ROMAN[g] || g + 1}</text>)}
+      {lay.couples.map((c) => <Couple key={c.id} c={c} doc={doc} lay={lay} ink={ink} txt={txt} t={t} brief={brief} edit={!!onLine && !brief} />)}
       {lay.arts.map((m) => <path key={m.id} d={`M${m.pts.map((q) => q.join(' ')).join('L')}`} stroke={ink} strokeWidth="1.8" fill="none" strokeLinejoin="round" strokeLinecap="round" opacity={m.o < 1 ? m.o : undefined} />)}
       {onLine && lay.homes.filter((m) => !m.gone).map((m) => <Hit key={m.id} id={m.id} d={homePath(m)} label={`${t.household}: ${m.name || t.homeN(m.n + 1)}`} onPick={onLine} />)}
       {onLine && lay.couples.map((c) => <Hit key={c.id} id={c.id} d={couplePath(c)} on={sel === c.id} label={`${t.partners}: ${placeName(lay, c.u.a)}, ${placeName(lay, c.u.b)}`} onPick={onLine} />)}
@@ -360,10 +365,10 @@ function Drawing({ doc, lay, labels, t, ink, paper, uid, sel, fresh, onPick, onL
           <g key={id} transform={`translate(${q.x},${q.y})`} opacity={q.o < 1 ? q.o : undefined} className={onPick ? `person${picked(id) ? ' sel' : ''}${fresh && fresh[0] === id ? ' fresh' : ''}` : undefined} {...act}>
             {onPick && <rect x="-32" y="-30" width="64" height="74" fill="transparent" />}
             {onPick && <rect className="halo" x="-30" y="-30" width="60" height="60" rx="14" fill="none" stroke="#6366f1" strokeWidth="2.5" />}
-            <PersonSymbol p={p} conds={conds} uid={`${uid}-${id}`} ink={ink} paper={paper} proband={id === doc.proband} letter={artLetter(doc, id)} />
+            <PersonSymbol p={p} conds={conds} uid={`${uid}-${id}`} ink={p.color ? tint(p.color, dark) : ink} paper={paper} proband={id === doc.proband} letter={artLetter(doc, id)} />
             {p.childless && !unionsOf(doc, id).length && <path d={`M0 ${SYM / 2}V${SYM / 2 + 10}M-9 ${SYM / 2 + 10}H9${p.childless === 'infertile' ? `M-9 ${SYM / 2 + 14}H9` : ''}`} stroke={ink} strokeWidth="1.8" fill="none" />}
-            {p.eth && !brief && !parentsOf(doc, id) && <text textAnchor="middle" y={-SYM / 2 - 10} fontSize="11" fill={ink} {...say('eth')}>{p.eth}</text>}
-            <text textAnchor="middle" fill={ink} fontSize="11" stroke={paper} strokeWidth="3" strokeLinejoin="round" paintOrder="stroke" transform={p.childless && !unionsOf(doc, id).length ? `translate(0,${LINE_H})` : undefined}>
+            {p.eth && !brief && !parentsOf(doc, id) && <text textAnchor="middle" y={-SYM / 2 - 10} fontSize="11" fill={txt} {...say('eth')}>{p.eth}</text>}
+            <text textAnchor="middle" fill={txt} fontSize="11" stroke={paper} strokeWidth="3" strokeLinejoin="round" paintOrder="stroke" transform={p.childless && !unionsOf(doc, id).length ? `translate(0,${LINE_H})` : undefined}>
               <tspan x="0" y={SYM / 2 + (brief ? 20 : 18)} fontSize={brief ? 16 : 10} fontWeight="700" {...say('id')}>{placeName(lay, id)}</tspan>
               {labels[id].map((s, i) => <tspan key={i} x="0" y={SYM / 2 + (brief ? 40 + i * BIG_H : 31 + i * LINE_H)} fontSize={brief ? BIG : undefined} {...say((labels[id].from || NONE)[i])}>{s}</tspan>)}
             </text>
@@ -412,7 +417,7 @@ function sheetPlan(doc, lay, t) {
 function Sheet({ doc, lay, labels, t, view }) {
   const { W, H, H0, titleLines, headLines, top, legend, kinds, more, tieAt } = sheetPlan(doc, lay, t);
   return (
-    <svg color="#0f172a" xmlns="http://www.w3.org/2000/svg" viewBox={view ? view.join(' ') : `0 0 ${W} ${H}`} width={view ? view[2] : W} height={view ? view[3] : H} fontFamily={FONT}>
+    <svg color="#0f172a" xmlns="http://www.w3.org/2000/svg" viewBox={view ? view.join(' ') : `0 0 ${W} ${H}`} width={view ? view[2] : W} height={view ? view[3] : H} fontFamily={FACE[doc.look.font]}>
       <rect width={W} height={H} fill="#ffffff" />
       {titleLines.map((s, i) => <text key={i} x="20" y={H0 + i * 22} fontSize="17" fontWeight="700" fill="#0f172a">{s}</text>)}
       {headLines.map((s, i) => <text key={i} x="20" y={H0 + titleLines.length * 22 + i * 15 - 4} fontSize="11" fill="#334155">{s}</text>)}
@@ -886,8 +891,24 @@ function Drop({ k, menu, setMenu, button, wideBox, children, follow }) {
 const MenuItem = ({ ic, icon, on, hint, children, ...rest }) => <button className="w-full min-h-[34px] px-2.5 py-1 rounded-md flex items-center gap-2.5 text-left text-xs font-semibold text-slate-700 hover:bg-slate-100" aria-pressed={on} {...rest}>{icon || (on === undefined ? <Icon d={ic || ''} className="w-4 h-4 shrink-0" /> : <Icon d={on ? I.check : ''} className="w-4 h-4 shrink-0" />)}<span className="flex-1 min-w-0">{children}</span>{hint && <span className="text-[11px] text-slate-500">{hint}</span>}</button>;
 const Tool = ({ icon, label, on, bare, down, ...rest }) => <button aria-label={label} title={label} aria-pressed={on} className={`h-12 rounded-md flex flex-col items-center justify-center gap-1 text-[10px] font-semibold leading-none whitespace-nowrap ${bare ? (down ? 'w-5' : 'w-8') : 'min-w-[42px] px-1.5'} ${on ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-100'}`} {...rest}>{icon || <Icon d={I.down} className="w-3 h-3" />}{!bare && <span className="flex items-center gap-0.5">{label}{down && <Icon d={I.down} className="w-2.5 h-2.5" />}</span>}</button>;
 const Group = ({ label, children }) => <div role="group" aria-label={label} className="flex items-center px-1 border-r border-slate-200 last:border-r-0">{children}</div>;
+// Eight colours that stay readable on white and on the dark screen
+const Colors = ({ t, name, value, dark, onChange }) => (
+  <div role="group" aria-label={name} className="grid grid-cols-4 gap-1">{COLORS.map((c) => <button key={c} type="button" data-color={c || 'black'} aria-pressed={value === c} onClick={() => onChange(c)} className={`min-h-[52px] px-1 rounded-lg border flex flex-col items-center justify-center gap-1 text-[10px] font-semibold leading-tight text-slate-700 ${value === c ? 'border-indigo-600 bg-indigo-50' : 'border-transparent hover:bg-slate-100'}`}><span className="w-5 h-5 rounded-full" style={{ background: tint(c, dark) }} />{t.colors[c]}</button>)}</div>
+);
+const setLook = (act, k, v) => act((d) => { d.look[k] = v; });
+// The same choices for phones, and from the Home menu
+function LookModal({ t, doc, lay, id, act, setField, dark, onClose }) {
+  return (
+    <Modal title={t.look} t={t} onClose={onClose} footer={<button className={PRIMARY} onClick={onClose}>{t.done}</button>}>
+      <Seg label={t.font} value={doc.look.font} options={FONTS.map((f) => [f, <span style={{ fontFamily: FACE[f] }}>{t.fonts[f]}</span>])} onChange={(v) => setLook(act, 'font', v)} />
+      <div><Label>{t.textCol}</Label><Colors t={t} name={t.textCol} value={doc.look.color} dark={dark} onChange={(v) => setLook(act, 'color', v)} /></div>
+      {id && <div><Label>{t.symCol}: {placeName(lay, id)}</Label><Colors t={t} name={t.symCol} value={doc.people[id].color} dark={dark} onChange={(v) => setField(id, 'color', v)} /></div>}
+    </Modal>
+  );
+}
 // The toolbar acts on the selected person; without one those buttons wait
 function Ribbon({ t, doc, lay, id, act, grow, onKin, startLink, save, keys, setField, startTie, onHealth, household, review, met, print, undo, redo, menu, setMenu, dark }) {
+  const roomy = window.innerWidth >= 800; // smaller windows find these in the Home menu
   const p = id && doc.people[id], born = p && (p.status === 'alive' || p.status === 'dead'), off = !p, why = off ? { title: t.pickFirst } : {};
   const tip = (label, key) => (off ? t.pickFirst : keys ? `${label} (${key.toUpperCase()})` : label);
   const add = (k) => <Tool key={k} icon={addIcon(doc, off ? null : id, k)} label={t[k]} data-rib={k} disabled={off || !canAdd(doc, id, k)} title={tip(t[k], ADD[k][0])} onClick={() => grow(k, id)} />;
@@ -907,6 +928,17 @@ function Ribbon({ t, doc, lay, id, act, grow, onKin, startLink, save, keys, setF
         <Tool bare icon={<Icon d={I.disk} />} label={t.save} data-tool="save" title={`${t.save} (Ctrl+S)`} onClick={save} />
         <Tool bare icon={<Icon d={I.print} />} label={t.export} data-tool="export" title={`${t.export} (Ctrl+P)`} onClick={print} />
       </Group>
+      {roomy && <Group label={t.mHome}>
+        <Drop k="font" menu={menu} setMenu={setMenu} button={(b) => <button data-tool="font" aria-label={`${t.font}: ${t.fonts[doc.look.font]}`} title={t.font} className="h-8 w-36 mx-1 px-2 rounded-md border border-slate-300 bg-white hover:bg-slate-50 flex items-center justify-between gap-1 text-xs text-slate-800" {...b}><span className="truncate" style={{ fontFamily: FACE[doc.look.font] }}>{t.fonts[doc.look.font]}</span><Icon d={I.down} className="w-3 h-3 shrink-0" /></button>}>
+          {FONTS.map((f) => <MenuItem key={f} data-font={f || 'plain'} on={doc.look.font === f} onClick={() => { setMenu(''); setLook(act, 'font', f); }}><span className="text-sm font-normal" style={{ fontFamily: FACE[f] }}>{t.fonts[f]}</span></MenuItem>)}
+        </Drop>
+        <Drop k="textcol" menu={menu} setMenu={setMenu} button={(b) => <Tool down icon={<span className="w-5 h-5 flex flex-col items-center justify-between leading-none"><b className="text-sm leading-none">A</b><i className="w-4 h-1 rounded-sm" style={{ background: tint(doc.look.color, dark) }} /></span>} label={t.textBtn} aria-label={t.textCol} title={t.textCol} data-tool="textcol" {...b} />}>
+          <p className="px-1.5 pt-1 pb-1.5 text-[11px] text-slate-600">{t.textColQ}</p><Colors t={t} name={t.textCol} value={doc.look.color} dark={dark} onChange={(v) => { setMenu(''); setLook(act, 'color', v); }} />
+        </Drop>
+        <Drop k="symcol" menu={off ? '' : menu} setMenu={setMenu} button={(b) => <Tool down icon={<span className="w-5 h-5 flex items-center justify-center"><i className="w-4 h-4 border-[3px] rounded-sm" style={{ borderColor: off ? 'currentColor' : tint(p.color, dark) }} /></span>} label={t.symBtn} aria-label={t.symCol} title={off ? t.pickFirst : t.symCol} data-tool="symcol" disabled={off} {...b} />}>
+          {p && <><p className="px-1.5 pt-1 pb-1.5 text-[11px] text-slate-600">{t.symColQ}</p><Colors t={t} name={t.symCol} value={p.color} dark={dark} onChange={(v) => { setMenu(''); setField(id, 'color', v); }} /></>}
+        </Drop>
+      </Group>}
       <Group label={t.addRel}>
         <span data-who className={`w-[68px] h-10 mr-1 rounded-md flex flex-col items-center justify-center gap-1 leading-none text-center ${off ? 'text-slate-500' : 'bg-indigo-50 text-indigo-700'}`}><b className="text-sm leading-none">{off ? '–' : placeName(lay, id)}</b><span className="text-[10px] font-semibold leading-none">{off ? t.selNone : t.selNow}</span></span>
         {add('parents')}
@@ -1384,11 +1416,12 @@ function App() {
   const flag = (k, set, on) => (v = !on) => { set(v); store('localStorage', k, v ? '1' : '0'); }, goneN = picked && picked !== doc.proband ? removalSet(doc, picked).length : 0;
   const menus = !wide ? NONE : [
     ['file', t.mFile, [['newF', I.file, t.newF, () => setDlg('new')], ['open', I.open, t.open, () => file.current.click(), { hint: 'Ctrl+O' }], ['save', I.disk, t.save, saveFile, { hint: 'Ctrl+S' }], [], ['details', I.edit, t.details, () => setDlg('details')], ['export', I.print, t.export, () => setDlg('export'), { hint: 'Ctrl+P' }]]],
+    ['home', t.mHome, [...FONTS.map((f) => ['font-' + (f || 'plain'), '', <span className="text-sm font-normal" style={{ fontFamily: FACE[f] }}>{t.fonts[f]}</span>, () => setLook(act, 'font', f), { on: doc.look.font === f }]), [], ['look', I.edit, t.look, () => setDlg('look')]]],
     ['edit', t.mEdit, [['undo', I.undo, t.undo, undo, { hint: 'Ctrl+Z', disabled: !h.past.length }], ['redo', I.redo, t.redo, redo, { hint: 'Ctrl+Y', disabled: !h.next.length }], [], ['clear', I.x, t.clear, () => act((d) => { clearPerson(d, picked); }), { disabled: !picked }], ['del', I.trash, goneN > 1 ? t.delMore(goneN) : t.del, () => act((d) => { removePerson(d, picked); return null; }, null, t.removed(goneN)), { disabled: !goneN }]]],
     ['view', t.mView, [['zoomIn', I.plus, t.zoomIn, () => view.current.zoom(1.25)], ['zoomOut', I.minus, t.zoomOut, () => view.current.zoom(0.8)], ['fit', I.fit, t.fit, () => view.current.fitAll()], [], ['names', '', t.showNames, () => setShowNames(!showNames), { on: showNames }], ['rel', '', t.showRel, flag('ped-show-rel', setShowRel, showRel), { on: showRel }], ['short', '', t.shortDx, flag('ped-short', setShort, short), { on: short }]]],
     ['help', t.mHelp, [['guide', I.info, t.guide, () => setDlg('guide')], ['keys', I.edit, t.keysT, () => setDlg('keys'), { hint: '?' }], ['key', I.menu, t.key, () => setDlg('key')], ['example', I.image, t.example, () => setDlg('examples')]]],
   ];
-  const files = [['newF', I.file, () => setDlg('new')], ['open', I.open, () => file.current.click()], ['save', I.save, saveFile], ['details', I.edit, () => setDlg('details')]];
+  const files = [['newF', I.file, () => setDlg('new')], ['open', I.open, () => file.current.click()], ['save', I.save, saveFile], ['details', I.edit, () => setDlg('details')], ['look', I.image, () => setDlg('look')]];
   return (
     <>
       <div className="app flex flex-col bg-slate-100">
@@ -1443,6 +1476,7 @@ function App() {
         {many && pages.length > 1 && pages.map((g, i) => <div key={i} className="tile"><p>{t.pageOf(i + 1, pages.length, g.r, g.c)}</p><Sheet {...paper} t={t} view={g.view} /></div>)}
       </div>
       <Leaving>{dlg === 'new' ? <QuickStart t={t} hasWork={Object.keys(doc.people).length > 1} onClose={() => setDlg(null)} onCreate={(q) => { const d = buildFamily(q); d.meta.date = today(); load(d); setSel(d.proband); setDlg(null); }} onGuide={() => setDlg('guide')} onExample={() => setDlg('examples')} />
+        : dlg === 'look' ? <LookModal t={t} doc={doc} lay={lay} id={picked} act={act} setField={setField} dark={dark} onClose={() => setDlg(null)} />
         : dlg === 'examples' ? <ExamplesModal t={t} onPick={example} onClose={() => setDlg(null)} />
         : dlg === 'keys' ? <KeysModal t={t} on={keys} setOn={(v) => { setKeys(v); store('localStorage', 'ped-keys', v ? '1' : '0'); }} onClose={() => setDlg(null)} />
         : dlg === 'guide' ? <GuideModal t={t} onClose={() => setDlg(null)} onExample={() => setDlg('examples')} />

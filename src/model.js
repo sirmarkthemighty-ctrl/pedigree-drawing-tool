@@ -13,16 +13,18 @@ const TRIANGLE = { sab: 1, top: 1, ect: 1 };
 const MAX_CONDITIONS = 8;
 const DX_CODES = ['dm', 'htn', 'chd', 'stroke', 'lipid', 'thal', 'haem', 'asthma', 'breast', 'ovary', 'bowel', 'endo', 'lynchx'];
 const ART = ['egg', 'sperm', 'gest'];
+// Look of the drawing: '' is the standard font and black. person.color colours one symbol, doc.look.color all text.
+const FONTS = ['', 'arial', 'times', 'sarabun'], COLORS = ['', 'grey', 'red', 'orange', 'green', 'teal', 'blue', 'purple'];
 
 const blankPerson = (id, sex) => ({
   id, sex, name: '', age: '', status: 'alive', aff: {}, gene: '', adopted: '', consultand: false,
   count: 1, twin: '', zyg: '', notes: '', eth: '', place: '', reviewed: false, // * in the 2022 standard: documented evaluation, records reviewed
-  car: {}, birth: '', childless: '', reason: '', smoke: '', drink: '', job: '', carer: false, nudge: 0,
+  car: {}, birth: '', childless: '', reason: '', smoke: '', drink: '', job: '', carer: false, color: '', nudge: 0,
 });
 const cloneDoc = (d) => JSON.parse(JSON.stringify(d));
 const newDoc = (sex = 'F') => ({
   v: 1, proband: 'p1', next: 2, people: { p1: blankPerson('p1', sex) }, unions: {}, conditions: [], ties: [], homes: [], arts: [],
-  meta: { title: '', why: '', informant: '', recorder: '', date: '' },
+  meta: { title: '', why: '', informant: '', recorder: '', date: '' }, look: { font: '', color: '' },
 });
 
 // The add functions change the doc they are given; callers pass a clone.
@@ -288,6 +290,7 @@ function parseDoc(text) {
     p.smoke = pick(s.smoke, ['never', 'ex', 'now'], '');
     p.drink = pick(s.drink, ['no', 'yes', 'harm'], '');
     p.carer = !!s.carer;
+    p.color = pick(s.color, COLORS, '');
     p.nudge = Number.isFinite(s.nudge) ? Math.max(-20000, Math.min(20000, Math.round(s.nudge))) : 0;
     p.consultand = !!s.consultand;
     p.reviewed = !!s.reviewed;
@@ -335,6 +338,7 @@ function parseDoc(text) {
   };
   Object.keys(d.people).forEach(walk);
   Object.keys(d.meta).forEach((k) => { d.meta[k] = str(r.meta && r.meta[k]); });
+  d.look = { font: pick(r.look && r.look.font, FONTS, ''), color: pick(r.look && r.look.color, COLORS, '') };
   d.next = max + 1;
   // people with no link to the proband cannot be drawn
   const lost = removalSet(d, null);
@@ -785,8 +789,10 @@ const boxesMeet = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < 
 function traceField({ f, nx, ny, X0, Y0 }) {
   const at = (c) => [X0 + (c % nx) * CELL, Y0 + Math.floor(c / nx) * CELL];
   const next = new Map(), pt = new Map();
+  // the rim counts as outside: a moving outline can reach past the grid, and must still close
+  const v = (k) => { const x = k % nx, y = Math.floor(k / nx); return x === 0 || y === 0 || x === nx - 1 || y === ny - 1 ? Math.max(f[k], 1e-6) : f[k]; };
   for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
-    const c = [j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i], s = c.map((k) => f[k] < 0);
+    const c = [j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i], s = c.map((k) => v(k) < 0);
     if (s[0] === s[1] && s[1] === s[2] && s[2] === s[3]) continue;
     // edges are named by their upper-left grid point: even = horizontal, odd = vertical
     const edge = [c[0] * 2, c[1] * 2 + 1, c[3] * 2, c[0] * 2 + 1];
@@ -795,7 +801,7 @@ function traceField({ f, nx, ny, X0, Y0 }) {
       let e = (k + 3) % 4;
       while (s[e]) e = (e + 3) % 4;          // where this inside run began
       next.set(edge[k], edge[e]);
-      const a = c[k], b = c[(k + 1) % 4], t = f[a] / (f[a] - f[b]), A = at(a), B = at(b);
+      const a = c[k], b = c[(k + 1) % 4], t = v(a) / (v(a) - v(b)), A = at(a), B = at(b);
       pt.set(edge[k], [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t]);
     }
   }

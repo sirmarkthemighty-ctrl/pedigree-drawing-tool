@@ -1,6 +1,6 @@
-# Pedigree Drawing Tool
+# Genogram Maker
 
-A pedigree (family tree) drawing tool for clinicians. One offline file, English and Thai, for phone and computer.
+A genogram and pedigree (family tree) drawing tool for clinicians. One offline file, English and Thai, for phone and computer.
 Nothing is uploaded: the drawing stays in the browser tab until you save a file.
 
 It is a drawing aid for healthcare professionals. Check the pedigree against the history before using it.
