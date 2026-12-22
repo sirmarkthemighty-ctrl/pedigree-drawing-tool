@@ -33,7 +33,7 @@ const newDoc = (sex = 'F') => ({
 const mkPerson = (d, sex) => { const id = 'p' + d.next++; d.people[id] = blankPerson(id, sex); return id; };
 const mkUnion = (d, a, b, children = []) => {
   const id = 'u' + d.next++;
-  d.unions[id] = { id, a, b, children, status: '', consang: 'auto', degree: '', childless: '', reason: '', year: '', endYear: '' };
+  d.unions[id] = { id, a, b, children, status: '', consang: 'auto', degree: '', childless: '', reason: '', year: '', endYear: '', ordered: false };
   return d.unions[id];
 };
 const parentsOf = (d, id) => Object.values(d.unions).find((u) => u.children.includes(id)) || null;
@@ -157,6 +157,22 @@ function moveSibling(d, id, dir) {
   const bi = blocks.findIndex((b) => b.includes(id)), b = blocks[bi], i = b.indexOf(id);
   if (b[i + dir]) swap(b, i, i + dir); else swap(blocks, bi, bi + dir);
   u.children = blocks.flat();
+  u.ordered = true;
+}
+// Age in years of someone living, when it is one clear number. Ages at death say nothing about who was born first.
+const yearsOf = (p) => { const r = p.status === 'alive' ? range(p.age) : null; return r && r[0] === r[1] ? r[0] : null; };
+// Is it known who of two siblings is the elder: by their ages, or because the order was set by hand?
+const orderKnown = (d, u, a, b) => { const m = yearsOf(d.people[a]), n = yearsOf(d.people[b]); return !!u.ordered || (m !== null && n !== null && m !== n); };
+// Siblings with a known age change places so that the eldest comes first; the others stay where they are. Twins move together.
+function orderByAge(d, u) {
+  const blocks = [];
+  u.children.forEach((c) => { const t = d.people[c].twin, last = blocks[blocks.length - 1]; if (t && last && d.people[last[0]].twin === t) last.push(c); else blocks.push([c]); });
+  const age = (b) => { const v = b.map((c) => yearsOf(d.people[c])).filter((x) => x !== null); return v.length ? v[0] : null; };
+  const known = blocks.filter((b) => age(b) !== null), sorted = known.slice().sort((a, b) => age(b) - age(a));
+  if (known.every((b, i) => b === sorted[i])) return false;
+  let i = 0;
+  u.children = blocks.map((b) => (age(b) === null ? b : sorted[i++])).flat();
+  return true;
 }
 
 // Everyone who would go if this person were deleted: the person, plus those left with no link to the proband.
@@ -316,7 +332,7 @@ function parseDoc(text) {
     const s = r.unions[id], has = (x) => Object.prototype.hasOwnProperty.call(d.people, x);
     if (!has(s.a) || !has(s.b) || s.a === s.b || !Array.isArray(s.children) || !s.children.every(has)) throw new Error('broken link');
     s.children.forEach((c) => { if (childSeen.has(c)) throw new Error('two sets of parents'); childSeen.add(c); });
-    d.unions[id] = { id, a: s.a, b: s.b, children: s.children.slice(), status: pick(s.status, UNION_STATUS, s.sep ? 'sep' : ''), consang: pick(s.consang, ['auto', 'yes', 'no'], 'auto'), degree: str(s.degree), childless: pick(s.childless, ['choice', 'infertile'], ''), reason: str(s.reason), year: str(s.year), endYear: str(s.endYear) };
+    d.unions[id] = { id, a: s.a, b: s.b, children: s.children.slice(), status: pick(s.status, UNION_STATUS, s.sep ? 'sep' : ''), consang: pick(s.consang, ['auto', 'yes', 'no'], 'auto'), degree: str(s.degree), childless: pick(s.childless, ['choice', 'infertile'], ''), reason: str(s.reason), year: str(s.year), endYear: str(s.endYear), ordered: s.ordered === true };
   });
   const known = (x) => Object.prototype.hasOwnProperty.call(d.people, x);
   const extraId = (x, k) => { const m = new RegExp(`^${k}(\\d+)$`).exec(str(x)); if (!m) throw new Error('bad id'); max = Math.max(max, +m[1]); return x; };
@@ -480,11 +496,20 @@ function generations(d) {
 // Left-to-right order in each generation: walk down from the oldest couple, keep couples together,
 // put a sibling whose partner has a drawn family at that end, then draw the partner's family beside it.
 function ordering(d, gen) {
-  const rows = [], placed = new Set(), done = new Set(), queue = [];
+  const rows = [], placed = new Set(), done = new Set(), queue = [], later = new Set();
   const push = (id) => { (rows[gen[id]] = rows[gen[id]] || []).push(id); };
+  // To stand beside a partner who has a drawn family, someone moves to the end of their siblings, and the partner to the start of theirs.
+  // Where the birth order is known, nobody moves past a brother or sister for that.
+  const stuck = (x, dir) => {
+    const u = parentsOf(d, x), i = u ? u.children.indexOf(x) : 0, tw = d.people[x].twin;
+    const set = !u ? [] : tw ? u.children.filter((s) => d.people[s].twin === tw) : [x]; // twins move together
+    return !!u && u.children.some((s, k) => (k - i) * dir > 0 && !set.includes(s) && set.some((m) => orderKnown(d, u, m, s)));
+  };
+  const beside = (l, r) => !stuck(l, 1) && !stuck(r, -1);
   const climb = (u) => {
     for (;;) {
-      const first = d.people[u.a].sex === 'F' && d.people[u.b].sex !== 'F' ? [u.b, u.a] : [u.a, u.b];
+      let first = d.people[u.a].sex === 'F' && d.people[u.b].sex !== 'F' ? [u.b, u.a] : [u.a, u.b];
+      if (!beside(...first) && beside(first[1], first[0])) first = [first[1], first[0]];
       const up = first.map((x) => parentsOf(d, x)).find((x) => x && !done.has(x.id));
       if (!up) return u;
       u = up;
@@ -500,8 +525,9 @@ function ordering(d, gen) {
       // partners with their own drawn parents go last, on the right
       us.sort((m, n) => !!parentsOf(d, partnerIn(m, x)) - !!parentsOf(d, partnerIn(n, x)));
       us.forEach((u, i) => {
-        const q = partnerIn(u, x);
+        const q = partnerIn(u, x), pq = parentsOf(d, q);
         if (placed.has(q)) return;
+        if (pq && (gen[q] === gen[x] ? !beside(x, q) : stuck(q, 1) || stuck(q, -1))) { later.add(u.id); if (!done.has(pq.id)) queue.push(pq); return; } // stays among their own siblings, and the children follow then
         placed.add(q);
         let left = side < 0;
         if (side === 0) left = us.length > 1 ? i === 0 : !parentsOf(d, q) && d.people[q].sex === 'M' && d.people[x].sex !== 'M';
@@ -511,19 +537,21 @@ function ordering(d, gen) {
       });
     };
     grow(p, 0);
-    row.forEach((x) => { unionsOf(d, x).forEach((u) => { const ln = lineOf(d, u); if (!used.includes(u) && !(ln && ln.up === x)) used.push(u); }); });
+    row.forEach((x) => { unionsOf(d, x).forEach((u) => { const ln = lineOf(d, u); if (!used.includes(u) && !(ln && ln.up === x) && !(later.has(u.id) && !placed.has(partnerIn(u, x)))) used.push(u); }); });
     row.forEach((x) => { push(x); const pu = parentsOf(d, x); if (pu && !done.has(pu.id)) queue.push(pu); });
     used.sort((m, n) => (row.indexOf(m.a) + row.indexOf(m.b)) - (row.indexOf(n.a) + row.indexOf(n.b)));
     // donors stand beside the couple
-    used.forEach((u) => u.children.forEach((c) => d.arts.forEach((m) => { if (m.child === c && !placed.has(m.person)) cluster(m.person); })));
+    used.forEach((u) => u.children.forEach((c) => d.arts.forEach((m) => { if (m.child !== c || placed.has(m.person)) return; const pu = parentsOf(d, m.person); if (pu && (stuck(m.person, 1) || stuck(m.person, -1))) { if (!done.has(pu.id)) queue.push(pu); } else cluster(m.person); })));
     used.forEach(kids);
   };
   const kids = (u) => {
     if (done.has(u.id)) return;
     done.add(u.id);
-    const anchor = (c) => unionsOf(d, c).some((x) => !apart(x) && parentsOf(d, partnerIn(x, c)));
-    const list = u.children.slice();
-    const plain = list.filter((c) => !anchor(c)), anch = list.filter(anchor);
+    const anchor = (c) => unionsOf(d, c).some((x) => { const q = partnerIn(x, c); return !apart(x) && parentsOf(d, q) && (gen[q] !== gen[c] ? !stuck(c, 1) : beside(c, q)); });
+    // someone already standing at the start, beside a partner, has their twin next to them
+    const here = new Set(u.children.filter((c) => placed.has(c)).map((c) => d.people[c].twin).filter(Boolean)), pair = (c) => here.has(d.people[c].twin);
+    const list = [...u.children.filter(pair), ...u.children.filter((c) => !pair(c))];
+    const plain = list.filter((c) => !anchor(c)), anch = list.filter((c) => anchor(c) && !placed.has(c));
     // a twin moves together with an anchored co-twin
     const tw = new Set(anch.map((c) => d.people[c].twin).filter(Boolean));
     const stay = plain.filter((c) => !tw.has(d.people[c].twin)), go = [];
@@ -616,7 +644,7 @@ function positions(d, rows) {
 // The automatic positions only depend on who is related to whom, so they are kept while details are edited
 let kept = { key: '' };
 function autoPlaces(d) {
-  const key = JSON.stringify([d.proband, Object.values(d.people).map((p) => [p.id, p.sex, p.twin]), Object.values(d.unions).map((u) => [u.id, u.a, u.b, u.children]), d.arts]);
+  const key = JSON.stringify([d.proband, Object.values(d.people).map((p) => [p.id, p.sex, p.twin, yearsOf(p)]), Object.values(d.unions).map((u) => [u.id, u.a, u.b, u.children, u.ordered]), d.arts]);
   if (kept.key !== key) { const gen = generations(d), rows = ordering(d, gen).map((r) => r || []); kept = { key, gen, rows, x: positions(d, rows) }; }
   return kept;
 }
@@ -719,10 +747,11 @@ function layout(d, labels, grab) {
   beside.forEach((u) => { if (barKids(d, u).length) (drops[gen[u.a]] = drops[gen[u.a]] || []).push((x[u.a] + x[u.b]) / 2); });
   us.filter((u) => lifted[u.id]).forEach((u) => {
     const g = gen[u.a], row = rows[g], at = drops[g] = drops[g] || [], i0 = Math.min(col[u.a], col[u.b]), i1 = Math.max(col[u.a], col[u.b]);
+    const ks = barKids(d, u).map((c) => x[c]), aim = ks.length ? (Math.min(...ks) + Math.max(...ks)) / 2 : 0;
     let best = null;
     for (let i = i0; i < i1; i++) {
       const p = row[i], q = row[i + 1], m = (x[p] + x[q]) / 2, cost = (at.some((v) => Math.abs(v - m) < 16) ? 2 : 0) + (beside.some((w) => (w.a === p && w.b === q) || (w.a === q && w.b === p)) ? 1 : 0);
-      if (!best || cost < best.cost) best = { cost, m };
+      if (!best || cost < best.cost || (cost === best.cost && Math.abs(m - aim) < Math.abs(best.m - aim))) best = { cost, m };
     }
     let m = best.m;
     while (at.some((v) => Math.abs(v - m) < 8)) m += 10;
@@ -1116,7 +1145,8 @@ function buildExample() {
   u.children.filter((x) => x !== 'p1').forEach((x, i) => { P[x].age = ['41', '34'][i]; });
   un.children.forEach((x, i) => { P[x].age = ['10', '7'][i]; });
   un.year = '2014';
-  setTie(d, 'p1', u.children[2], 'close'); setTie(d, f, m, 'conflict');
+  const sis = u.children[2]; orderByAge(d, u);
+  setTie(d, 'p1', sis, 'close'); setTie(d, f, m, 'conflict');
   saveHome(d, null, '', ['p1', h, ...un.children]);
   return d;
 }
@@ -1184,6 +1214,7 @@ function buildRudeus() {
   mkUnion(d, rudeus, eris, [ars, who('F', 'Christina')]);
   mkUnion(d, norn, who('M', 'Ruijerd'), [who('F', 'Luicelia')]);
   mkUnion(d, aisha, ars, [who('M', 'Leroy')]); // his father's half-sister, and related through his mother too
+  Object.values(d.unions).forEach((u) => { if (u.a === paul || u.a === rudeus) u.ordered = true; });
   return d;
 }
 const EXAMPLES = { family: buildExample, victoria: buildVictoria, oedipus: buildOedipus, thrones: buildThrones, rudeus: buildRudeus };
