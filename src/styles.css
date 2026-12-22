@@ -35,7 +35,7 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 [data-leaving] > [role="dialog"], [data-leaving] > .toast { animation: unfade .2s ease both; }
 [data-leaving] > [role="dialog"] > div { animation: sink .2s ease both; }
 [data-leaving] > .side { position: absolute; z-index: 10; left: 0; right: 0; bottom: 0; animation: side-out .22s ease-in both; }
-@media (min-width: 1024px) {
+@media (min-width: 600px) and (min-height: 480px) {
   .side { animation-name: side-in-lg; }
   [data-leaving] > .side { left: auto; top: 0; animation-name: side-out-lg; }
 }
