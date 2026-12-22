@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Bedside UI base (see bronchodilator-src/BEDSIDE-UI.md) */
+/* Bedside UI base (see BEDSIDE-UI.md in the Adult Bronchodilator Device Guide repository) */
 html, body { margin: 0; height: 100%; background: #f1f5f9; }
 html.dark, html.dark body { background: #0b1220; color-scheme: dark; }
 #root { height: 100%; }

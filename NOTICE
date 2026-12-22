@@ -1,0 +1,21 @@
+Pedigree Drawing Tool
+Copyright (c) 2026 Warodom Phaenthong, M.D.
+
+This work (the app, its source code, drawings and text) is licensed under the
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+The full licence text is in the LICENSE file and at
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+In short: you may share and adapt this work for non-commercial purposes, provided you credit the
+author, link to the licence, say what you changed, and release your version under the same licence.
+
+No warranty. This is a drawing aid for healthcare professionals. Check the pedigree against the
+history; it does not replace guidelines or clinical judgement.
+
+Third-party software included in the built file (index.html), each under the MIT License
+and copyright of its authors:
+- React and React DOM 18.3.1, Copyright (c) Meta Platforms, Inc. and affiliates
+- Styles generated with Tailwind CSS 3.4.17, Copyright (c) Tailwind Labs, Inc.
+
+Fonts (IBM Plex Sans, IBM Plex Sans Thai) are loaded from Google Fonts under the SIL Open Font License.
+
