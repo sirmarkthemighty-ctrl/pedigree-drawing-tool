@@ -75,10 +75,13 @@ function addTwin(d, id) {
   d.people[s].zyg = p.zyg;
   return s;
 }
+const isParent = (d, a, b) => { const u = parentsOf(d, b); return !!u && (u.a === a || u.b === a) || d.arts.some((m) => m.child === b && m.person === a); };
+// A parent and their own child can be linked; a grandparent and grandchild cannot, as the drawing has no place for it
+const mayPair = (d, a, b) => a !== b && !unionsOf(d, a).some((u) => partnerIn(u, a) === b) && (isParent(d, a, b) || isParent(d, b, a) || !(above(d, a).has(b) || above(d, b).has(a)));
+// A couple of a parent and their own child: { up, low }, or null
+const lineOf = (d, u) => (isParent(d, u.a, u.b) ? { up: u.a, low: u.b } : isParent(d, u.b, u.a) ? { up: u.b, low: u.a } : null);
 function linkPartners(d, a, b) {
-  if (a === b || unionsOf(d, a).some((u) => partnerIn(u, a) === b)) return false;
-  // a person cannot partner with their own ancestor or descendant here: the drawing has no place for it
-  if (ancestors(d, a).has(b) || ancestors(d, b).has(a)) return false;
+  if (!mayPair(d, a, b)) return false;
   mkUnion(d, a, b);
   return true;
 }
@@ -427,7 +430,7 @@ function generations(d) {
     const x = todo.shift();
     const put = (y, g) => { if (gen[y] === undefined) { gen[y] = g; todo.push(y); } };
     us.forEach((u) => {
-      if (u.a === x || u.b === x) { put(partnerIn(u, x), gen[x]); u.children.forEach((c) => put(c, gen[x] + 1)); }
+      if (u.a === x || u.b === x) { if (!lineOf(d, u)) put(partnerIn(u, x), gen[x]); u.children.forEach((c) => put(c, gen[x] + 1)); }
       if (u.children.includes(x)) { put(u.a, gen[x] - 1); put(u.b, gen[x] - 1); u.children.forEach((c) => put(c, gen[x])); }
     });
     d.arts.forEach((m) => { if (m.child === x) put(m.person, gen[x] - 1); if (m.person === x) put(m.child, gen[x] + 1); });
@@ -464,11 +467,13 @@ function ordering(d, gen) {
       u = up;
     }
   };
+  const apart = (u) => !!lineOf(d, u) || (!!parentsOf(d, u.a) && parentsOf(d, u.a) === parentsOf(d, u.b));
   const cluster = (p) => {
     const row = [p], used = [];
     placed.add(p);
     const grow = (x, side) => {
-      const us = unionsOf(d, x).filter((u) => !placed.has(partnerIn(u, x)));
+      // siblings keep their birth order, and a parent and child their own rows, also when they are partners
+      const us = unionsOf(d, x).filter((u) => !placed.has(partnerIn(u, x)) && !apart(u));
       // partners with their own drawn parents go last, on the right
       us.sort((m, n) => !!parentsOf(d, partnerIn(m, x)) - !!parentsOf(d, partnerIn(n, x)));
       us.forEach((u, i) => {
@@ -483,7 +488,7 @@ function ordering(d, gen) {
       });
     };
     grow(p, 0);
-    row.forEach((x) => { unionsOf(d, x).forEach((u) => { if (!used.includes(u)) used.push(u); }); });
+    row.forEach((x) => { unionsOf(d, x).forEach((u) => { const ln = lineOf(d, u); if (!used.includes(u) && !(ln && ln.up === x)) used.push(u); }); });
     row.forEach((x) => { push(x); const pu = parentsOf(d, x); if (pu && !done.has(pu.id)) queue.push(pu); });
     used.sort((m, n) => (row.indexOf(m.a) + row.indexOf(m.b)) - (row.indexOf(n.a) + row.indexOf(n.b)));
     // donors stand beside the couple
@@ -493,7 +498,7 @@ function ordering(d, gen) {
   const kids = (u) => {
     if (done.has(u.id)) return;
     done.add(u.id);
-    const anchor = (c) => unionsOf(d, c).some((x) => parentsOf(d, partnerIn(x, c)));
+    const anchor = (c) => unionsOf(d, c).some((x) => !apart(x) && parentsOf(d, partnerIn(x, c)));
     const list = u.children.slice();
     const plain = list.filter((c) => !anchor(c)), anch = list.filter(anchor);
     // a twin moves together with an anchored co-twin
@@ -518,15 +523,35 @@ function ordering(d, gen) {
   return rows;
 }
 
+// The line between a parent and child who are partners leaves the parent on side s, and reaches the child on side sd,
+// where a place is kept free beside them. Sides without a partner are taken first.
+const LINE_X = 90, LINE_DROP = 55;
+function lineSides(d, rows) {
+  const out = {}, col = {}, taken = {};
+  rows.forEach((r, g) => r.forEach((p, i) => { col[p] = [g, i]; taken[p] = {}; }));
+  const list = Object.values(d.unions).map((u) => [u, lineOf(d, u)]);
+  list.forEach(([u, ln]) => { if (!ln && col[u.a] && col[u.b] && col[u.a][0] === col[u.b][0]) { const k = col[u.a][1] < col[u.b][1] ? 1 : -1; taken[u.a][k] = taken[u.b][-k] = true; } });
+  list.forEach(([u, ln]) => {
+    if (!ln) return;
+    const s = taken[ln.up][-1] && !taken[ln.up][1] ? 1 : -1, sd = taken[ln.low][s] && !taken[ln.low][-s] ? -s : s;
+    out[u.id] = { ...ln, s, sd };
+    taken[ln.up][s] = taken[ln.low][sd] = true;
+  });
+  return out;
+}
+// extra room between two neighbours for such a line
+const lineGap = (sides) => (p, q) => (Object.values(sides).some((n) => (n.low === p && n.sd > 0) || (n.low === q && n.sd < 0)) ? GX * 0.5 : 0);
+
 // Horizontal positions: families pull towards being centred; order and minimum spacing are never broken.
 function positions(d, rows) {
   const x = {}, us = Object.values(d.unions);
   const par = {}; us.forEach((u) => u.children.forEach((c) => { par[c] = u; }));
   const mates = {}; us.forEach((u) => { (mates[u.a] = mates[u.a] || []).push(u); (mates[u.b] = mates[u.b] || []).push(u); });
   const near = (p, q) => (par[p] && par[p] === par[q]) || (mates[p] || []).some((u) => partnerIn(u, p) === q);
-  const offs = rows.map((r) => { let o = 0; return r.map((p, i) => { if (i) o += near(r[i - 1], p) ? GX : GX * 1.35; return o; }); });
+  const side = lineSides(d, rows), wide = lineGap(side);
+  const offs = rows.map((r) => { let o = 0; return r.map((p, i) => { if (i) o += (near(r[i - 1], p) ? GX : GX * 1.35) + wide(r[i - 1], p); return o; }); });
   rows.forEach((r, g) => r.forEach((p, i) => { x[p] = offs[g][i]; }));
-  const mid = (u) => (x[u.a] + x[u.b]) / 2;
+  const mid = (u) => (side[u.id] ? x[side[u.id].low] + side[u.id].sd * LINE_DROP : (x[u.a] + x[u.b]) / 2);
   const centre = (u) => { const v = u.children.map((c) => x[c]); return (Math.min(...v) + Math.max(...v)) / 2; };
   const sweep = (g, wUp, wDown) => {
     const r = rows[g];
@@ -535,6 +560,7 @@ function positions(d, rows) {
       const pull = (dx, k) => { s += dx * k; w += k; };
       if (par[p]) pull(mid(par[p]) - centre(par[p]), wUp);
       (mates[p] || []).forEach((u) => {
+        if (side[u.id]) { if (side[u.id].low === p && u.children.length) pull(centre(u) - mid(u), wDown); return; }
         const q = partnerIn(u, p), gap = x[q] - x[p];
         if (u.children.length) pull(centre(u) - mid(u), wDown);
         pull((gap - Math.sign(gap || 1) * GX) / 2, 2);
@@ -571,16 +597,17 @@ function autoPlaces(d) {
 function withNudges(d, rows, x) {
   if (!Object.values(d.people).some((p) => p.nudge)) return { rows, x: { ...x } };
   const out = {};
-  const moved = rows.map((r) => {
+  const moved = rows.map((r, g) => {
     if (!r.some((p) => d.people[p].nudge)) { r.forEach((p) => { out[p] = x[p]; }); return r; }
     const want = (p) => x[p] + (d.people[p].nudge || 0), row = r.slice().sort((a, b) => want(a) - want(b) || r.indexOf(a) - r.indexOf(b)), bl = [];
+    const wide = lineGap(lineSides(d, rows.map((q, k) => (k === g ? row : q)))), off = []; row.forEach((p, i) => off.push(i ? off[i - 1] + GX + wide(row[i - 1], p) : 0));
     row.forEach((p, i) => {
       const w = d.people[p].nudge ? 1000 : 1;
-      bl.push({ s: (want(p) - i * GX) * w, w, n: 1 });
+      bl.push({ s: (want(p) - off[i]) * w, w, n: 1 });
       while (bl.length > 1 && bl[bl.length - 2].s / bl[bl.length - 2].w > bl[bl.length - 1].s / bl[bl.length - 1].w) { const b = bl.pop(), a = bl[bl.length - 1]; a.s += b.s; a.w += b.w; a.n += b.n; }
     });
     let i = 0;
-    bl.forEach((b) => { const at = Math.round(b.s / b.w); for (let k = 0; k < b.n; k++, i++) out[row[i]] = at + i * GX; });
+    bl.forEach((b) => { const at = Math.round(b.s / b.w); for (let k = 0; k < b.n; k++, i++) out[row[i]] = at + off[i]; });
     return row;
   });
   return { rows: moved, x: out };
@@ -592,6 +619,11 @@ function buildCouples(d, pos, geo) {
     const [l, r] = pos[u.a].x <= pos[u.b].x ? [pos[u.a], pos[u.b]] : [pos[u.b], pos[u.a]], g = geo[u.id];
     const liftY = g.lift == null ? null : l.y - g.lift, dx = (l.x + r.x) / 2 + g.dx;
     const c = { id: u.id, u, l, r, liftY, dx, from: liftY != null ? liftY : (l.y + r.y) / 2, consang: isConsang(d, u), kin: kinship(d, u.a, u.b), kids: null, o: Math.min(...[l, r].map((q) => (q.o === undefined ? 1 : q.o))) };
+    if (g.line) {
+      const { up, low, s, sd, out, run } = g.line, a = pos[up], b = pos[low], e = SYM / 2 - 1, y1 = b.y + run, x1 = b.x + sd * LINE_X;
+      c.pts = [[a.x + s * e, a.y], [a.x + s * out, a.y], [a.x + s * out, y1], [x1, y1], [x1, b.y], [b.x + sd * e, b.y]].filter((q, i, l) => !i || Math.hypot(q[0] - l[i - 1][0], q[1] - l[i - 1][1]) > 0.5);
+      c.dx = b.x + sd * LINE_DROP; c.from = b.y; c.bend = x1;
+    }
     const kids = barKids(d, u);
     if (kids.length) {
       const groups = [];
@@ -600,7 +632,7 @@ function buildCouples(d, pos, geo) {
         if (z) z.ids.push(k); else groups.push({ twin: t, ids: [k], zyg: d.people[k].zyg });
       });
       groups.forEach((q) => { q.x = q.ids.reduce((s, k) => s + pos[k].x, 0) / q.ids.length; });
-      const ends = [dx, ...groups.map((q) => q.x)];
+      const ends = [c.dx, ...groups.map((q) => q.x)];
       c.kids = { barY: pos[kids[0]].y + g.bar, groups, lo: Math.min(...ends), hi: Math.max(...ends) };
     }
     return c;
@@ -641,7 +673,9 @@ function layout(d, labels, grab) {
       liftLane[u.id] = laneFor(liftRows[g] = liftRows[g] || [], Math.min(x[u.a], x[u.b]), Math.max(x[u.a], x[u.b]));
     }
   });
+  const side = lineSides(d, rows);
   const dropX = (u) => {
+    if (side[u.id]) return x[side[u.id].low] + side[u.id].sd * LINE_DROP;
     const l = x[u.a] < x[u.b] ? u.a : u.b;
     return Math.round(lifted[u.id] ? x[l] + GX / 2 : (x[u.a] + x[u.b]) / 2);
   };
@@ -659,13 +693,17 @@ function layout(d, labels, grab) {
 
   const arts = artList(d), artRows = {}, artLane = {};
   arts.forEach((m) => { const g = gen[m.child]; artLane[m.id] = (artRows[g] = (artRows[g] || 0) + 1) - 1; });
+  // parent and child as partners: each line has its own height above the child's row
+  const lineRows = {}, lineLane = {}, leaves = {};
+  Object.keys(side).forEach((k) => { const n = side[k], g = gen[n.low]; lineLane[k] = (lineRows[g] = (lineRows[g] || 0) + 1) - 1; const at = n.up + n.s; n.out = 50 - 8 * (leaves[at] = (leaves[at] || 0) + 1) + 8; });
+  const lineRoom = (g) => (lineRows[g] ? 6 + lineRows[g] * 10 : 0);
   const artRoom = (g) => (artRows[g] ? 8 + artRows[g] * 8 : 0);
 
   const y = [];
   rows.forEach((r, g) => {
     if (!g) { y[0] = lanes(liftRows, 0) * 10; return; }
     const text = Math.max(0, ...rows[g - 1].map((p) => (labels[p] || []).length));
-    y[g] = y[g - 1] + SYM + 24 + text * LINE_H + 40 + Math.max(0, lanes(barRows, g) - 1) * 10 + lanes(liftRows, g) * 10 + artRoom(g);
+    y[g] = y[g - 1] + SYM + 24 + text * LINE_H + 40 + Math.max(0, lanes(barRows, g) - 1) * 10 + lanes(liftRows, g) * 10 + artRoom(g) + lineRoom(g);
   });
   const topOf = (g) => y[g] - SYM / 2 - 28 - lanes(liftRows, g) * 10;
 
@@ -679,7 +717,9 @@ function layout(d, labels, grab) {
   const geo = {};
   us.forEach((u) => {
     const [l, r] = x[u.a] <= x[u.b] ? [pos[u.a], pos[u.b]] : [pos[u.b], pos[u.a]];
+    const n = side[u.id], ng = n && gen[n.low];
     geo[u.id] = {
+      line: n ? { ...n, run: topOf(ng) - Math.max(0, lanes(barRows, ng) - 1) * 10 - artRoom(ng) - 10 - lineLane[u.id] * 10 - y[ng] } : null,
       dx: dropX(u) - (l.x + r.x) / 2,
       lift: lifted[u.id] ? SYM / 2 + 12 + liftLane[u.id] * 10 : null,
       bar: bars[u.id] ? topOf(bars[u.id].g) - bars[u.id].lane * 10 - pos[barKids(d, u)[0]].y : null,
@@ -693,7 +733,7 @@ function layout(d, labels, grab) {
   const ties = tieRoutes(d, pos, labels);
   const box = { x: minX - GX / 2 - 34, y: y[0] - SYM / 2 - 34 - lanes(liftRows, 0) * 10, w: maxX - minX + GX + 40, h: y[y.length - 1] - y[0] + SYM + 52 + 14 + lastText * LINE_H + lanes(liftRows, 0) * 10 };
   // make room for outlines and curves that reach past the symbols
-  const far = [...homes.flatMap((m) => m.loops.flat().map(([a, b]) => [a, b - 14])), ...ties.flatMap((m) => m.pts)];
+  const far = [...couples.flatMap((c) => (c.pts || []).map(([a, b]) => [a, b - 14])), ...homes.flatMap((m) => m.loops.flat().map(([a, b]) => [a, b - 14])), ...ties.flatMap((m) => m.pts)];
   far.forEach(([a, b]) => {
     const l = a - 8, t = b - 8;
     if (l < box.x + 34) { box.w += box.x + 34 - l; box.x = l - 34; } // keeps the generation numbers clear
@@ -923,7 +963,7 @@ function mixLayout(d, a, b, p) {
   const geo = {};
   Object.keys(b.geo).forEach((id) => {
     const t = b.geo[id], s = a.geo[id] || t;
-    geo[id] = {}; ['dx', 'lift', 'bar', 'run'].forEach((k) => { geo[id][k] = t[k] == null || s[k] == null ? t[k] : lerp(s[k], t[k], q); });
+    geo[id] = { line: t.line }; ['dx', 'lift', 'bar', 'run'].forEach((k) => { geo[id][k] = t[k] == null || s[k] == null ? t[k] : lerp(s[k], t[k], q); });
   });
   const ties = b.ties.map((t) => {
     const s = a.ties.find((x) => x.id === t.id || (x.a === t.a && x.b === t.b) || (x.a === t.b && x.b === t.a)), n = t.pts.length;
