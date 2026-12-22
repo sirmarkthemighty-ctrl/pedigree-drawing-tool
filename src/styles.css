@@ -52,6 +52,9 @@ html.theme-fade * { transition: background-color .3s ease, color .3s ease, borde
 .canvas .person { cursor: pointer; outline: none; }
 .canvas .person.sel { cursor: ew-resize; }
 .canvas.linking .person { cursor: crosshair; }
+/* Text that can be changed where it stands */
+.canvas:not(.linking) [data-text] { cursor: text; }
+.canvas:not(.linking) [data-text]:hover { text-decoration: underline; }
 .canvas .line { cursor: pointer; outline: none; }
 .canvas .line .glow { opacity: 0; transition: opacity .2s ease; pointer-events: none; }
 .canvas .line:hover .glow { opacity: .18; }
