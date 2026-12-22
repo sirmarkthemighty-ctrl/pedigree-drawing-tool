@@ -225,6 +225,10 @@ window.__pedigreeTests = async () => {
     { const g = buildThrones(), by = (n) => Object.keys(g.people).find((x) => g.people[x].name === n), dj = unionsOf(g, by('Jon Snow'))[0];
       ok('Daenerys and Jon: valid, aunt and nephew, F = 1/4', !throws(() => parseDoc(JSON.stringify(g))) && !check(g) && kinName(g, dj, TEXT.en) === 'aunt and nephew' && kinCoef(g, dj.a, dj.b) === 1 / 4, [check(g), kinCoef(g, dj.a, dj.b), kinName(g, dj, TEXT.en)].join());
       ok('her parents: siblings whose parents were siblings, F = 3/8', kinCoef(g, by('Aerys II'), by('Rhaella')) === 3 / 8); }
+    { const g = buildVictoria(), Q = g.people, c = g.conditions[0].id, sick = Object.values(Q).filter((p) => c in p.aff), mum = (p) => { const u = parentsOf(g, p.id); return u && Q[fatherMother(g, u)[1]]; };
+      ok('Queen Victoria: valid, 9 affected men', !throws(() => parseDoc(JSON.stringify(g))) && !check(g) && sick.length === 9 && sick.every((p) => p.sex === 'M'), [check(g), sick.length].join());
+      ok('Queen Victoria: X-linked, every affected man has a carrier mother', sick.every((p) => mum(p) && c in mum(p).car));
+      ok('Queen Victoria: each carrier has an affected father or a carrier mother', Object.values(Q).filter((p) => c in p.car && p.name !== 'Queen Victoria').every((p) => { const u = parentsOf(g, p.id), [f, m] = fatherMother(g, u); return c in Q[f].aff || c in Q[m].car; })); }
     ok('example family opens and is valid', !throws(() => parseDoc(JSON.stringify(buildExample()))) && !check(buildExample()));
   }
 
