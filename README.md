@@ -9,6 +9,7 @@ It is a drawing aid for healthcare professionals. Check the pedigree against the
 - Symbols follow the NSGC standard ([Bennett 2022](https://doi.org/10.1002/jgc4.1621), [corrected 2025](https://doi.org/10.1002/jgc4.2020)).
 - Relationship lines and households are genogram marks.
 - The family-history criteria (FHS-7, Amsterdam II, AHA/ACC 2018 early heart disease) and their sources are in `src/model.js`.
+- Family templates, copying a symbol style, showing part of a family and the inheritance pattern check are in `src/tools.js`. The pattern check uses textbook one-gene rules and is a teaching aid.
 - Thalassaemia couple risk, the family life cycle, the family APGAR and the ecomap, with their sources, are in `src/family.js`. The questionnaire wording of the family APGAR is not included.
 
 ## Files

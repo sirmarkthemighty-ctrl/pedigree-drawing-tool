@@ -102,6 +102,25 @@ window.__pedigreeTests = async () => {
     for (let n = 1; n <= MAX_ECO; n++) { e.eco.push({ id: 'e' + (100 + n), kind: 'work', name: '', link: 'plain', flow: '', who: '' }); const m = ecoLayout(e, lay(e)); m.nodes.forEach((a, i) => { if (Math.hypot(a.x, a.y) < m.R + m.r + 20) wrong += `${n} near the middle; `; m.nodes.slice(0, i).forEach((b) => { if (Math.hypot(a.x - b.x, a.y - b.y) < 2 * m.r + 2) wrong += `${n} touch ${i}; `; }); }); }
     ok('ecomap circles keep apart', !wrong, wrong);
   }
+  // templates, copying a style, part of a family, inheritance pattern
+  Object.keys(TEMPLATES).forEach((k) => { const d = TEMPLATES[k](), l = layout(d, {}), back = parseDoc(JSON.stringify(d)); ok(`template ${k} is whole`, removalSet(d, null).length === 0 && Object.keys(l.pos).length === Object.keys(d.people).length && Object.keys(back.people).length === Object.keys(d.people).length); });
+  { const d = buildExample(), P = Object.keys(d.people), c = Object.keys(d.people.p1.aff)[0], other = d.conditions.find((x) => x.id !== c).id, to = P.find((x) => x !== 'p1' && !(c in d.people[x].aff)); d.people.p1.color = 'red'; d.people[to].aff[other] = '40'; paintOn(d, 'p1', to);
+    ok('copy style: colour and conditions, no age, nothing lost', d.people[to].color === 'red' && d.people[to].aff[c] === '' && d.people[to].aff[other] === '40');
+    ok('copy style: not onto the same person', paintOn(d, 'p1', 'p1') === false); }
+  Object.keys(EXAMPLES).forEach((name) => { const d = EXAMPLES[name](), before = JSON.stringify(d), full = layout(d, {}); ONLY.forEach((k) => { const o = onlyDoc(d, k), l = keepNumbers(layout(o, {}), full), ids = Object.keys(o.people);
+    const flat = full.rows.flat().filter((x) => o.people[x]);
+    ok(`${name} ${k}: whole, same numbers and order`, !!o.people[d.proband] && removalSet(o, null).length === 0 && ids.every((x) => placeName(l, x) === placeName(full, x)) && l.rows.flat().join() === flat.join() && Object.values(o.unions).every((u) => o.people[u.a] && o.people[u.b])); }); ok(`${name}: showing a part changes nothing`, JSON.stringify(d) === before); });
+  { const d = buildExample(), f = fatherMother(d, parentsOf(d, 'p1'))[0], s1 = onlyDoc(d, 'side1'); ok('the mother side leaves out the parents of the father', !!s1.people[f] && !parentsOf(s1, f) && !!parentsOf(s1, fatherMother(s1, parentsOf(s1, 'p1'))[1])); }
+  { const fam = (sick) => { const d = newDoc('M'); addParents(d, 'p1'); const [f, m] = fatherMother(d, parentsOf(d, 'p1')), s = addSibling(d, 'p1', 'F'), c = 'c' + d.next++; d.conditions.push({ id: c, name: 'X', code: '' }); const who = { f, m, son: 'p1', dau: s }; sick.forEach((x) => { d.people[who[x]].aff[c] = ''; }); return Object.fromEntries(patternCheck(d, c).rows.map((x) => [x.k, x.fit])); }, is = (a, b) => PATTERNS.every((k) => a[k] === b[k]), t1 = fam(['son', 'dau']), t2 = fam(['f', 'son']), t3 = fam(['m', 'dau']);
+    ok('pattern: two affected children, healthy parents', is(t1, { AD: 'no', AR: 'yes', XR: 'no', XD: 'no', MT: 'no' }), JSON.stringify(t1));
+    ok('pattern: father and son', is(t2, { AD: 'yes', AR: 'less', XR: 'less', XD: 'no', MT: 'no' }), JSON.stringify(t2));
+    ok('pattern: mother and daughter, healthy son', is(t3, { AD: 'yes', AR: 'less', XR: 'no', XD: 'yes', MT: 'less' }), JSON.stringify(t3));
+    ok('pattern: both parents, healthy daughter', fam(['f', 'm', 'son']).AR === 'no');
+    const v = buildVictoria(), r = patternCheck(v, v.conditions[0].id); ok('pattern: haemophilia is X-linked recessive', r.rows[0].k === 'XR' && r.rows[0].fit === 'yes' && r.rows.slice(1).every((x) => x.fit !== 'yes'), JSON.stringify(r.rows.map((x) => [x.k, x.fit])));
+    ok('pattern: one affected person is too few', patternCheck(buildExample(), 'none').few); }
+  { const d = buildExample(), l = layout(d, {}), pl = (o) => sheetPlan(d, l, TEXT.en, cleanPage(o)), b = pl({}), top = pl({ legend: 'top' }), rt = pl({ legend: 'right' }), no = pl({ legend: 'none', title: false });
+    ok('legend places', top.top > b.top && rt.W > b.W && rt.lx > 0 && rt.H < b.H && !no.legend.length && no.H < b.H && !no.titleLines.length);
+    ok('page settings: unknown legend place', cleanPage({ legend: 'x' }).legend === 'bottom' && cleanPage({}).title === true); }
   // relationship names
   d = newDoc('F');
   const rel = (id, l = 'en') => relationTo(d, id, l), eq = (name, got, want) => ok('relationship: ' + name, got === want, got);
@@ -716,6 +735,21 @@ window.__pedigreeTests = async () => {
     $('[data-tool=port]').click(); await tick(); $('[data-tool=margin]').click(); await tick(); $('[data-page=wide]').click(); await tick(); ok('paper settings reach the printer', $('#sheet style').textContent.includes('size:210mm 297mm;margin:20mm'), $('#sheet style').textContent);
     $('[data-tool=manyPages]').click(); await tick(); ok('several pages: as many frames as printed pages', all('#sheet .tile').length > 1 && +$('.canvas [data-pages]').getAttribute('data-pages') === all('#sheet .tile').length, all('#sheet .tile').length);
     $('[data-menu-bar=home]').click(); await tick(); ok('the page edges go away with the tab', !$('.canvas [data-pages]')); localStorage.removeItem('ped-page');
+    // age box, copying a style, templates, part of the family, zoom, full screen, pattern
+    await menu('insert', 'example'); $('[data-ex=family]').click(); await wait(900);
+    { const now = () => JSON.parse(sessionStorage.getItem('ped-doc')), drawn = () => all('.canvas [data-person]').length, type = async (e, v) => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(e, v); e.dispatchEvent(new Event('input', { bubbles: true })); await tick(); }, choose1 = async (x) => { $(`.canvas [data-person=${x}]`).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await tick(); };
+      await choose1('p1'); $('[data-menu-bar=home]').click(); await tick();
+      if ($('[data-rib-age]')) { await type($('[data-rib-age]'), '44'); ok('age from the toolbar', now().people.p1.age === '44'); }
+      $('[data-tool=dx]').click(); await tick(); await type($('[data-rib-onset]'), '33'); ok('age at diagnosis from the toolbar', Object.values(now().people.p1.aff).includes('33')); $('[data-tool=dx]').click(); await tick();
+      const to = Object.keys(now().people).find((x) => x !== 'p1' && !Object.keys(now().people[x].aff).length);
+      if ($('[data-tool=paint]')) { $('[data-tool=paint]').click(); await tick(); await choose1(to); ok('copy style from the toolbar', Object.keys(now().people[to].aff).length === 1 && !!$('[data-paint-done]')); $('[data-paint-done]').click(); await tick(); ok('copying ends', !$('[data-paint-done]')); }
+      const n0 = drawn(); $('[data-menu-bar=view]').click(); await tick(); $('[data-tool=only]').click(); await tick(); $('[data-only=side1]').click(); await wait(900);
+      ok('only one side is drawn, nothing is deleted', drawn() < n0 && !!$('[data-only-pill]') && Object.keys(now().people).length === n0, `${drawn()} of ${n0}`); ok('the printed sheet says it is a part', $('#sheet').textContent.includes('Showing'));
+      $('[data-only-off]').click(); await wait(900); ok('everyone is back', drawn() === n0 && !$('#sheet').textContent.includes('Showing'));
+      await type($('[data-zoom]'), '0'); await tick(); ok('zoom slider sets 100%', $('[data-zoom-100]').textContent === '100%', $('[data-zoom-100]').textContent);
+      await menu('view', 'full2'); await wait(); ok('full screen hides the tools', !$('header') && !$('#ribbon') && !!$('[data-full-off]')); $('[data-full-off]').click(); await wait(); ok('full screen ends', !!$('header'));
+      await menu('review', 'inh'); ok('pattern window', all('[data-pattern]').length === 5); await shut();
+      await menu('insert', 'tpl'); ok('five templates', all('[data-tpl]').length === 5); $('[data-tpl=blended]').click(); await wait(900); ok('template opens', drawn() === 7 && !$('[role=dialog]'), drawn()); $('[data-tool=undo]').click(); await wait(900); ok('undo brings the family back', drawn() === n0); }
   }
   return out;
 };
