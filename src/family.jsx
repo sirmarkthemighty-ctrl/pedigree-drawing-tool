@@ -201,7 +201,7 @@ function TemplateModal({ t, onPick, onClose }) {
 }
 
 /* ---------- Inheritance pattern ---------- */
-const INH_REF = [['Toufaily 2018', 'https://doi.org/10.1002/bdr2.1101'], ['Kingdom 2022', 'https://doi.org/10.3389/fgene.2022.920390'], ['Dobyns 2004', 'https://doi.org/10.1002/ajmg.a.30123'], ['Garagiola 2021', 'https://doi.org/10.1038/s41431-020-00742-4'], ['Ng 2021', 'https://doi.org/10.1093/hmg/ddab156'], ['Tarp 2000', 'https://pubmed.ncbi.nlm.nih.gov/11107991/']];
+const INH_REF = [['Toufaily 2018', 'https://doi.org/10.1002/bdr2.1101'], ['Kingdom 2022', 'https://doi.org/10.3389/fgene.2022.920390'], ['Dobyns 2004', 'https://doi.org/10.1002/ajmg.a.30123'], ['Garagiola 2021', 'https://doi.org/10.1038/s41431-020-00742-4'], ['Bernardino Gomes 2021', 'https://doi.org/10.1093/hmg/ddab156'], ['Tarp 2000', 'https://pubmed.ncbi.nlm.nih.gov/11107991/']];
 function PatternModal({ t, doc, lay, onPerson, onClose }) {
   const n = (c) => Object.values(doc.people).filter((p) => c.id in p.aff).length, list = [...doc.conditions].sort((a, b) => n(b) - n(a)), [cid, setCid] = useState(list[0] ? list[0].id : ''), c = doc.conditions.find((x) => x.id === cid), r = c && patternCheck(doc, cid);
   const who = (ids) => <span className="flex flex-wrap gap-1 pt-1">{ids.map((x) => <button key={x} onClick={() => onPerson(x)} className="min-h-[30px] px-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">{placeName(lay, x)}</button>)}</span>;
