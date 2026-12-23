@@ -69,11 +69,18 @@ function keepNumbers(part, full) {
 }
 
 /* ---------- Inheritance pattern check ----------
-   Textbook rules for one gene, each looked at child by child. not = people the pattern cannot explain without a new mutation,
+   One gene, looked at child by child. Checked against papers:
+   AD  one affected child of healthy parents can be a new mutation (94 of 133 in Toufaily 2018, doi 10.1002/bdr2.1101); penetrance is often
+       incomplete or rises with age (Kingdom 2022, doi 10.3389/fgene.2022.920390)
+   AR  parent and child can both be affected when the other parent is a carrier (pseudodominance: Tarp 2000, PMID 11107991)
+   X   females are affected to a very variable degree, so "recessive" and "dominant" are only the two ends (Dobyns 2004, doi 10.1002/ajmg.a.30123);
+       haemophilia carriers can bleed (Garagiola 2021, doi 10.1038/s41431-020-00742-4)
+   MT  passed on by the mother, who can be well with a low level of the mutation, or a new mutation (Ng 2021, doi 10.1093/hmg/ddab156)
+    not = people the pattern cannot explain without a new mutation,
    a carrier without illness or another father; rare = people it explains only with a coincidence. */
 const PATTERNS = ['AD', 'AR', 'XR', 'XD', 'MT'], MANY_CAUSES = ['dm', 'htn', 'chd', 'stroke', 'lipid', 'asthma'];
 function patternCheck(d, cid) {
-  const P = d.people, out = Object.fromEntries(PATTERNS.map((k) => [k, { not: [], rare: [] }]));
+  const P = d.people, out = Object.fromEntries(PATTERNS.map((k) => [k, { not: [], rare: [], fresh: [] }])), fresh = []; // fresh: affected, with two healthy parents
   const sick = (x) => !!x && bornP(P[x]) && cid in P[x].aff, car = (x) => !!x && cid in P[x].car, well = (x) => !!x && bornP(P[x]) && P[x].health !== 'unknown' && !sick(x), clear = (x) => well(x) && !car(x);
   Object.keys(P).forEach((c) => {
     if (!bornP(P[c]) || P[c].adopted === 'in') return;
@@ -81,20 +88,21 @@ function patternCheck(d, cid) {
     if (!f || !m) return;
     if (sick(c)) {
       const has = (x) => sick(x) || car(x), one = (has(f) && clear(m)) || (has(m) && clear(f)), kin = !!kinship(d, f, m);
-      if (clear(f) && clear(m)) { add('AD', 'not'); if (female) add('XD', 'not'); }
-      else if (well(f) && well(m)) { add('AD', 'rare'); if (female || !clear(m)) add('XD', 'rare'); } // through a carrier who is well
+      if (clear(f) && clear(m)) { fresh.push(c); }
+      else if (well(f) && well(m)) { add('AD', 'rare'); add('XD', female || !clear(m) ? 'rare' : 'not'); } // through a carrier who is well
       if (one && !kin) add('AR', 'rare');
-      if (female && well(f)) add('XR', 'not');
-      else if (sick(f) && clear(m) && !kin) add('XR', 'rare');
-      if (male && clear(m)) add('XD', 'not');
-      if (clear(m)) add('MT', 'not'); else if (well(m)) add('MT', 'rare');
+      if (male && clear(m) && !well(f)) add('XD', sick(f) ? 'not' : 'rare');
+      if (male && sick(f) && clear(m) && !kin) add('XR', 'not'); // father to son
+      else if (female && (well(f) || (sick(f) && clear(m) && !kin))) add('XR', 'rare');
+      if (sick(f) && clear(m)) add('MT', 'not'); else if (well(m)) add('MT', 'rare');
     } else if (well(c)) {
       if (sick(f) && sick(m)) add('AR', 'not');
-      if (male && sick(m)) add('XR', 'not');
+      if (male && sick(m)) add('XR', 'rare');
       if (female && sick(f)) add('XD', car(c) ? 'rare' : 'not');
       if (sick(m)) add('MT', 'rare');
     }
   });
   const ill = Object.keys(P).filter(sick);
-  return { ill, few: ill.length < 2, rows: PATTERNS.map((k) => ({ k, ...out[k], fit: out[k].not.length ? 'no' : out[k].rare.length ? 'less' : 'yes' })).sort((a, b) => ['yes', 'less', 'no'].indexOf(a.fit) - ['yes', 'less', 'no'].indexOf(b.fit)) };
+  ['AD', 'XD'].forEach((k) => { if (fresh.length > 1) out[k].not.push(...fresh); else out[k].fresh = fresh; });
+  return { ill, few: ill.length < 2, rows: PATTERNS.map((k) => ({ k, ...out[k], fit: out[k].not.length ? 'no' : out[k].rare.length + out[k].fresh.length ? 'less' : 'yes' })).sort((a, b) => ['yes', 'less', 'no'].indexOf(a.fit) - ['yes', 'less', 'no'].indexOf(b.fit)) };
 }

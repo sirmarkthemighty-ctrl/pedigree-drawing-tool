@@ -43,7 +43,7 @@ const mod = (...p) => path.join(TOOLS, 'node_modules', ...p);
   if (/<\/script/i.test(js)) throw new Error('app code contains a literal </script');
   const vendor = ['react/umd/react.production.min.js', 'react-dom/umd/react-dom.production.min.js']
     .map((v) => `<script>\n${fs.readFileSync(mod(v), 'utf8').replace(/<\/script/gi, '<\\/script')}\n</script>`).join('\n');
-  const html = read('shell.html').replace('<!--__VENDOR__-->', () => vendor).replace('/*__CSS__*/', () => css).replace('/*__JS__*/', () => js);
+  const html = read('shell.html').replace('<!--__VENDOR__-->', () => vendor).replace('/*__CSS__*/', () => css).replace('/*__JS__*/', () => js.replace('__DONATE_QR__', () => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(SRC, 'donate-qr.jpg')).toString('base64')));
   fs.writeFileSync(OUT, html);
   console.log(`Built index.html: ${(html.length / 1024).toFixed(0)} KB`);
 

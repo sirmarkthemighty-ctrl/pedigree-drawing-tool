@@ -112,9 +112,10 @@ window.__pedigreeTests = async () => {
     ok(`${name} ${k}: whole, same numbers and order`, !!o.people[d.proband] && removalSet(o, null).length === 0 && ids.every((x) => placeName(l, x) === placeName(full, x)) && l.rows.flat().join() === flat.join() && Object.values(o.unions).every((u) => o.people[u.a] && o.people[u.b])); }); ok(`${name}: showing a part changes nothing`, JSON.stringify(d) === before); });
   { const d = buildExample(), f = fatherMother(d, parentsOf(d, 'p1'))[0], s1 = onlyDoc(d, 'side1'); ok('the mother side leaves out the parents of the father', !!s1.people[f] && !parentsOf(s1, f) && !!parentsOf(s1, fatherMother(s1, parentsOf(s1, 'p1'))[1])); }
   { const fam = (sick) => { const d = newDoc('M'); addParents(d, 'p1'); const [f, m] = fatherMother(d, parentsOf(d, 'p1')), s = addSibling(d, 'p1', 'F'), c = 'c' + d.next++; d.conditions.push({ id: c, name: 'X', code: '' }); const who = { f, m, son: 'p1', dau: s }; sick.forEach((x) => { d.people[who[x]].aff[c] = ''; }); return Object.fromEntries(patternCheck(d, c).rows.map((x) => [x.k, x.fit])); }, is = (a, b) => PATTERNS.every((k) => a[k] === b[k]), t1 = fam(['son', 'dau']), t2 = fam(['f', 'son']), t3 = fam(['m', 'dau']);
-    ok('pattern: two affected children, healthy parents', is(t1, { AD: 'no', AR: 'yes', XR: 'no', XD: 'no', MT: 'no' }), JSON.stringify(t1));
-    ok('pattern: father and son', is(t2, { AD: 'yes', AR: 'less', XR: 'less', XD: 'no', MT: 'no' }), JSON.stringify(t2));
-    ok('pattern: mother and daughter, healthy son', is(t3, { AD: 'yes', AR: 'less', XR: 'no', XD: 'yes', MT: 'less' }), JSON.stringify(t3));
+    ok('pattern: two affected children, healthy parents', is(t1, { AD: 'no', AR: 'yes', XR: 'less', XD: 'no', MT: 'less' }), JSON.stringify(t1));
+    ok('pattern: father and son', is(t2, { AD: 'yes', AR: 'less', XR: 'no', XD: 'no', MT: 'no' }), JSON.stringify(t2));
+    ok('pattern: mother and daughter, healthy son', is(t3, { AD: 'yes', AR: 'less', XR: 'less', XD: 'yes', MT: 'less' }), JSON.stringify(t3));
+    { const d = buildFamily({ sex: 'M', brothers: 0, sisters: 0, sons: 0, daughters: 1, grandparents: false, pUncles: 0, pAunts: 0, mUncles: 0, mAunts: 0 }), c = 'c' + d.next++, u = unionsOf(d, 'p1')[0]; d.conditions.push({ id: c, name: 'X', code: '' }); ['p1', u.children[0]].forEach((x) => { d.people[x].aff[c] = ''; }); const r = patternCheck(d, c).rows.find((x) => x.k === 'AD'); ok('pattern: one new mutation keeps dominant possible', r.fit === 'less' && r.fresh.join() === 'p1', JSON.stringify(r)); }
     ok('pattern: both parents, healthy daughter', fam(['f', 'm', 'son']).AR === 'no');
     const v = buildVictoria(), r = patternCheck(v, v.conditions[0].id); ok('pattern: haemophilia is X-linked recessive', r.rows[0].k === 'XR' && r.rows[0].fit === 'yes' && r.rows.slice(1).every((x) => x.fit !== 'yes'), JSON.stringify(r.rows.map((x) => [x.k, x.fit])));
     ok('pattern: one affected person is too few', patternCheck(buildExample(), 'none').few); }
@@ -750,6 +751,7 @@ window.__pedigreeTests = async () => {
       await menu('view', 'full2'); await wait(); ok('full screen hides the tools', !$('header') && !$('#ribbon') && !!$('[data-full-off]')); $('[data-full-off]').click(); await wait(); ok('full screen ends', !!$('header'));
       await menu('review', 'inh'); ok('pattern window', all('[data-pattern]').length === 5); await shut();
       await menu('insert', 'tpl'); ok('five templates', all('[data-tpl]').length === 5); $('[data-tpl=blended]').click(); await wait(900); ok('template opens', drawn() === 7 && !$('[role=dialog]'), drawn()); $('[data-tool=undo]').click(); await wait(900); ok('undo brings the family back', drawn() === n0); }
+    $('[data-donate]').click(); await wait(); { const q = $('[data-donate-qr]'); ok('donate opens the PromptPay code', !!q && /^data:image\/jpeg/.test(q.src) && q.naturalWidth > 300 && q.getBoundingClientRect().bottom <= innerHeight); } await shut(); ok('donate closes', !$('[data-donate-qr]'));
   }
   return out;
 };
