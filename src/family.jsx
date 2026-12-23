@@ -139,6 +139,9 @@ function PageSeg({ t, page, setPage }) {
     <Seg label={t.paper} value={page.size} options={Object.keys(PAPER).map((k) => [k, t.papers[k]])} onChange={(v) => setPage({ size: v })} />
     <Seg label={t.orient} value={page.land} options={[[true, t.land], [false, t.port]]} onChange={(v) => setPage({ land: v })} />
     <Seg label={t.margin} value={page.margin} options={Object.keys(MARGINS).map((k) => [k, `${t.margins[k]} (${MARGINS[k]} mm)`])} onChange={(v) => setPage({ margin: v })} />
+    <Seg label={t.legend} value={page.legend} options={LEGEND_AT.map((k) => [k, t.legAt[k]])} onChange={(v) => setPage({ legend: v })} />
+    {page.legend === 'none' && <p className="text-xs font-semibold text-amber-800">{t.legNone}</p>}
+    <Seg label={t.headT} value={page.title} options={[[true, t.headOn], [false, t.headOff]]} onChange={(v) => setPage({ title: v })} />
   </div>;
 }
 const pageCss = (page) => { const one = pageBox(page), many = pageBox(page, 6); return `@page{size:${one.w}mm ${one.h}mm;margin:${one.m}mm}@media print{#sheet svg:not(svg svg){max-height:${one.ih}mm}#sheet .tile svg:not(svg svg){max-height:${many.ih}mm}}`; };
@@ -167,7 +170,7 @@ function CtxMenu({ t, at, doc, lay, lang, run, onClose }) {
       const born = isBorn(p), gone = at.id === doc.proband ? 0 : removalSet(doc, at.id).length;
       return <>
         {['parents', 'partner', 'brother', 'sister', 'son', 'daughter'].filter((k) => canAdd(doc, at.id, k)).map((k) => item(k, addIcon(doc, at.id, k, 'w-6 h-5 -ml-1 shrink-0'), t[k], () => run.grow(k)))}{rule}
-        {born && more('dx', I.flag, t.dxBtn)}{more('tie', I.link, t.tieBtn)}
+        {item('paint', I.brush, t.paint, run.paint, { disabled: !canPaint(doc, at.id) })}{born && more('dx', I.flag, t.dxBtn)}{more('tie', I.link, t.tieBtn)}
         {born && item('dead', p.status === 'dead' ? I.check : 'M5 5h14v14H5z|M3 21L21 3', t.dead, run.dead, { 'aria-pressed': p.status === 'dead' })}
         {item('edit', I.edit, t.editText, run.edit)}{gone > 0 && <>{rule}{item('del', I.trash, gone > 1 ? t.delMore(gone) : t.del, run.del)}</>}
       </>;
@@ -181,4 +184,53 @@ function CtxMenu({ t, at, doc, lay, lang, run, onClose }) {
       {body()}
     </div>
   );
+}
+
+/* ---------- Templates ---------- */
+function TemplateModal({ t, onPick, onClose }) {
+  const list = useMemo(() => Object.keys(TEMPLATES).map((k) => { const d = TEMPLATES[k](); return [k, d, layout(d, {})]; }), []);
+  return (
+    <Modal title={t.tpl} t={t} onClose={onClose} size="max-w-2xl">
+      <p className="text-xs text-slate-600">{t.tplHint}</p>
+      <ul className="grid sm:grid-cols-2 gap-2">{list.map(([k, d, l]) => { const b = l.box, none = Object.fromEntries(Object.keys(d.people).map((x) => [x, []])); return (
+        <li key={k}><button type="button" data-tpl={k} onClick={() => onPick(k)} className="w-full h-full text-left rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-3 py-3 space-y-2 text-slate-700">
+          <svg viewBox={[b.x + 30, b.y, b.w - 30, b.h].join(' ')} className="w-full h-24" aria-hidden="true"><Drawing doc={d} lay={{ ...l, y: [] }} labels={none} t={t} ink="currentColor" paper="transparent" uid={`tpl-${k}`} brief /></svg>
+          <b className="block text-sm text-slate-800">{t.tpls[k][0]}</b><span className="block text-xs text-slate-600">{t.tpls[k][1]}</span></button></li>); })}</ul>
+    </Modal>
+  );
+}
+
+/* ---------- Inheritance pattern ---------- */
+function PatternModal({ t, doc, lay, onPerson, onClose }) {
+  const n = (c) => Object.values(doc.people).filter((p) => c.id in p.aff).length, list = [...doc.conditions].sort((a, b) => n(b) - n(a)), [cid, setCid] = useState(list[0] ? list[0].id : ''), c = doc.conditions.find((x) => x.id === cid), r = c && patternCheck(doc, cid);
+  const who = (ids) => <span className="flex flex-wrap gap-1 pt-1">{ids.map((x) => <button key={x} onClick={() => onPerson(x)} className="min-h-[30px] px-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">{placeName(lay, x)}</button>)}</span>;
+  const look = { yes: ['text-emerald-700', I.check], less: ['text-amber-800', I.minus], no: ['text-slate-600', I.x] };
+  return (
+    <Modal title={t.inh} t={t} onClose={onClose}>
+      {!c ? <p className="text-xs text-slate-700">{t.inhNone}</p> : <>
+        <Pick label={t.condName} data-inh value={cid} onChange={setCid} options={list.map((x) => [x.id, `${x.name} (${n(x)})`])} />
+        {(MANY_CAUSES.includes(c.code) || CANCERS.includes(c.code)) && <p className="text-xs font-semibold text-amber-800">{MANY_CAUSES.includes(c.code) ? t.inhMany : t.inhCancer}</p>}
+        {r.few ? <p data-inh-few className="text-xs text-slate-700">{t.inhFew}</p> : <ul className="divide-y divide-slate-200 border-y border-slate-200">{r.rows.map((x) => (
+          <li key={x.k} data-pattern={x.k} data-fit={x.fit} className="py-2.5 space-y-1">
+            <p className="flex items-start justify-between gap-3 text-sm"><b className="text-slate-800">{t.inhT[x.k]}</b><span className={`shrink-0 flex items-center gap-1 text-xs font-bold ${look[x.fit][0]}`}><Icon d={look[x.fit][1]} className="w-3.5 h-3.5" />{t.inhFit[x.fit]}</span></p>
+            {x.not.length > 0 && <div className="text-xs text-slate-600">{t.inhNot[x.k]}{who(x.not)}</div>}
+            {x.rare.length > 0 && <div className="text-xs text-slate-600">{t.inhRare[x.k]}{who(x.rare)}</div>}
+          </li>))}</ul>}
+      </>}
+      <ul className="list-disc pl-4 space-y-1 text-[11px] text-slate-600">{t.inhNotes.map((x) => <li key={x}>{x}</li>)}</ul>
+    </Modal>
+  );
+}
+
+/* ---------- Part of the family, zoom slider ---------- */
+function OnlyList({ t, doc, only, setOnly }) {
+  const all = Object.keys(doc.people).length, size = useMemo(() => Object.fromEntries(ONLY.map((k) => [k, Object.keys(onlyDoc(doc, k).people).length])), [doc]);
+  return <div data-only-list>{['', ...ONLY].map((k) => <MenuItem key={k} data-only={k || 'all'} on={only === k} hint={String(k ? size[k] : all)} onClick={() => setOnly(k)}>{t.onlyBy[k || 'all']}</MenuItem>)}<p className="px-2.5 pt-1.5 pb-1 text-[11px] text-slate-600">{t.onlyNote}</p></div>;
+}
+// bus: { k, set } carries the zoom from the drawing, so that only the slider is drawn again
+function ZoomBar({ t, bus, api, light }) {
+  const [k, setK] = useState(bus.current.k || 1), go = (v) => api.current.zoomTo(v), step = (f) => api.current.zoom(f);
+  useEffect(() => { bus.current.set = setK; setK(bus.current.k || 1); return () => { bus.current.set = null; }; }, []);
+  const b = (ic, label, to) => <button aria-label={label} title={label} onClick={() => step(to)} className="w-7 h-7 rounded-md flex items-center justify-center hover:ring-1 ring-current"><Icon d={ic} className="w-3.5 h-3.5" /></button>;
+  return <span data-zoom-bar className={`shrink-0 flex items-center gap-0.5 ${light ? 'text-white' : 'text-slate-600'}`}>{b(I.minus, t.zoomOut, 0.8)}<input type="range" data-zoom aria-label={t.gZoom} aria-valuetext={`${Math.round(k * 100)}%`} className="w-24 accent-indigo-600" min={Math.log(0.1)} max={Math.log(4)} step="0.01" value={Math.log(k)} onChange={(e) => go(Math.exp(+e.target.value))} />{b(I.plus, t.zoomIn, 1.25)}<button data-zoom-100 title={t.zoom100} aria-label={`${Math.round(k * 100)}%. ${t.zoom100}`} onClick={() => go(1)} className="w-11 h-7 rounded-md text-right pr-1 tabular-nums hover:underline">{Math.round(k * 100)}%</button></span>;
 }

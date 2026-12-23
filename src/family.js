@@ -91,7 +91,8 @@ function ecoLayout(d, lay) {
 
 /* ---------- Page setup ---------- */
 const PAPER = { a4: [210, 297], a3: [297, 420], letter: [216, 279] }, MARGINS = { narrow: 6, normal: 10, wide: 20 }, PX_MM = 1240 / 277;
-const cleanPage = (r) => ({ size: PAPER[r && r.size] ? r.size : 'a4', land: !(r && r.land === false), margin: MARGINS[r && r.margin] ? r.margin : 'normal', many: !!(r && r.many) });
+const LEGEND_AT = ['bottom', 'top', 'right', 'none'];
+const cleanPage = (r) => ({ size: PAPER[r && r.size] ? r.size : 'a4', land: !(r && r.land === false), margin: MARGINS[r && r.margin] ? r.margin : 'normal', many: !!(r && r.many), title: !(r && r.title === false), legend: LEGEND_AT.includes(r && r.legend) ? r.legend : 'bottom' });
 // Paper and the room inside the margins, in mm; note = height kept for the line "Page 1 of 4"
 function pageBox(page, note = 0) { const s = PAPER[page.size], [w, h] = page.land ? [s[1], s[0]] : s, m = MARGINS[page.margin]; return { w, h, m, iw: w - 2 * m, ih: h - 2 * m - 5 - note }; }
 const pagePx = (page) => { const b = pageBox(page, 6); return [Math.round(b.iw * PX_MM), Math.round(b.ih * PX_MM)]; };

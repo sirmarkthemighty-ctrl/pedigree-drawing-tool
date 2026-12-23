@@ -670,11 +670,16 @@ function positions(d, rows) {
 }
 
 // The automatic positions only depend on who is related to whom, so they are kept while details are edited
-let kept = { key: '' };
+let kept = []; // the last few: the whole family and a part of it can be on show in turn
 function autoPlaces(d) {
-  const key = JSON.stringify([d.proband, Object.values(d.people).map((p) => [p.id, p.sex, p.twin, yearsOf(p)]), Object.values(d.unions).map((u) => [u.id, u.a, u.b, u.children, u.ordered]), d.arts]);
-  if (kept.key !== key) { const gen = generations(d), rows = ordering(d, gen).map((r) => r || []); kept = { key, gen, rows, x: positions(d, rows) }; }
-  return kept;
+  const key = JSON.stringify([d.proband, Object.values(d.people).map((p) => [p.id, p.sex, p.twin, yearsOf(p)]), Object.values(d.unions).map((u) => [u.id, u.a, u.b, u.children, u.ordered]), d.arts, d.order]), old = kept.find((k) => k.key === key);
+  if (old) return old;
+  // d.order: a part of a family keeps the rows and the order of the whole
+  let gen, rows;
+  if (d.order) { rows = d.order; gen = {}; rows.forEach((r, g) => r.forEach((x) => { gen[x] = g; })); } else { gen = generations(d); rows = ordering(d, gen).map((r) => r || []); }
+  const now = { key, gen, rows, x: positions(d, rows) };
+  kept = [now, ...kept.slice(0, 3)];
+  return now;
 }
 // Someone moved by hand stays where they were put; the others in the row make room
 function withNudges(d, rows, x) {
