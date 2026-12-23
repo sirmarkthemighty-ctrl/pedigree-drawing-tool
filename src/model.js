@@ -1305,8 +1305,8 @@ function buildRudeus() {
   return d;
 }
 // What kind of story each example is and, where a disease is drawn, its inheritance pattern: the filters in the examples window
-const EX_INFO = { family: ['made', 'AD'], victoria: ['history', 'XR'], cleopatra: ['history'], oedipus: ['myth'], potter: ['fiction'], thrones: ['fiction'], rudeus: ['fiction'] };
-const EXAMPLES = { family: buildExample, victoria: buildVictoria, cleopatra: buildCleopatra, oedipus: buildOedipus, potter: buildPotter, thrones: buildThrones, rudeus: buildRudeus };
+const EX_INFO = { family: ['made', 'AD'], thal: ['made', 'AR'], hd: ['made', 'AD'], lynch: ['made', 'AD'], midd: ['made', 'MT'], victoria: ['history', 'XR'], cleopatra: ['history'], oedipus: ['myth'], potter: ['fiction'], thrones: ['fiction'], rudeus: ['fiction'] };
+const EXAMPLES = { family: buildExample, thal: buildThal, hd: buildHD, lynch: buildLynch, midd: buildMidd, victoria: buildVictoria, cleopatra: buildCleopatra, oedipus: buildOedipus, potter: buildPotter, thrones: buildThrones, rudeus: buildRudeus };
 
 const placeName = (lay, id) => (lay.pos[id] ? `${ROMAN[lay.pos[id].gen] || lay.pos[id].gen + 1}-${lay.pos[id].num}` : '');
 
