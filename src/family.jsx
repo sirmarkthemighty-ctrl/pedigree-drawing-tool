@@ -201,6 +201,7 @@ function TemplateModal({ t, onPick, onClose }) {
 }
 
 /* ---------- Inheritance pattern ---------- */
+const INH_REF = [['Toufaily 2018', 'https://doi.org/10.1002/bdr2.1101'], ['Kingdom 2022', 'https://doi.org/10.3389/fgene.2022.920390'], ['Dobyns 2004', 'https://doi.org/10.1002/ajmg.a.30123'], ['Garagiola 2021', 'https://doi.org/10.1038/s41431-020-00742-4'], ['Ng 2021', 'https://doi.org/10.1093/hmg/ddab156'], ['Tarp 2000', 'https://pubmed.ncbi.nlm.nih.gov/11107991/']];
 function PatternModal({ t, doc, lay, onPerson, onClose }) {
   const n = (c) => Object.values(doc.people).filter((p) => c.id in p.aff).length, list = [...doc.conditions].sort((a, b) => n(b) - n(a)), [cid, setCid] = useState(list[0] ? list[0].id : ''), c = doc.conditions.find((x) => x.id === cid), r = c && patternCheck(doc, cid);
   const who = (ids) => <span className="flex flex-wrap gap-1 pt-1">{ids.map((x) => <button key={x} onClick={() => onPerson(x)} className="min-h-[30px] px-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">{placeName(lay, x)}</button>)}</span>;
@@ -214,10 +215,12 @@ function PatternModal({ t, doc, lay, onPerson, onClose }) {
           <li key={x.k} data-pattern={x.k} data-fit={x.fit} className="py-2.5 space-y-1">
             <p className="flex items-start justify-between gap-3 text-sm"><b className="text-slate-800">{t.inhT[x.k]}</b><span className={`shrink-0 flex items-center gap-1 text-xs font-bold ${look[x.fit][0]}`}><Icon d={look[x.fit][1]} className="w-3.5 h-3.5" />{t.inhFit[x.fit]}</span></p>
             {x.not.length > 0 && <div className="text-xs text-slate-600">{t.inhNot[x.k]}{who(x.not)}</div>}
+            {x.fresh.length > 0 && <div className="text-xs text-slate-600">{t.inhNew}{who(x.fresh)}</div>}
             {x.rare.length > 0 && <div className="text-xs text-slate-600">{t.inhRare[x.k]}{who(x.rare)}</div>}
           </li>))}</ul>}
       </>}
       <ul className="list-disc pl-4 space-y-1 text-[11px] text-slate-600">{t.inhNotes.map((x) => <li key={x}>{x}</li>)}</ul>
+      <p className="text-[11px] text-slate-600">{t.inhSrc} {INH_REF.map(([a, u], i) => <React.Fragment key={u}>{i > 0 && ', '}<a className="text-indigo-600 underline" href={u} target="_blank" rel="noopener noreferrer">{a}</a></React.Fragment>)}</p>
     </Modal>
   );
 }
