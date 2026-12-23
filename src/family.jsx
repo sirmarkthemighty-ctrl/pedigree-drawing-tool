@@ -1,6 +1,12 @@
 // Windows for thalassaemia couples, the family assessment, the ecomap and page setup, and the right-click menu.
 // Built before app.jsx: nothing here runs until the app draws it.
 
+// Some websites do not let a page in a frame print, and then nothing happens at all: say so
+function printPage() {
+  let on = false; const f = () => { on = true; };
+  window.addEventListener('beforeprint', f); window.print();
+  setTimeout(() => { window.removeEventListener('beforeprint', f); if (!on && window.self !== window.top) window.dispatchEvent(new Event('ped-noprint')); }, 700);
+}
 // The height on the screen: less than the window when a website shows this page in a frame that is too tall
 const viewH = () => parseInt(document.documentElement.style.getPropertyValue('--view'), 10) || window.innerHeight;
 function Pick({ label, value, options, onChange, ...rest }) {
@@ -109,7 +115,7 @@ function EcoModal({ t, lang, doc, lay, act, onImage, onCopy, onHome, onClose }) 
   const add = (kind) => { let id; act((d) => { id = 'e' + d.next++; d.eco.push({ id, kind, name: '', link: 'plain', flow: '', who: '' }); }); setSel(id); };
   const full = doc.eco.length >= MAX_ECO;
   return (
-    <Modal title={t.ecoT} t={t} onClose={onClose} size="max-w-5xl" footer={<div className="flex flex-wrap gap-1.5 justify-end"><button data-copy onClick={onCopy} className={`${BTN} h-10 px-3`}><Icon d={I.copy} className="w-3.5 h-3.5" />{t.copy}</button>{['png', 'svg'].map((k) => <button key={k} data-export={k} onClick={() => onImage(k)} className={`${BTN} h-10 px-3`}>{t[k]}</button>)}<button data-print className={PRIMARY} onClick={() => window.print()}>{t.print}</button></div>}>
+    <Modal title={t.ecoT} t={t} onClose={onClose} size="max-w-5xl" footer={<div className="flex flex-wrap gap-1.5 justify-end"><button data-copy onClick={onCopy} className={`${BTN} h-10 px-3`}><Icon d={I.copy} className="w-3.5 h-3.5" />{t.copy}</button>{['png', 'svg'].map((k) => <button key={k} data-export={k} onClick={() => onImage(k)} className={`${BTN} h-10 px-3`}>{t[k]}</button>)}<button data-print className={PRIMARY} onClick={printPage}>{t.print}</button></div>}>
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-4 space-y-4 lg:space-y-0">
         <div className="eco rounded-lg border border-slate-200 overflow-hidden"><EcoSheet t={t} doc={doc} lay={lay} sel={sel} onPick={setSel} /></div>
         <div className="space-y-4">

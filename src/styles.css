@@ -7,7 +7,7 @@ html, body { margin: 0; height: 100%; background: #f1f5f9; }
 html.dark, html.dark body { background: #0b1220; color-scheme: dark; }
 #root { height: 100%; }
 .app { height: 100vh; height: 100dvh; }
-/* On a phone, inside another website: only the part of the frame that is on the screen (watchFrame in app.jsx) */
+/* Inside another website: only the part of the frame that is on the screen (watchFrame in app.jsx) */
 .cut .app { height: var(--view); }
 .cut [role="dialog"].fixed { bottom: auto; height: var(--view); }
 

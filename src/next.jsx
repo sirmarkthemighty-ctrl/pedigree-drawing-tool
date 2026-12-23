@@ -91,7 +91,7 @@ function TimeModal({ t, lang, doc, lay, ev, view, setView, names, onEvent, onPer
   const list = shownEvents(ev, view), kinds = ['born', 'couple', 'dx', 'died'].filter((k) => ev.list.some((e) => e.kind === k || (k === 'couple' && e.kind === 'end')));
   const flip = (k) => setView({ ...view, off: view.off.includes(k) ? view.off.filter((x) => x !== k) : [...view.off, k] });
   return (
-    <Modal title={t.time} t={t} onClose={onClose} size="max-w-2xl" footer={list.length > 0 && <div className="flex flex-wrap gap-1.5 justify-end"><button data-copy onClick={onCopy} className={`${BTN} h-10 px-3`}><Icon d={I.copy} className="w-3.5 h-3.5" />{t.copy}</button><button data-export="png" onClick={() => onImage('png')} className={`${BTN} h-10 px-3`}>{t.png}</button><button data-print className={PRIMARY} onClick={() => window.print()}>{t.print}</button></div>}>
+    <Modal title={t.time} t={t} onClose={onClose} size="max-w-2xl" footer={list.length > 0 && <div className="flex flex-wrap gap-1.5 justify-end"><button data-copy onClick={onCopy} className={`${BTN} h-10 px-3`}><Icon d={I.copy} className="w-3.5 h-3.5" />{t.copy}</button><button data-export="png" onClick={() => onImage('png')} className={`${BTN} h-10 px-3`}>{t.png}</button><button data-print className={PRIMARY} onClick={printPage}>{t.print}</button></div>}>
       <p className="text-xs text-slate-600">{ev.list.length ? t.tmNote : t.tmNone}</p>
       {ev.list.length > 0 && <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
         <div role="group" aria-label={t.gShow} className="flex flex-wrap gap-1.5">{kinds.map((k) => <Toggle key={k} data-time-kind={k} on={!view.off.includes(k)} onClick={() => flip(k)}>{t.tmKind[k]}</Toggle>)}</div>
@@ -108,8 +108,9 @@ function TimeModal({ t, lang, doc, lay, ev, view, setView, names, onEvent, onPer
 }
 
 /* ---------- Guided tour ---------- */
+// A drawing that is zoomed far out has no + buttons: then the buttons for adding relatives are shown instead.
 // show(i) prepares the screen for step i. The ring follows its target, because the drawing and the panels still move.
-const TOUR_AT = (wide, me) => [null, `.canvas [data-person="${me}"] .halo`, '[data-plus]', '[data-tab=health]', '[data-tool=undo]', wide ? '[data-menu-bar=review]' : '[data-tool=menu]', wide ? '[data-tool=save]' : '[data-tool=export]', '[data-tool=key]'];
+const TOUR_AT = (wide, me) => [null, `.canvas [data-person="${me}"] .halo`, document.querySelector('[data-plus]') ? '[data-plus]' : wide ? '[data-tool=partner]' : '[data-add]', '[data-tab=health]', '[data-tool=undo]', wide ? '[data-menu-bar=review]' : '[data-tool=menu]', wide ? '[data-tool=save]' : '[data-tool=export]', '[data-tool=key]'];
 function Tour({ t, wide, me, show, onClose }) {
   const [i, setI] = useState(0), [at, setAt] = useState(null), [tall, setTall] = useState(200), card = useRef(null), n = t.tour.length, go = (k) => { setI(k); show(k); };
   useEffect(() => {
