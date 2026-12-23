@@ -430,6 +430,20 @@ window.__pedigreeTests = async () => {
     ok('quick entry works from one person', (() => { const q = newDoc('F'); readEntries('mgf d 80; husband 40; son 10; paternal half brother 20', q).forEach((e) => putEntry(q, e)); return !check(q) && Object.values(q.people).length === 9; })());
   }
 
+  // years of life
+  {
+    const v = EXAMPLES.victoria(), bad = Object.values(v.people).filter((p) => { const m = /^(\d{4})–(\d{4})$/.exec(p.lived); return m ? ![0, 1].includes(m[2] - m[1] - p.age) : p.name !== 'Maurice'; });
+    ok('Victoria: every age at death fits the years', !bad.length, bad.map((p) => [p.name, p.lived, p.age].join(' ')).join('; '));
+    ok('years are kept in the file', parseDoc(JSON.stringify(v)).people.p1.lived === '1853–1884');
+    ok('years are left out of the shareable version', Object.values(shareDoc(v).people).every((p) => !p.lived));
+    ok('years are drawn under the name, and hidden with it', labelLines(v, v.people.p1, TEXT.en, true).includes('1853–1884') && !labelLines(v, v.people.p1, TEXT.en, false).includes('1853–1884'));
+    ok('years are not in the summary', !/18\d\d/.test(summaryText(v, 'en')));
+    const c = EXAMPLES.cleopatra(), rel = (n) => relationTo(c, Object.values(c.people).find((p) => p.name === n).id, 'en');
+    ok('Cleopatra VII is the index person, with brothers as partners', c.people[c.proband].name === 'Cleopatra VII' && unionsOf(c, c.proband).length === 4 && !check(c), rel('Ptolemy XIII'));
+    for (const k of Object.keys(EXAMPLES)) { const l = layout(EXAMPLES[k](), {}), far = l.rows.flatMap((r) => r.slice(1).map((p, i) => l.pos[p].x - l.pos[r[i]].x)); ok(`example ${k}: nobody drifts far from the row`, l.box.w < 2300 && Math.min(...far, 100) >= 100 && Math.max(...far, 0) < 500, `${l.box.w} ${Math.max(...far)}`); }
+    ok('Harry Potter: Harry is the index person', EXAMPLES.potter().people.p1.name === 'Harry Potter' && !check(EXAMPLES.potter()));
+  }
+
   const keys = (o) => (o && typeof o === 'object' ? Object.keys(o).map((k) => k + ':' + keys(o[k])).join() : typeof o);
   ok('EN and TH have the same strings', keys(TEXT.en) === keys(TEXT.th));
   ok('Thai text wraps', wrapText('มะเร็งเต้านมและมะเร็งรังไข่ในครอบครัว').length > 1);
