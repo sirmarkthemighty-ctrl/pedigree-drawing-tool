@@ -1081,6 +1081,24 @@ function Panel({ onThal, t, lang, doc, lay, id, act, grow, fresh, setFresh, tab,
 
 /* ---------- Menus and toolbar on a computer ---------- */
 const DESK = '(min-width: 600px) and (min-height: 480px)', desk = () => window.matchMedia(DESK).matches;
+// Inside another website (Google Sites, for example) the frame can be taller than the phone's screen, which hides whatever is at its bottom.
+// The page cannot see its surroundings, but an IntersectionObserver without a root tells which part of the frame is on the screen, also across websites.
+const FRAMED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+function watchFrame() {
+  if (!FRAMED || !window.IntersectionObserver) return undefined;
+  const probe = document.createElement('i'), root = document.documentElement; let last = null, timer = 0;
+  probe.style.cssText = 'position:fixed;inset:0;pointer-events:none;visibility:hidden'; probe.setAttribute('aria-hidden', 'true'); document.body.appendChild(probe);
+  const fit = () => {
+    const H = window.innerHeight, on = last && last.isIntersecting && !desk(), view = on ? Math.max(Math.round(last.intersectionRect.bottom), Math.min(360, H)) : H, was = root.style.getPropertyValue('--view');
+    root.classList.toggle('cut', view < H - 3);
+    if (view < H - 3) root.style.setProperty('--view', `${view}px`); else root.style.removeProperty('--view');
+    if (was !== root.style.getPropertyValue('--view')) window.dispatchEvent(new Event('resize'));
+  };
+  const io = new IntersectionObserver((list) => { last = list[list.length - 1]; clearTimeout(timer); timer = setTimeout(fit, 80); }, { threshold: Array.from({ length: 101 }, (_, i) => i / 100) });
+  const again = () => { io.unobserve(probe); io.observe(probe); }, beat = setInterval(again, 1000); // between two thresholds nothing is reported, so look again now and then
+  io.observe(probe);
+  return () => { clearInterval(beat); clearTimeout(timer); io.disconnect(); probe.remove(); };
+}
 // One menu: the button and what drops from it. Arrow keys move inside, Escape closes, and an open menu follows the mouse along the bar.
 function Drop({ k, menu, setMenu, button, wideBox, children, follow }) {
   const box = useRef(null), open = menu === k, [dx, setDx] = useState(0);
@@ -1768,7 +1786,7 @@ function App() {
   const [ageAt, setAgeAt] = useState(0); // changes when the cursor should go to Age
   const [menu, setMenu] = useState(''); // the open menu, if any
   const [uid, setUid] = useState('');
-  const [wide, setWide] = useState(desk);
+  const [wide, setWide] = useState(desk), top = FRAMED && !wide; // in a frame the phone toolbar stands at the top, where it is always on the screen
   const view = useRef({}); // zoom and fit, given by the drawing
   const [rib, setRib] = useState('home'), [folded, setFolded] = useState(() => store('localStorage', 'ped-fold') === '1'), [peek, setPeek] = useState(false);
   useEffect(() => { if (!peek) return undefined; const f = (e) => { if (!e.target.closest || !e.target.closest('[data-ribbon-box],[data-tabs]')) { setPeek(false); setMenu(''); } }; document.addEventListener('pointerdown', f); return () => document.removeEventListener('pointerdown', f); }, [peek]);
@@ -1824,6 +1842,7 @@ function App() {
   const putNote = () => { setMenu(''); setLink(null); setHome(null); setGroup(null); setPlacing(!placing); };
   const fresh = useMemo(() => added.filter((x) => doc.people[x]), [added, doc]);
   useEffect(() => { setFresh([]); setUid(''); }, [sel]);
+  useEffect(watchFrame, []);
   useEffect(() => { const f = () => { setNarrow(window.innerWidth < 800); setWide(desk()); setRoom(room()); }; window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
   useEffect(() => { if (!menu) return undefined; const f = (e) => { if (!e.target.closest || !e.target.closest('[data-menu-box]')) setMenu(''); }; document.addEventListener('pointerdown', f); return () => document.removeEventListener('pointerdown', f); }, [menu]);
   const say = (text) => setToast({ text, k: Date.now() });
@@ -2033,7 +2052,7 @@ function App() {
   return (
     <>
       <div className="app flex flex-col bg-slate-100">
-        {!full && <header className="flex items-center justify-between gap-2 px-3 pt-2">
+        {!full && <header style={top ? { order: -2 } : undefined} className="flex items-center justify-between gap-2 px-3 pt-2">
           <div className={`flex items-center gap-2 min-w-0 ${wide ? 'flex-1' : ''}`}>
             <h1 className="shrink-0 text-lg md:text-xl font-extrabold text-slate-800 leading-tight">{t.title}</h1>
             {wide && <div role="group" aria-label={t.quickBar} className="flex items-center shrink-0">
@@ -2087,11 +2106,11 @@ function App() {
           {wide && <ZoomBar t={t} bus={bus} api={view} light={!!toast} />}
           {full && <button data-full-off onClick={() => setFullScreen(false)} className={`${BTN} h-7 px-2.5 shrink-0`}><Icon d={I.x} className="w-3.5 h-3.5" />{t.fullOut}</button>}
         </div>}
-        {!wide && <div data-phone-bar className="shrink-0 flex items-center gap-1 md:gap-1.5 px-3 py-2 border-t border-slate-200" role="toolbar" aria-label={t.title}>
+        {!wide && <div data-phone-bar={top ? 'top' : ''} style={top ? { order: -1 } : undefined} className={`shrink-0 flex items-center gap-1 md:gap-1.5 px-3 py-2 border-slate-200 ${top ? 'border-b' : 'border-t'}`} role="toolbar" aria-label={t.title}>
           <span data-menu-box className="relative flex-1 min-w-0 md:hidden">
             {tool('menu', I.menu, () => setMenu(menu ? '' : 'phone'), { 'aria-expanded': !!menu, 'aria-haspopup': 'true' })}
             {unsaved && <span className="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-orange-500 pointer-events-none" />}
-            {menu && <div data-menu className="menu absolute left-0 bottom-full mb-2 z-30 w-[calc(100vw-24px)] max-w-md max-h-[calc(100vh-140px)] overflow-y-auto p-3 space-y-3 rounded-xl border border-slate-200 bg-white shadow-sm">{phone.map(([head, list]) => (
+            {menu && <div data-menu className={`menu absolute left-0 ${top ? 'top-full mt-2' : 'bottom-full mb-2'} z-30 w-[calc(100vw-24px)] max-w-md max-h-[calc(var(--view,100vh)-140px)] overflow-y-auto p-3 space-y-3 rounded-xl border border-slate-200 bg-white shadow-sm`}>{phone.map(([head, list]) => (
               <div key={head} role="group" aria-label={head}><p className="px-1 pb-1 text-[11px] font-bold text-slate-500">{head}</p><div className="grid grid-cols-2 gap-1.5">{list.map((k) => files.find((f) => f[0] === k)).map(([k, ic, go]) => <button key={k} data-menu-item={k} onClick={() => { setMenu(''); go(); }} className="min-h-[44px] px-3 rounded-lg border border-slate-200 flex items-center gap-2.5 text-left text-[13px] font-semibold leading-tight text-slate-700 hover:bg-slate-50"><Icon d={ic} className="w-4 h-4 shrink-0" />{t[k]}</button>)}</div></div>))}</div>}
           </span>
           {files.slice(0, 3).map(([k, ic, go]) => tool(k, ic, go, { wide: true }))}

@@ -1,6 +1,8 @@
 // Windows for thalassaemia couples, the family assessment, the ecomap and page setup, and the right-click menu.
 // Built before app.jsx: nothing here runs until the app draws it.
 
+// The height on the screen: less than the window when a website shows this page in a frame that is too tall
+const viewH = () => parseInt(document.documentElement.style.getPropertyValue('--view'), 10) || window.innerHeight;
 function Pick({ label, value, options, onChange, ...rest }) {
   return <label className="block min-w-0"><Label>{label}</Label><select className={FIELD} value={value} onChange={(e) => onChange(e.target.value)} {...rest}>{options.map(([v, text]) => <option key={v} value={v}>{text}</option>)}</select></label>;
 }
@@ -150,7 +152,7 @@ const pageCss = (page) => { const one = pageBox(page), many = pageBox(page, 6); 
 // at = { x, y, id: a person, a line, a household or '', memo: a text note }
 function CtxMenu({ t, at, doc, lay, lang, run, onClose }) {
   const box = useRef(null), [page, setPage] = useState('main'), [pos, setPos] = useState([at.x, at.y]), p = doc.people[at.id];
-  useLayoutEffect(() => { const e = box.current, r = [e.offsetWidth, e.offsetHeight]; setPos([Math.max(8, Math.min(at.x, window.innerWidth - r[0] - 8)), Math.max(8, Math.min(at.y, window.innerHeight - r[1] - 8))]); const b = e.querySelector('button:not(:disabled)'); if (b) b.focus({ preventScroll: true }); }, [at, page]);
+  useLayoutEffect(() => { const e = box.current, r = [e.offsetWidth, e.offsetHeight]; setPos([Math.max(8, Math.min(at.x, window.innerWidth - r[0] - 8)), Math.max(8, Math.min(at.y, viewH() - r[1] - 8))]); const b = e.querySelector('button:not(:disabled)'); if (b) b.focus({ preventScroll: true }); }, [at, page]);
   useEffect(() => { const f = (e) => { if (!box.current || !box.current.contains(e.target)) onClose(); }; document.addEventListener('pointerdown', f, true); window.addEventListener('resize', onClose); return () => { document.removeEventListener('pointerdown', f, true); window.removeEventListener('resize', onClose); }; }, []);
   const keys = (e) => {
     e.stopPropagation(); // letters and Escape belong to the menu while it is open
@@ -179,7 +181,7 @@ function CtxMenu({ t, at, doc, lay, lang, run, onClose }) {
     return <>{item('note', I.note, t.note, run.note)}{item('entry', I.entry, t.entry, run.entry)}{item('selAll', I.fit, t.selAll, run.selAll)}{rule}{item('fit', I.fit, t.fit, run.fit)}{item('copy', I.copy, t.copy, run.copy)}{item('export', I.print, t.export, run.export)}</>;
   };
   return (
-    <div ref={box} data-ctx-menu role="menu" aria-label={p ? placeName(lay, at.id) : t.menu} onKeyDown={keys} onContextMenu={(e) => e.preventDefault()} style={{ left: pos[0], top: pos[1] }} className="menu fixed z-40 w-60 max-h-[calc(100vh-16px)] overflow-y-auto p-1.5 rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div ref={box} data-ctx-menu role="menu" aria-label={p ? placeName(lay, at.id) : t.menu} onKeyDown={keys} onContextMenu={(e) => e.preventDefault()} style={{ left: pos[0], top: pos[1] }} className="menu fixed z-40 w-60 max-h-[calc(var(--view,100vh)-16px)] overflow-y-auto p-1.5 rounded-xl border border-slate-200 bg-white shadow-sm">
       {p && <p className="px-2.5 pt-1 pb-1.5 text-[11px] font-bold text-slate-600">{placeName(lay, at.id)} {at.id === doc.proband ? t.proband : relationTo(doc, at.id, lang)}{page === 'tie' && <span className="block font-normal">{t.lineTo}</span>}</p>}
       {body()}
     </div>

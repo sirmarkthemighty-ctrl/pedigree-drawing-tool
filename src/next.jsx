@@ -122,7 +122,7 @@ function Tour({ t, wide, me, show, onClose }) {
     if (e.key === 'Escape') onClose(); else if (e.key === 'ArrowRight' && i < n - 1) go(i + 1); else if (e.key === 'ArrowLeft' && i) go(i - 1);
     if (e.key === 'Tab') { const f = [...card.current.querySelectorAll('button')], a = document.activeElement; if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } }
   };
-  const W = window.innerWidth, H = window.innerHeight, w = Math.min(340, W - 24), pad = 6, mid = [(W - w) / 2, (H - tall) / 2];
+  const W = window.innerWidth, H = viewH(), w = Math.min(340, W - 24), pad = 6, mid = [(W - w) / 2, (H - tall) / 2];
   const pos = !at ? mid : [Math.max(12, Math.min(W - w - 12, at[0] + at[2] / 2 - w / 2)), at[1] + at[3] + pad + 12 + tall < H ? at[1] + at[3] + pad + 12 : at[1] - pad - 12 - tall > 8 ? at[1] - pad - 12 - tall : mid[1]];
   return (
     <div role="dialog" aria-modal="true" aria-label={t.tourT} data-tour={i} onKeyDown={keys} className="fixed inset-0 z-50 overflow-hidden">
