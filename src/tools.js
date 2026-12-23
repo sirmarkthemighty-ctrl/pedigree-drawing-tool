@@ -75,7 +75,7 @@ function keepNumbers(part, full) {
    AR  parent and child can both be affected when the other parent is a carrier (pseudodominance: Tarp 2000, PMID 11107991)
    X   females are affected to a very variable degree, so "recessive" and "dominant" are only the two ends (Dobyns 2004, doi 10.1002/ajmg.a.30123);
        haemophilia carriers can bleed (Garagiola 2021, doi 10.1038/s41431-020-00742-4)
-   MT  passed on by the mother, who can be well with a low level of the mutation, or a new mutation (Ng 2021, doi 10.1093/hmg/ddab156)
+   MT  passed on by the mother, who can be well with a low level of the mutation, or a new mutation (Bernardino Gomes 2021, doi 10.1093/hmg/ddab156)
     not = people the pattern cannot explain without a new mutation,
    a carrier without illness or another father; rare = people it explains only with a coincidence. */
 const PATTERNS = ['AD', 'AR', 'XR', 'XD', 'MT'], MANY_CAUSES = ['dm', 'htn', 'chd', 'stroke', 'lipid', 'asthma'];
