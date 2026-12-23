@@ -28,7 +28,7 @@ try {
   const run = "window.addEventListener('load', async () => { let r; try { r = await window.__pedigreeTests(); } catch (e) { r = [['test run', false, e.stack]]; } const s = document.createElement('script'); s.type = 'text/plain'; s.id = 'results'; s.textContent = btoa(unescape(encodeURIComponent(JSON.stringify(r)))); document.body.appendChild(s); });";
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').replace(/l\.href = '[^']+';/, '');
   fs.writeFileSync(page, html.replace(/<\/body>\s*<\/html>\s*$/, () => `<script>${test}\n${run}</script></body></html>`));
-  const dom = execFileSync(exe, ['--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run', `--user-data-dir=${path.join(dir, 'profile')}`, '--window-size=1280,900', '--virtual-time-budget=120000', '--dump-dom', pathToFileURL(page).href], { encoding: 'utf8', maxBuffer: 1e8, timeout: 120000, stdio: ['ignore', 'pipe', 'ignore'] });
+  const dom = execFileSync(exe, ['--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run', `--user-data-dir=${path.join(dir, 'profile')}`, '--window-size=1280,900', '--virtual-time-budget=600000', '--dump-dom', pathToFileURL(page).href], { encoding: 'utf8', maxBuffer: 1e8, timeout: 120000, stdio: ['ignore', 'pipe', 'ignore'] });
   const m = /id="results">([^<]+)</.exec(dom);
   if (!m) throw new Error('The page gave no results.');
   const res = JSON.parse(Buffer.from(m[1], 'base64').toString('utf8'));

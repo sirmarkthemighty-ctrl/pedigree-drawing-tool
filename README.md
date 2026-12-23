@@ -12,6 +12,7 @@ It is a drawing aid for healthcare professionals. Check the pedigree against the
 - Family templates, copying a symbol style, showing part of a family and the inheritance pattern check are in `src/tools.js`. The pattern check uses one-gene rules, with the papers they were checked against listed there, and is a teaching aid.
 - The donation QR picture is `src/donate-qr.jpg`; the build puts it into the page.
 - The chance for a couple’s next child (one gene, exact, also for related partners) and the family timeline are in `src/next.js`, with the assumptions and the source listed there. The chance is a teaching aid and does not replace genetic counselling. Their windows, sending to another app and the guided tour are in `src/next.jsx`.
+- On a phone inside another website (for example a whole-page embed in Google Sites) the toolbar stands at the top and the app fits the part of the frame that is on the screen (`watchFrame` in `src/app.jsx`).
 - Thalassaemia couple risk, the family life cycle, the family APGAR and the ecomap, with their sources, are in `src/family.js`. The questionnaire wording of the family APGAR is not included.
 
 ## Files
