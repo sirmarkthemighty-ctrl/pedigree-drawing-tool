@@ -61,7 +61,7 @@ html.theme-fade * { transition: background-color .3s ease, color .3s ease, borde
 .canvas:not(.linking) [data-text]:hover { text-decoration: underline; }
 /* Text notes: click to edit, drag to move */
 .canvas .memo { cursor: move; outline: none; }
-.canvas .memo:focus-visible rect { stroke: #6366f1; stroke-width: 2.5; }
+.canvas .memo:focus-visible rect, .canvas .memo:focus-visible .paper { stroke: #6366f1; stroke-width: 2.5; }
 .canvas .line { cursor: pointer; outline: none; }
 .canvas .line .glow { opacity: 0; transition: opacity .2s ease; pointer-events: none; }
 .canvas .line:hover .glow { opacity: .18; }

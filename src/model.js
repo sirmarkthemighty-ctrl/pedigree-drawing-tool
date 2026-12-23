@@ -16,7 +16,7 @@ const ART = ['egg', 'sperm', 'gest'];
 // Look of the drawing: '' is the standard font and black. person.color colours one symbol, doc.look.color all text.
 const FONTS = ['', 'arial', 'times', 'sarabun'], COLORS = ['', 'grey', 'red', 'orange', 'green', 'teal', 'blue', 'purple'], SIZES = { s: 0.85, '': 1, l: 1.2, xl: 1.4 };
 // Free text on the drawing keeps its distance (dx, dy) from the person nearest to it, so it moves along when the family grows
-const MAX_MEMOS = 60, MEMO_TEXT = 300;
+const MAX_MEMOS = 60, MEMO_TEXT = 300, STICKY = { yellow: ['#fef08a', '#ca8a04'], pink: ['#fbcfe8', '#db2777'], blue: ['#bae6fd', '#0284c7'], green: ['#bbf7d0', '#16a34a'] }; // sticky notes: paper, edge
 
 const blankPerson = (id, sex) => ({
   id, sex, name: '', age: '', status: 'alive', aff: {}, gene: '', adopted: '', consultand: false,
@@ -366,7 +366,7 @@ function parseDoc(text) {
   (Array.isArray(r.memos) ? r.memos : []).slice(0, MAX_MEMOS).forEach((s) => {
     const n = (v) => (Number.isFinite(v) ? Math.max(-20000, Math.min(20000, Math.round(v))) : 0);
     if (!s || !known(s.near)) throw new Error('broken link');
-    if (str(s.text).trim()) d.memos.push({ id: extraId(s.id, 'm'), text: str(s.text).slice(0, MEMO_TEXT), near: s.near, dx: n(s.dx), dy: n(s.dy) });
+    if (str(s.text).trim()) d.memos.push({ id: extraId(s.id, 'm'), text: str(s.text).slice(0, MEMO_TEXT), near: s.near, dx: n(s.dx), dy: n(s.dy), color: pick(s.color, Object.keys(STICKY), '') });
   });
   (Array.isArray(r.eco) ? r.eco : []).slice(0, MAX_ECO).forEach((s) => {
     if (!s || !ECO_KINDS.includes(s.kind)) throw new Error('broken link');
@@ -748,9 +748,10 @@ const roomLines = (n, k) => (k === 1 ? n : Math.max(0, Math.ceil((10 * (k - 1) +
 const rooms = (d, labels) => { const k = SIZES[d.look.size]; return k === 1 ? labels : Object.fromEntries(Object.keys(labels).map((x) => [x, Array(roomLines(labels[x].length, k)).fill('')])); };
 const pen = { c: null };
 const textWidth = (s, px, face) => { pen.c = pen.c || document.createElement('canvas').getContext('2d'); pen.c.font = `${px}px ${face}`; return pen.c.measureText(s).width; };
-// Size and lines of a text note
+// Size and lines of a text note, or of a sticky note (one with a colour): never smaller than a small square
 function memoBox(d, m) {
-  const px = 11 * SIZES[d.look.size], lines = m.text.split('\n').flatMap((x) => (x.trim() ? wrapText(x, 30) : ['']));
+  const px = 11 * SIZES[d.look.size], lines = m.text.split('\n').flatMap((x) => (x.trim() ? wrapText(x, m.color ? 22 : 30) : ['']));
+  if (m.color) return { lines, px, w: Math.ceil(Math.max(90, ...lines.map((x) => textWidth(x, px, FACE[d.look.font])))) + 20, h: Math.max(84, Math.ceil(lines.length * px * 1.27) + 30) };
   return { lines, px, w: Math.ceil(Math.max(20, ...lines.map((x) => textWidth(x, px, FACE[d.look.font])))) + 16, h: Math.ceil(lines.length * px * 1.27) + 11 };
 }
 const placeMemos = (memos, pos) => memos.map((m) => ({ ...m, x: pos[m.near].x + m.dx, y: pos[m.near].y + m.dy }));
