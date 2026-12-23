@@ -93,7 +93,7 @@ function linkPartners(d, a, b) {
   return true;
 }
 /* Partners who are relatives. [n, m]: steps up from the person, and from the partner, to the couple they both come from. */
-const KIN = { c1: [2, 2], c2: [3, 3], cc: [2, 3], pc: [3, 2], ua: [2, 1], nn: [1, 2] };
+const KIN = { sb: [1, 1], c1: [2, 2], c2: [3, 3], cc: [2, 3], pc: [3, 2], ua: [2, 1], nn: [1, 2] };
 // Draws the shared ancestors. uid: an existing couple, or '' to add a partner. mine, theirs: the parent (0 father, 1 mother) each is related through.
 // Returns { union, added } or false when the drawn families cannot be joined that way.
 function joinKin(d, id, uid, kind, mine, theirs) {
