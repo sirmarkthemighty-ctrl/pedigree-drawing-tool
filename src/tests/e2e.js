@@ -537,6 +537,20 @@ window.__pedigreeTests = async () => {
     ok('quick entry works from one person', (() => { const q = newDoc('F'); readEntries('mgf d 80; husband 40; son 10; paternal half brother 20', q).forEach((e) => putEntry(q, e)); return !check(q) && Object.values(q.people).length === 9; })());
   }
 
+  // made-up clinical families and practice
+  {
+    const fit = (q) => { const x = practiceDoc(q, 'x'); return Object.fromEntries(patternCheck(x, x.conditions[0].id).rows.map((r) => [r.k, r.fit])); };
+    PRACTICE.forEach((q) => { const x = q.build(), y = practiceDoc(q, 'x'); ok(`practice ${q.k} is a valid family`, !check(x) && !throws(() => parseDoc(JSON.stringify(x))) && !check(y));
+      ok(`practice ${q.k} has an explanation and a source`, [TEXT.en, TEXT.th].every((t) => typeof t.prWhy[q.k] === 'string' && (t.prWhy[q.k] || q.k === 'fhs')) && practiceRef()[q.k].every((r) => /^https:/.test(r[1])));
+      if (q.ask === 'inh') { const f = fit(q); ok(`practice ${q.k}: the rules allow the answer`, f[q.ans] === 'yes', JSON.stringify(f)); ok(`practice ${q.k} hides carriers, blood types and the name`, Object.values(y.people).every((p) => !Object.keys(p.car).length && !p.thA && !p.thB) && y.conditions.every((c) => c.name === 'x' && !c.code)); } });
+    ok('every pattern is asked once', PRACTICE.filter((q) => q.ask === 'inh').map((q) => q.ans).sort().join() === [...PATTERNS].sort().join());
+    const P = Object.fromEntries(PRACTICE.map((q) => [q.k, q])), rules = (q) => [...new Set(familyCriteria(q.build()).hits.map((h) => h.rule))].join();
+    ok('criteria answers', rules(P.fhs) === 'fhs' && rules(P.lynch) === 'fhs,lynch' && rules(P.heart) === 'heart' && practiceAnswer(P.none) === 'no' && practiceAnswer(P.lynch) === 'yes');
+    ok('marks: right, near, wrong', practiceMark(P.midd, 'MT') === 'right' && practiceMark(P.midd, 'AD') === 'near' && practiceMark(P.hd, 'XR') === 'wrong' && practiceMark(P.hd, 'AR') === 'wrong' && practiceMark(P.none, 'yes') === 'wrong');
+    const th = buildThal(), u = Object.values(th.unions).pop(); ok('thalassaemia example: 1 in 4 for the next child', thalRisk(th.people[u.a], th.people[u.b]).severe === 4);
+    ok('typed disease names are translated', nameDx(buildHD(), TEXT.th).conditions[0].name === TEXT.th.exDx['Huntington disease']);
+  }
+
   // years of life
   {
     const v = EXAMPLES.victoria(), bad = Object.values(v.people).filter((p) => { const m = /^(\d{4})–(\d{4})$/.exec(p.lived); return m ? ![0, 1].includes(m[2] - m[1] - p.age) : p.name !== 'Maurice'; });
@@ -802,6 +816,13 @@ window.__pedigreeTests = async () => {
       $('[data-ex=oedipus]').click(); await wait(); ok('an example opens at once when nothing is unsaved', !$('[role=dialog]') && names().includes('Oedipus')); $('[data-tool=undo]').click(); await wait(); ok('after undo the earlier drawing is back and unsaved', names().includes('Leopold') && !!$('[data-unsaved]'));
       await menu('insert', 'example'); $('[data-ex=oedipus]').click(); await tick(); ok('an unsaved drawing: asks first', !!$('[data-ex-save]') && names().includes('Leopold')); $('[data-ex-back]').click(); await tick(); ok('back to the list, nothing changed', !!$('[data-ex=oedipus]') && names().includes('Leopold'));
       const was = HTMLAnchorElement.prototype.click, files = []; HTMLAnchorElement.prototype.click = function () { files.push(this.download); }; $('[data-ex=oedipus]').click(); await tick(); $('[data-ex-save]').click(); await wait(); HTMLAnchorElement.prototype.click = was; ok('saves the drawing, then opens the example', files.length === 1 && /json$/.test(files[0]) && names().includes('Oedipus') && !$('[data-unsaved]'), files); $('[data-tool=undo]').click(); await wait(); }
+    { // practice
+      const was = sessionStorage.getItem('ped-doc'); await menu('help', 'practice'); ok('practice opens with a family', !!$('[data-pr]') && all('[data-pr-pic] svg text').length > 8 && !$('[data-pr-next]'));
+      let right = 0; for (let n = 0; n < PRACTICE.length; n++) { const q = PRACTICE.find((x) => x.k === $('[data-pr]').dataset.pr), good = n % 2 === 0, x = good ? practiceAnswer(q) : (q.ask === 'inh' ? PATTERNS : ['yes', 'no']).find((k) => k !== practiceAnswer(q));
+        const before = $('[role=dialog]').textContent; if (q.ask === 'inh' && !/the disease/.test(before)) ok(`the name is hidden in ${q.k}`, false); $(`[data-pr-pick=${x}]`).click(); await tick(); right += good; if ((($('[data-pr-mark]') || { dataset: {} }).dataset.prMark === 'right') !== good) ok(`practice marks ${q.k}`, false, x);
+        if (n === 0) { { const other = all('[data-pr-pick]').find((e) => e.dataset.prPick !== x); other.click(); await tick(); ok('an answer cannot be changed', $(`[data-pr-pick=${x}]`).getAttribute('aria-pressed') === 'true' && other.getAttribute('aria-pressed') === 'false'); } }
+        $('[data-pr-next]').click(); await tick(); }
+      ok('the score is right', $('[data-pr-result]').textContent === TEXT.en.prDone(right, PRACTICE.length), $('[data-pr-result]').textContent); $('[data-pr-again]').click(); await tick(); ok('practice starts again', $('[data-pr-score]').textContent === '0 correct'); $('[role=dialog] button[aria-label]').click(); await wait(); ok('practice leaves the drawing alone', sessionStorage.getItem('ped-doc') === was && !$('[role=dialog]')); }
     { // sticky notes
       const note = () => $('.canvas [data-sticky]'), put = async (k) => { await menu('insert', k); const r = $('.canvas svg').getBoundingClientRect(), at = { bubbles: true, clientX: r.left + 90, clientY: r.top + 60, pointerId: 1, pointerType: 'mouse', button: 0 }, e = $('.canvas svg'); e.dispatchEvent(new PointerEvent('pointerdown', at)); e.dispatchEvent(new PointerEvent('pointerup', at)); await wait(); };
       const write = async (v) => { const e = $('[data-text-edit] textarea'); Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(e, v); e.dispatchEvent(new Event('input', { bubbles: true })); await tick(); };

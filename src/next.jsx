@@ -107,6 +107,48 @@ function TimeModal({ t, lang, doc, lay, ev, view, setView, names, onEvent, onPer
   );
 }
 
+/* ---------- Practice ---------- */
+const practiceRef = () => ({
+  hd: [['Oosterloo 2024', 'https://doi.org/10.3233/JHD-231523'], ['Quarrell 2018', 'https://doi.org/10.1002/ajmg.b.32582']], thal: [['Fucharoen 2011', 'https://pubmed.ncbi.nlm.nih.gov/22089614/']],
+  midd: [['Chaudhry 2026', 'https://doi.org/10.1111/dom.70240'], ['Tan 2026', 'https://doi.org/10.1016/j.ymgme.2026.110326']], xr: [['Dobyns 2004', 'https://doi.org/10.1002/ajmg.a.30123']], xld: [['Kamenický 2024', 'https://doi.org/10.1016/S0140-6736(24)01305-9']],
+  fhs: [RULE_REF.fhs], lynch: [RULE_REF.lynch], heart: [RULE_REF.heart], none: [RULE_REF.fhs, RULE_REF.heart],
+}); // a function: RULE_REF is defined further down in the built file
+function PracticeModal({ t, lang, onClose }) {
+  const [list, setList] = useState(() => shuffled(PRACTICE)), [i, setI] = useState(0), [got, setGot] = useState(''), [score, setScore] = useState(0), [big, setBig] = useState(false), top = useRef(null), end = i >= list.length, q = list[Math.min(i, list.length - 1)];
+  const pic = useMemo(() => {
+    const d = named(nameDx(got ? q.build() : practiceDoc(q, t.prDx), t), t); d.ties = []; d.homes = []; d.look = { font: '', color: '', size: 'l' };
+    // short labels: the disease is named in the key, and beside the age only when there are several
+    const words = (p) => [p.age && (p.status === 'dead' ? `${t.dAt} ${p.age}` : withUnit(p.age, t)), ...d.conditions.filter((c) => p.aff[c.id]).map((c) => `${t.dxAt} ${d.conditions.length > 1 ? `${c.name} ` : ''}${p.aff[c.id]}`), ...thalWords(p, t)].filter(Boolean).flatMap((s) => wrapText(s, 14));
+    const labels = Object.fromEntries(Object.values(d.people).map((p) => [p.id, words(p)])), lay = layout(d, rooms(d, labels));
+    return { d, labels, lay, hits: q.ask === 'crit' ? familyCriteria(d).hits : [] };
+  }, [q, !got, t]);
+  const b = pic.lay.box, box = [b.x, b.y, b.w, b.h], go = (n) => { setGot(''); setI(n); setTimeout(() => { if (top.current) top.current.focus(); }, 0); };
+  const pick = (x) => { if (got) return; setGot(x); if (practiceMark(q, x) === 'right') setScore(score + 1); };
+  const mark = got && practiceMark(q, got), ans = practiceAnswer(q), text = (x) => (q.ask === 'inh' ? t.inhT[x] : x === 'yes' ? t.prYes : t.prNo);
+  const fits = useMemo(() => { if (q.ask !== 'inh') return {}; const d = practiceDoc(q, 'x'); return Object.fromEntries(patternCheck(d, d.conditions[0].id).rows.map((r) => [r.k, r.fit])); }, [q]);
+  if (end) return (
+    <Modal key="end" title={t.prT} t={t} onClose={onClose} footer={<div className="flex gap-1.5 justify-end"><button data-pr-again onClick={() => { setList(shuffled(PRACTICE)); setScore(0); go(0); }} className={`${BTN} h-10 px-3`}>{t.prAgain}</button><button className={PRIMARY} onClick={onClose}>{t.done}</button></div>}>
+      <p data-pr-result className="text-2xl font-extrabold text-slate-800">{t.prDone(score, list.length)}</p><p className="text-sm text-slate-700">{t.prDoneNote}</p>
+    </Modal>
+  );
+  return (
+    <Modal key="ask" title={t.prT} t={t} onClose={onClose} size="max-w-2xl" footer={got ? <div className="flex justify-end"><button data-pr-next className={PRIMARY} onClick={() => go(i + 1)}>{i + 1 < list.length ? t.prNext : t.prEnd}</button></div> : undefined}>
+      <div className="flex justify-between text-xs font-bold text-slate-600"><span>{t.prN(i + 1, list.length)}</span><span data-pr-score>{t.prScore(score)}</span></div>
+      <h3 ref={top} tabIndex={-1} data-pr={q.k} className="text-base font-extrabold text-slate-800 outline-none">{t.prAsk[q.ask]}</h3>
+      <div data-pr-pic role="group" tabIndex={0} aria-label={t.prZoom} className="relative rounded-lg border border-slate-200 overflow-x-auto preview"><svg className={`practice${big ? ' big' : ''}`} color="#0f172a" viewBox={box.join(' ')} style={{ '--w': `${box[2]}px` }}><Drawing doc={pic.d} lay={pic.lay} labels={pic.labels} t={t} ink="#0f172a" paper="#ffffff" uid="pr" /></svg></div>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-700"><span data-pr-key className="contents">{pic.d.conditions.map((c, n) => <span key={c.id} className="flex items-center gap-1.5"><svg className="w-4 h-4 shrink-0" viewBox="-8 -8 16 16"><rect x="-8" y="-8" width="16" height="16" fill="#ffffff" /><path d={sector(n, pic.d.conditions.length, 7)} fill="#0f172a" /><rect x="-7" y="-7" width="14" height="14" fill="none" stroke="#0f172a" strokeWidth="1.4" /></svg>{c.name}</span>)}{Object.values(pic.d.people).some((p) => Object.keys(p.car).length > 0) && <span>{t.carrierK}</span>}</span><button type="button" data-pr-big aria-pressed={big} onClick={() => setBig(!big)} className={`${BTN} h-9 px-2.5 ml-auto`}><Icon d={big ? I.minus : I.plus} className="w-3.5 h-3.5" />{big ? t.prSmall : t.prBig}</button></div>
+      {!got && <p className="text-[11px] text-slate-600">{t.prHint}</p>}
+      <div className="grid gap-1.5" role="group" aria-label={t.prAsk[q.ask]}>{(q.ask === 'inh' ? PATTERNS : ['yes', 'no']).map((x) => <button key={x} type="button" data-pr-pick={x} aria-pressed={got === x} aria-disabled={!!got} onClick={() => pick(x)} className={`min-h-[42px] px-3 rounded-lg border text-left text-sm font-semibold flex items-center justify-between gap-2 ${got && x === ans ? 'bg-emerald-50 border-emerald-600 text-emerald-700' : got === x ? 'bg-amber-50 border-amber-600 text-amber-800' : `bg-white border-slate-200 text-slate-700 ${got ? '' : 'hover:bg-slate-50'}`}`}><span>{text(x)}</span>{got && <span className="shrink-0 flex items-center gap-1 text-xs">{x === ans ? <Icon d={I.check} className="w-4 h-4" /> : q.ask === 'inh' ? t.inhFit[fits[x]] : null}</span>}</button>)}</div>
+      <div role="status">{got && <div data-pr-mark={mark} className="space-y-2">
+        <p className="text-sm font-extrabold text-slate-800">{t.prMark[mark]}{mark !== 'right' && `. ${t.prIs(text(ans))}`}</p>
+        {[...new Set(pic.hits.map((h) => h.rule))].map((r) => <div key={r} className="text-sm text-slate-700"><b>{t.rule[r]}</b><ul className="list-disc pl-5">{pic.hits.filter((h) => h.rule === r).map((h) => <li key={h.q}>{h.q > 0 && `${t.fhsQ[h.q]}: `}{h.who.map((x) => relationTo(pic.d, x, lang)).join(', ')}</li>)}</ul></div>)}
+        {t.prWhy[q.k] && <p className="text-sm text-slate-700">{t.prWhy[q.k]}</p>}
+        <p className="text-[11px] text-slate-600">{t.prSrc} {practiceRef()[q.k].map(([a, u], n) => <React.Fragment key={u}>{n > 0 && ', '}<a className="text-indigo-600 underline" href={u} target="_blank" rel="noopener noreferrer">{a}</a></React.Fragment>)}</p>
+      </div>}</div>
+    </Modal>
+  );
+}
+
 /* ---------- Guided tour ---------- */
 // A drawing that is zoomed far out has no + buttons: then the buttons for adding relatives are shown instead.
 // show(i) prepares the screen for step i. The ring follows its target, because the drawing and the panels still move.
