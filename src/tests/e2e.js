@@ -397,7 +397,7 @@ window.__pedigreeTests = async () => {
   }
   // partners who are relatives
   {
-    const want = { c1: ['2,2', 1 / 16], c2: ['3,3', 1 / 64], cc: ['2,3', 1 / 32], pc: ['2,3', 1 / 32], ua: ['1,2', 1 / 8], nn: ['1,2', 1 / 8] }, wrong = [];
+    const want = { sb: ['1,1', 1 / 4], c1: ['2,2', 1 / 16], c2: ['3,3', 1 / 64], cc: ['2,3', 1 / 32], pc: ['2,3', 1 / 32], ua: ['1,2', 1 / 8], nn: ['1,2', 1 / 8] }, wrong = [];
     Object.keys(want).forEach((k) => [0, 1].forEach((x) => [0, 1].forEach((y) => ['new', 'partner', 'parents'].forEach((how) => ['M', 'F'].forEach((sex) => {
       const g = buildFamily({ ...none, sex, brothers: 1, pUncles: 1 }); let id = 'p1', uid = '';
       if (how === 'partner') { addPartner(g, id); uid = unionsOf(g, id)[0].id; addChild(g, id, 'M'); }
@@ -409,6 +409,7 @@ window.__pedigreeTests = async () => {
       if (c || kinship(g, u.a, u.b).join() !== want[k][0] || kinCoef(g, u.a, u.b) !== want[k][1] || sharedCount(g, u.a, u.b) !== 2 || !isConsang(g, u) || throws(() => parseDoc(JSON.stringify(g)))) wrong.push(k + x + y + how + sex + c);
     })))));
     ok('every kind of related partner is drawn with the right relationship and F', !wrong.length, wrong.slice(0, 6).join());
+    { const g = newDoc('F'), r = joinKin(g, 'p1', '', 'sb', 0, 0), q = r.added, u = parentsOf(g, 'p1'); ok('a brother as partner: both joined to new parents', u && u === parentsOf(g, q) && g.people[q].sex === 'M' && Object.keys(g.people).length === 4 && kinName(g, unionsOf(g, 'p1')[0], TEXT.en) === 'siblings' && !check(g)); }
     const g = buildFamily(none), [fa, mo] = fatherMother(g, parentsOf(g, 'p1'));
     ok('parents who are 1st cousins', joinKin(g, fa, parentsOf(g, 'p1').id, 'c1', 0, 1) && kinCoef(g, fa, mo) === 1 / 16);
     ok('double 1st cousins: F = 1/8', joinKin(g, fa, parentsOf(g, 'p1').id, 'c1', 1, 0) && kinCoef(g, fa, mo) === 1 / 8 && kinName(g, parentsOf(g, 'p1'), TEXT.en) === 'double 1st cousins', kinName(g, parentsOf(g, 'p1'), TEXT.en));
@@ -605,6 +606,9 @@ window.__pedigreeTests = async () => {
     const n = all('.canvas [data-person]').length;
     $('[data-kin]').open = true; $('[data-kin] [data-kin-draw]').click(); await tick();
     ok('a cousin as partner is added with the shared ancestors', $('[data-quick-age]') && all('.canvas [data-person]').length > n + 1 && $('[data-f]').textContent.includes('1/16') && $('#sheet').textContent.includes('1st'), $('[data-f]') && $('[data-f]').textContent);
+    $('[data-tool=undo]').click(); await tick(); $('[data-tab=fam]').click(); await tick();
+    $('[data-kin]').open = true; [...$('[data-kin]').querySelectorAll('button')].find((x) => x.textContent === 'Brother or sister').click(); await tick(); $('[data-kin] [data-kin-draw]').click(); await tick();
+    ok('a brother or sister as partner is added beside the parents already drawn', all('.canvas [data-person]').length === n + 1 && $('[data-f]').textContent.includes('1/4') && $('#sheet').textContent.includes('siblings'), $('[data-f]') && $('[data-f]').textContent);
     $('[data-tool=undo]').click(); await tick();
   }
   {
