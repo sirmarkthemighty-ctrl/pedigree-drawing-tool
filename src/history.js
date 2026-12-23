@@ -56,6 +56,7 @@ function summaryText(raw, lang, notes) {
     if (!bornP(p)) out.push(`${low(t[p.status])}${p.age ? ` (${p.age})` : ''}`);
     d.conditions.forEach((c) => { if (c.id in p.aff) out.push(`${c.code ? low(c.name) : c.name}${at(p.aff[c.id])}`); });
     d.conditions.forEach((c) => { if (c.id in p.car) out.push(t.sCar(c.code ? low(c.name) : c.name)); });
+    thalWords(p, t).forEach((x) => out.push(x));
     if (p.gene) out.push(low(t[p.gene]));
     if (p.adopted) out.push(low(t[p.adopted]));
     if (p.neg.length) out.push(t.sNot(p.neg.map((x) => (t.dx[x] ? low(t.dx[x]) : x))));
@@ -77,7 +78,9 @@ function summaryText(raw, lang, notes) {
   });
   [['well', t.sWell], ['unknown', t.sUnk], ['', t.sNoRec]].forEach(([k, label]) => { if (group[k].length) lines.push(line(label, group[k])); });
   Object.values(d.unions).filter((u) => isConsang(d, u)).forEach((u) => { const x = (y) => (y === me ? low(t.sPatient) : relationTo(d, y, lang)); lines.push(line(t.consang, [`${x(u.a)} ${t.sAnd} ${x(u.b)}${kinName(d, u, t) || u.degree ? ` (${kinName(d, u, t) || u.degree})` : ''}`])); });
+  Object.values(d.unions).forEach((u) => { const r = thalRisk(P[u.a], P[u.b]).severe, x = (y) => (y === me ? low(t.sPatient) : relationTo(d, y, lang)); if (r) { const [a, b] = oneIn(r, 16); lines.push(line(t.thSum, [`${x(u.a)} ${t.sAnd} ${x(u.b)}: ${a === b ? t.thAll : t.inN(a, b)}`])); } });
   askedLines(d, t).forEach(([a, b]) => lines.push(line(a, [b])));
+  famLines(d, t).forEach(([a, b]) => lines.push(line(a, [b])));
   const met = [...new Set(familyCriteria(d).hits.map((h) => h.rule))];
   if (met.length) lines.push(line(t.sMet, met.map((k) => t.rule[k])));
   return `${t.sHead}${d.meta.date ? ` (${d.meta.date})` : ''}\n${lines.join('\n')}`;
