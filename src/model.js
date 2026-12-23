@@ -21,7 +21,7 @@ const MAX_MEMOS = 60, MEMO_TEXT = 300;
 const blankPerson = (id, sex) => ({
   id, sex, name: '', age: '', status: 'alive', aff: {}, gene: '', adopted: '', consultand: false,
   count: 1, twin: '', zyg: '', notes: '', eth: '', place: '', reviewed: false, // * in the 2022 standard: documented evaluation, records reviewed
-  car: {}, birth: '', childless: '', reason: '', smoke: '', drink: '', job: '', carer: false, color: '', nudge: 0,
+  car: {}, birth: '', childless: '', reason: '', smoke: '', drink: '', job: '', lived: '', carer: false, color: '', nudge: 0,
   health: '', neg: [], // health: ''|'well' (asked, nothing known)|'unknown'; neg: conditions asked about and not present, by code or in words
 });
 const HEALTH = ['', 'well', 'unknown'], ASK = [...DX_CODES, 'cancer']; // ASK: questions for the whole family, doc.asked = {code: 'no'|'unk'}; doc.unk = father's, mother's side not known
@@ -313,7 +313,7 @@ function parseDoc(text) {
   Object.keys(r.people).forEach((id) => {
     note(id);
     const s = r.people[id] || {}, p = blankPerson(id, pick(s.sex, ['M', 'F', 'U'], 'U'));
-    ['name', 'age', 'notes', 'eth', 'place', 'reason', 'job'].forEach((k) => { p[k] = str(s[k]); });
+    ['name', 'age', 'notes', 'eth', 'place', 'reason', 'job', 'lived'].forEach((k) => { p[k] = str(s[k]); });
     p.status = pick(s.status, STATUSES, 'alive');
     p.gene = pick(s.gene, ['carrier', 'presym'], '');
     p.adopted = pick(s.adopted, ['in', 'out'], '');
@@ -629,11 +629,15 @@ function positions(d, rows) {
       let s = 0, w = 0;
       const pull = (dx, k) => { s += dx * k; w += k; };
       if (par[p]) pull(mid(par[p]) - centre(par[p]), wUp);
+      if (par[p] && par[p].children.length > 1) { // someone far out is drawn back to their brothers and sisters, or the branches could drift apart for ever
+        const o = par[p].children.filter((c) => c !== p).map((c) => x[c]), lo = Math.min(...o) - GX * 3, hi = Math.max(...o) + GX * 3;
+        if (x[p] < lo || x[p] > hi) pull((x[p] < lo ? lo : hi) - x[p], 0.5);
+      }
       (mates[p] || []).forEach((u) => {
         if (side[u.id]) { if (side[u.id].low === p && u.children.length) pull(centre(u) - mid(u), wDown); return; }
-        const q = partnerIn(u, p), gap = x[q] - x[p];
+        const q = partnerIn(u, p), gap = x[q] - x[p], least = Math.abs(offs[g][r.indexOf(q)] - offs[g][r.indexOf(p)]) || GX; // as close as the people between them allow, or the row would drift for ever
         if (u.children.length) pull(centre(u) - mid(u), wDown);
-        pull((gap - Math.sign(gap || 1) * GX) / 2, 2);
+        pull((gap - Math.sign(gap || 1) * least) / 2, 2);
       });
       return x[p] + (w ? s / w : 0);
     });
@@ -788,6 +792,7 @@ function layout(d, labels, grab) {
     bars[u.id].lane = laneFor(barRows[g] = barRows[g] || [], bars[u.id].lo, bars[u.id].hi);
   });
   const lanes = (m, g) => Math.max(0, ...(m[g] || []).map((b) => b.n + 1));
+  const LIFT = 18, liftRoom = (g) => { const n = lanes(liftRows, g); return n && 10 + (n - 1) * LIFT; }; // room for the words on each line
 
   const arts = artList(d), artRows = {}, artLane = {};
   arts.forEach((m) => { const g = gen[m.child]; artLane[m.id] = (artRows[g] = (artRows[g] || 0) + 1) - 1; });
@@ -799,11 +804,11 @@ function layout(d, labels, grab) {
 
   const y = [];
   rows.forEach((r, g) => {
-    if (!g) { y[0] = lanes(liftRows, 0) * 10; return; }
+    if (!g) { y[0] = liftRoom(0); return; }
     const text = Math.max(0, ...rows[g - 1].map((p) => (labels[p] || []).length));
-    y[g] = y[g - 1] + SYM + 24 + text * LINE_H + 40 + Math.max(0, lanes(barRows, g) - 1) * 10 + lanes(liftRows, g) * 10 + artRoom(g) + lineRoom(g);
+    y[g] = y[g - 1] + SYM + 24 + text * LINE_H + 40 + Math.max(0, lanes(barRows, g) - 1) * 10 + liftRoom(g) + artRoom(g) + lineRoom(g);
   });
-  const topOf = (g) => y[g] - SYM / 2 - 28 - lanes(liftRows, g) * 10;
+  const topOf = (g) => y[g] - SYM / 2 - 28 - liftRoom(g);
 
   const pos = {};
   rows.forEach((r, g) => {
@@ -819,7 +824,7 @@ function layout(d, labels, grab) {
     geo[u.id] = {
       line: n ? { ...n, run: topOf(ng) - Math.max(0, lanes(barRows, ng) - 1) * 10 - artRoom(ng) - 10 - lineLane[u.id] * 10 - y[ng] } : null,
       dx: dropX(u) - (l.x + r.x) / 2,
-      lift: lifted[u.id] ? SYM / 2 + 12 + liftLane[u.id] * 10 : null,
+      lift: lifted[u.id] ? SYM / 2 + 12 + liftLane[u.id] * LIFT : null,
       bar: bars[u.id] ? topOf(bars[u.id].g) - bars[u.id].lane * 10 - pos[barKids(d, u)[0]].y : null,
     };
   });
@@ -830,7 +835,7 @@ function layout(d, labels, grab) {
   const homes = d.homes.map((m, i) => ({ ...m, n: i, ...homeOutline(pos, labels, m.members, i) }));
   const ties = tieRoutes(d, pos, labels);
   const memos = placeMemos(d.memos.map((m) => ({ ...m, ...memoBox(d, m) })), pos);
-  const box = { x: minX - GX / 2 - 34, y: y[0] - SYM / 2 - 34 - lanes(liftRows, 0) * 10, w: maxX - minX + GX + 40, h: y[y.length - 1] - y[0] + SYM + 52 + 14 + lastText * LINE_H + lanes(liftRows, 0) * 10 };
+  const box = { x: minX - GX / 2 - 34, y: y[0] - SYM / 2 - 34 - liftRoom(0), w: maxX - minX + GX + 40, h: y[y.length - 1] - y[0] + SYM + 52 + 14 + lastText * LINE_H + liftRoom(0) };
   // make room for outlines and curves that reach past the symbols
   const far = [...couples.flatMap((c) => (c.pts || []).map(([a, b]) => [a, b - 14])), ...homes.flatMap((m) => m.loops.flat().map(([a, b]) => [a, b - 14])), ...ties.flatMap((m) => m.pts), ...memos.flatMap((m) => [[m.x, m.y], [m.x + m.w, m.y + m.h - 18]])];
   far.forEach(([a, b]) => {
@@ -1088,7 +1093,7 @@ const range = (text) => {
 function shareDoc(d) {
   const s = cloneDoc(d), cap = (a) => { const n = range(a); return n && n[1] >= 90 ? '90+' : a; };
   Object.values(s.people).forEach((p) => {
-    Object.assign(p, { name: '', notes: '', eth: '', place: '', job: '', reason: '', birth: '', smoke: '', drink: '', carer: false, age: p.status === 'alive' || p.status === 'dead' ? cap(p.age) : p.age });
+    Object.assign(p, { name: '', notes: '', eth: '', place: '', job: '', lived: '', reason: '', birth: '', smoke: '', drink: '', carer: false, age: p.status === 'alive' || p.status === 'dead' ? cap(p.age) : p.age });
     Object.keys(p.aff).forEach((c) => { p.aff[c] = cap(p.aff[c]); });
   });
   Object.values(s.unions).forEach((u) => { u.reason = ''; u.year = ''; u.endYear = ''; });
@@ -1192,18 +1197,51 @@ function buildVictoria() {
   const d = newDoc('M'), P = d.people, c = { id: 'c' + d.next++, name: '', code: 'haem' };
   d.conditions.push(c);
   // mark: '+' has haemophilia, 'c' carrier
-  const who = (sex, name, age, mark, id = mkPerson(d, sex)) => { Object.assign(P[id], { name, age, status: 'dead', aff: mark === '+' ? { [c.id]: '' } : {}, car: mark === 'c' ? { [c.id]: 1 } : {} }); return id; };
+  const who = (sex, name, lived, age, mark, id = mkPerson(d, sex)) => { Object.assign(P[id], { name, lived, age, status: 'dead', aff: mark === '+' ? { [c.id]: '' } : {}, car: mark === 'c' ? { [c.id]: 1 } : {} }); return id; };
   const kids = (a, b, list) => mkUnion(d, a, b, list.map((k) => who(...k))).children;
-  const albert = who('M', 'Albert', '42'), queen = who('F', 'Queen Victoria', '81', 'c');
-  const [, , alice, , , , , , beatrice] = kids(albert, queen, [['F', 'Victoria', '60'], ['M', 'Edward VII', '68'], ['F', 'Alice', '35', 'c'], ['M', 'Alfred', '55'], ['F', 'Helena', '77'], ['F', 'Louise', '91'], ['M', 'Arthur', '91'], ['M', 'Leopold', '30', '+', 'p1'], ['F', 'Beatrice', '87', 'c']]);
-  const [, , irene, , , alix] = kids(who('M', 'Louis IV of Hesse', '54'), alice, [['F', 'Victoria', '87'], ['F', 'Elisabeth', '53'], ['F', 'Irene', '87', 'c'], ['M', 'Ernst Ludwig', '68'], ['M', 'Friedrich', '2', '+'], ['F', 'Alix', '46', 'c'], ['F', 'Marie', '4']]);
-  const [aliceA] = kids('p1', who('F', 'Helena of Waldeck', '61'), [['F', 'Alice of Athlone', '97', 'c'], ['M', 'Charles Edward', '69']]);
-  const [, ena, , maurice] = kids(who('M', 'Henry of Battenberg', '37'), beatrice, [['M', 'Alexander', '73'], ['F', 'Victoria Eugenie', '81', 'c'], ['M', 'Leopold', '32', '+'], ['M', 'Maurice', '23']]);
+  const albert = who('M', 'Albert', '1819–1861', '42'), queen = who('F', 'Queen Victoria', '1819–1901', '81', 'c');
+  const [, , alice, , , , , , beatrice] = kids(albert, queen, [['F', 'Victoria', '1840–1901', '60'], ['M', 'Edward VII', '1841–1910', '68'], ['F', 'Alice', '1843–1878', '35', 'c'], ['M', 'Alfred', '1844–1900', '55'], ['F', 'Helena', '1846–1923', '77'], ['F', 'Louise', '1848–1939', '91'], ['M', 'Arthur', '1850–1942', '91'], ['M', 'Leopold', '1853–1884', '30', '+', 'p1'], ['F', 'Beatrice', '1857–1944', '87', 'c']]);
+  const [, , irene, , , alix] = kids(who('M', 'Louis IV of Hesse', '1837–1892', '54'), alice, [['F', 'Victoria', '1863–1950', '87'], ['F', 'Elisabeth', '1864–1918', '53'], ['F', 'Irene', '1866–1953', '87', 'c'], ['M', 'Ernst Ludwig', '1868–1937', '68'], ['M', 'Friedrich', '1870–1873', '2', '+'], ['F', 'Alix', '1872–1918', '46', 'c'], ['F', 'Marie', '1874–1878', '4']]);
+  const [aliceA] = kids('p1', who('F', 'Helena of Waldeck', '1861–1922', '61'), [['F', 'Alice of Athlone', '1883–1981', '97', 'c'], ['M', 'Charles Edward', '1884–1954', '69']]);
+  const [, ena, , maurice] = kids(who('M', 'Henry of Battenberg', '1858–1896', '37'), beatrice, [['M', 'Alexander', '1886–1960', '73'], ['F', 'Victoria Eugenie', '1887–1969', '81', 'c'], ['M', 'Leopold', '1889–1922', '32', '+'], ['M', 'Maurice', '1891–1914', '23']]);
   P[maurice].notes = 'Haemophilia disputed';
-  kids(who('M', 'Heinrich of Prussia', '66'), irene, [['M', 'Waldemar', '56', '+'], ['M', 'Sigismund', '81'], ['M', 'Heinrich', '4', '+']]);
-  kids(who('M', 'Nicholas II', '50'), alix, [['F', 'Olga', '22'], ['F', 'Tatiana', '21'], ['F', 'Maria', '19'], ['F', 'Anastasia', '17'], ['M', 'Alexei', '13', '+']]);
-  kids(who('M', 'Alexander of Athlone', '82'), aliceA, [['F', 'May', '88'], ['M', 'Rupert', '20', '+'], ['M', 'Maurice', '5 mo']]);
-  kids(who('M', 'Alfonso XIII', '54'), ena, [['M', 'Alfonso', '31', '+'], ['M', 'Jaime', '66'], ['F', 'Beatriz', '93'], ['F', 'Maria Cristina', '84'], ['M', 'Juan', '79'], ['M', 'Gonzalo', '19', '+']]);
+  kids(who('M', 'Heinrich of Prussia', '1862–1929', '66'), irene, [['M', 'Waldemar', '1889–1945', '56', '+'], ['M', 'Sigismund', '1896–1978', '81'], ['M', 'Heinrich', '1900–1904', '4', '+']]);
+  kids(who('M', 'Nicholas II', '1868–1918', '50'), alix, [['F', 'Olga', '1895–1918', '22'], ['F', 'Tatiana', '1897–1918', '21'], ['F', 'Maria', '1899–1918', '19'], ['F', 'Anastasia', '1901–1918', '17'], ['M', 'Alexei', '1904–1918', '13', '+']]);
+  kids(who('M', 'Alexander of Athlone', '1874–1957', '82'), aliceA, [['F', 'May', '1906–1994', '88'], ['M', 'Rupert', '1907–1928', '20', '+'], ['M', 'Maurice', '1910', '5 mo']]);
+  kids(who('M', 'Alfonso XIII', '1886–1941', '54'), ena, [['M', 'Alfonso', '1907–1938', '31', '+'], ['M', 'Jaime', '1908–1975', '66'], ['F', 'Beatriz', '1909–2002', '93'], ['F', 'Maria Cristina', '1911–1996', '84'], ['M', 'Juan', '1913–1993', '79'], ['M', 'Gonzalo', '1914–1934', '19', '+']]);
+  return d;
+}
+// History: the Ptolemies from Ptolemy I to Cleopatra VII and her children. Only the line of descent, not every child or marriage.
+// Most years are approximate. Where historians do not know the parents, none are drawn or a note says so.
+function buildCleopatra() {
+  const d = newDoc('F'), P = d.people, who = (sex, name, lived = '', notes = '', id = mkPerson(d, sex)) => { Object.assign(P[id], { name, lived: lived && `${lived} BC`, notes, status: 'dead' }); return id; };
+  const cleo = who('F', 'Cleopatra VII', '69–30', '', 'p1');
+  const berenice1 = who('F', 'Berenice I', 'd. c. 279'), magas = who('M', 'Magas of Cyrene', 'd. c. 250'), arsinoe2 = who('F', 'Arsinoe II', '316–c. 270'), pt2 = who('M', 'Ptolemy II', '309–246');
+  mkUnion(d, who('M', 'Philip'), berenice1, [magas]);
+  mkUnion(d, who('M', 'Ptolemy I', 'c. 367–282'), berenice1, [arsinoe2, pt2]);
+  const berenice2 = who('F', 'Berenice II', 'd. 221'), pt3 = who('M', 'Ptolemy III', 'd. 222');
+  mkUnion(d, magas, who('F', 'Apama II'), [berenice2]);
+  mkUnion(d, pt2, who('F', 'Arsinoe I'), [pt3]);
+  mkUnion(d, pt2, arsinoe2);
+  const pt4 = who('M', 'Ptolemy IV', '244–204'), arsinoe3 = who('F', 'Arsinoe III', 'd. 204'), pt5 = who('M', 'Ptolemy V', '210–180');
+  mkUnion(d, pt3, berenice2, [pt4, arsinoe3]);
+  mkUnion(d, pt4, arsinoe3, [pt5]);
+  const pt6 = who('M', 'Ptolemy VI', '186–145'), cleo2 = who('F', 'Cleopatra II', 'd. c. 116'), pt8 = who('M', 'Ptolemy VIII', 'c. 184–116'), cleo3 = who('F', 'Cleopatra III', 'd. 101');
+  mkUnion(d, pt5, who('F', 'Cleopatra I', 'c. 204–176'), [pt6, cleo2, pt8]);
+  mkUnion(d, pt6, cleo2, [cleo3]);
+  mkUnion(d, pt8, cleo2);
+  const pt9 = who('M', 'Ptolemy IX', 'd. 81'), pt12 = who('M', 'Ptolemy XII', 'c. 117–51');
+  mkUnion(d, pt8, cleo3, [pt9, who('M', 'Ptolemy X', 'd. 88')]);
+  mkUnion(d, pt9, who('F', '', '', 'Unknown'), [pt12]);
+  const pt13 = who('M', 'Ptolemy XIII', 'c. 62–47'), pt14 = who('M', 'Ptolemy XIV', 'c. 60–44');
+  mkUnion(d, pt12, who('F', 'Cleopatra V', '', 'Her parents, and which children are hers, are uncertain'), [who('F', 'Berenice IV', 'd. 55'), cleo, who('F', 'Arsinoe IV', 'd. 41'), pt13, pt14]);
+  mkUnion(d, cleo, pt13);
+  mkUnion(d, cleo, pt14);
+  mkUnion(d, cleo, who('M', 'Julius Caesar', '100–44'), [who('M', 'Caesarion', '47–30')]);
+  const helios = who('M', 'Alexander Helios', 'b. 40'), selene = who('F', 'Cleopatra Selene', 'b. 40');
+  mkUnion(d, cleo, who('M', 'Mark Antony', '83–30'), [helios, selene, who('M', 'Ptolemy Philadelphus', 'b. 36')]);
+  P[helios].twin = P[selene].twin = 't' + d.next++;
+  P[helios].zyg = P[selene].zyg = 'dz';
   return d;
 }
 // Greek myth, after Sophocles: Oedipus, his mother Jocasta and their children. The order of the children is not meant as birth order.
@@ -1212,6 +1250,25 @@ function buildOedipus() {
   const laius = who('M', 'Laius'), jocasta = who('F', 'Jocasta'), son = who('M', 'Oedipus', 'p1');
   mkUnion(d, laius, jocasta, [son]);
   mkUnion(d, son, jocasta, [who('M', 'Eteocles'), who('M', 'Polynices'), who('F', 'Antigone'), who('F', 'Ismene')]);
+  return d;
+}
+// Fiction: Harry Potter. Years only where the books or the author give them; Harry's children are as in the epilogue.
+function buildPotter() {
+  const d = newDoc('M'), P = d.people, who = (sex, name, lived = '', dead = /–/.test(lived), id = mkPerson(d, sex)) => { Object.assign(P[id], { name, lived, status: dead ? 'dead' : 'alive' }); return id; };
+  const harry = who('M', 'Harry Potter', 'b. 1980', false, 'p1'), james = who('M', 'James Potter', '1960–1981'), petunia = who('F', 'Petunia'), lily = who('F', 'Lily Evans', '1960–1981');
+  mkUnion(d, who('M', 'Fleamont', '', true), who('F', 'Euphemia', '', true), [james]);
+  mkUnion(d, who('M', 'Mr Evans', '', true), who('F', 'Mrs Evans', '', true), [petunia, lily]);
+  mkUnion(d, james, lily, [harry]);
+  mkUnion(d, who('M', 'Vernon Dursley'), petunia, [who('M', 'Dudley', 'b. 1980')]);
+  const bill = who('M', 'Bill', 'b. 1970'), percy = who('M', 'Percy', 'b. 1976'), fred = who('M', 'Fred', '1978–1998'), george = who('M', 'George', 'b. 1978'), ron = who('M', 'Ron', 'b. 1980'), ginny = who('F', 'Ginny', 'b. 1981');
+  mkUnion(d, who('M', 'Arthur Weasley', 'b. 1950'), who('F', 'Molly Weasley'), [bill, who('M', 'Charlie', 'b. 1972'), percy, fred, george, ron, ginny]);
+  P[fred].twin = P[george].twin = 't' + d.next++;
+  P[fred].zyg = P[george].zyg = 'mz';
+  mkUnion(d, harry, ginny, [who('M', 'James Sirius'), who('M', 'Albus Severus'), who('F', 'Lily Luna')]);
+  mkUnion(d, bill, who('F', 'Fleur'), [who('F', 'Victoire'), who('F', 'Dominique'), who('M', 'Louis')]);
+  mkUnion(d, percy, who('F', 'Audrey'), [who('F', 'Molly'), who('F', 'Lucy')]);
+  mkUnion(d, george, who('F', 'Angelina'), [who('M', 'Fred'), who('F', 'Roxanne')]);
+  mkUnion(d, ron, who('F', 'Hermione', 'b. 1979'), [who('F', 'Rose'), who('M', 'Hugo')]);
   return d;
 }
 // Fiction: Mushoku Tensei. Rudeus has three partners; Eris is his second cousin, because his father's mother and her grandfather Sauros are siblings.
@@ -1232,7 +1289,7 @@ function buildRudeus() {
   Object.values(d.unions).forEach((u) => { if (u.a === paul || u.a === rudeus) u.ordered = true; });
   return d;
 }
-const EXAMPLES = { family: buildExample, victoria: buildVictoria, oedipus: buildOedipus, thrones: buildThrones, rudeus: buildRudeus };
+const EXAMPLES = { family: buildExample, victoria: buildVictoria, cleopatra: buildCleopatra, oedipus: buildOedipus, potter: buildPotter, thrones: buildThrones, rudeus: buildRudeus };
 
 const placeName = (lay, id) => (lay.pos[id] ? `${ROMAN[lay.pos[id].gen] || lay.pos[id].gen + 1}-${lay.pos[id].num}` : '');
 
