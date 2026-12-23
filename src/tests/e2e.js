@@ -53,6 +53,55 @@ window.__pedigreeTests = async () => {
   removePerson(d, tw);
   ok('last twin is no longer a twin', d.people.p1.twin === '');
 
+  {
+    // thalassaemia: every pair of types against a plain count of the four possible children per gene
+    let wrong = ''; const G = TH_ALLELES, sorted = (x) => [...x].sort().join('');
+    for (const g of ['thA', 'thB']) for (const a of Object.keys(G[g])) for (const b of Object.keys(G[g])) {
+      const kids = [...G[g][a]].flatMap((x) => [...G[g][b]].map((y) => sorted(x + y)));
+      thalCross(g, a, b).forEach((r) => { if (r.n !== kids.filter((k) => k === sorted(TH_OUT[g][r.key])).length) wrong += `${a}x${b}:${r.key} `; });
+    }
+    ok('thalassaemia: every pair of types', !wrong, wrong);
+    const P = (thA, thB) => ({ thA, thB }), sev = (p, q) => thalRisk(p, q).severe;
+    ok('beta trait with Hb E trait: 1 in 4', sev(P('n', 'b'), P('n', 'e')) === 4 && oneIn(4, 16).join() === '1,4');
+    ok('both alpha-thal 1: 1 in 4', sev(P('a1', 'n'), P('a1', 'n')) === 4);
+    ok('alpha-thal 1 with alpha-thal 2: Hb H only', sev(P('a1', 'n'), P('a2', 'n')) === 0 && thalRisk(P('a1', 'n'), P('a2', 'n')).list.find((x) => x.key === 'hbh').n === 1);
+    ok('beta trait with homozygous Hb E: 1 in 2', sev(P('n', 'b'), P('n', 'ee')) === 8);
+    ok('both genes at once: 7 in 16', sev(P('a1', 'b'), P('a1', 'e')) === 7);
+    ok('Hb E on both sides is not severe', sev(P('n', 'e'), P('n', 'e')) === 0 && sev(P('n', 'ee'), P('n', 'ee')) === 0);
+    ok('unknown alpha in one partner leaves alpha-thal 1 open', sev(P('a1', 'n'), P('', 'n')) === null);
+    ok('a normal partner settles it although the other is unknown', sev(P('', ''), P('n', 'n')) === 0);
+    const d = newDoc('F'); addPartner(d, 'p1'); const mate = Object.keys(d.people)[1];
+    setThal(d, 'p1', 'thB', 'b'); setThal(d, mate, 'thB', 'be'); const c = d.conditions[0].id;
+    ok('types set the shading', d.conditions.length === 1 && d.conditions[0].code === 'thal' && d.people.p1.car[c] === 1 && c in d.people[mate].aff && !(c in d.people[mate].car));
+    setThal(d, 'p1', 'thB', 'n'); setThal(d, mate, 'thB', 'e'); ok('changing the type changes the shading', !(c in d.people.p1.car) && !(c in d.people[mate].aff) && d.people[mate].car[c] === 1);
+    d.people[mate].aff[c] = '12'; setThal(d, mate, 'thB', ''); ok('a typed age at diagnosis is never removed', d.people[mate].aff[c] === '12');
+    // family assessment and ecomap: saved, opened, shared
+    d.fam = { stage: '4', apgar: ['2', '1', '1', '0', '2'], by: 'Mother' }; d.eco.push({ id: 'e' + d.next++, kind: 'work', name: 'Factory', link: 'stress', flow: 'out', who: mate }); d.people.p1.thA = 'a1';
+    const r = parseDoc(JSON.stringify(d));
+    ok('new fields survive saving and opening', JSON.stringify([r.fam, r.eco, r.people.p1.thA]) === JSON.stringify([d.fam, d.eco, 'a1']) && r.next > +r.eco[0].id.slice(1), JSON.stringify([r.fam, r.eco]));
+    const old = JSON.parse(JSON.stringify(newDoc('M'))); delete old.fam; delete old.eco; delete old.people.p1.thA; ok('files from before still open', parseDoc(JSON.stringify(old)).fam.apgar.length === 5);
+    ok('a damaged ecomap is refused', throws(() => { const x = cloneDoc(d); x.eco[0].kind = 'zzz'; parseDoc(JSON.stringify(x)); }));
+    const s = shareDoc(d); ok('shareable copy has no assessment or ecomap', !s.eco.length && !s.fam.stage && apgarSum(s.fam) === null);
+    ok('APGAR total and group', apgarSum(d.fam) === 6 && [10, 7, 6, 4, 3, 0].map(apgarBand).join() === 'good,good,mod,mod,sev,sev');
+    ok('assessment is in the summary', summaryText(d, 'en').includes('Family APGAR: 6/10 (moderate dysfunction)') && !summaryText(d, 'en').includes('Factory'));
+    removePerson(d, mate); tidyHealth(d); ok('ecomap link goes back to the household when the person is deleted', d.eco[0].who === '');
+    const stage = (me, ...ages) => { const x = newDoc('F'); x.people.p1.age = me; ages.forEach((a) => { x.people[addChild(x, 'p1', 'M')].age = a; }); const g = stageGuess(x); return g && g.stage; };
+    ok('life cycle follows the oldest child', [stage('30', '1', '18 m'), stage('30', '3'), stage('35', '8', '3'), stage('44', '15'), stage('60', '30'), stage('40', '8', '')].join() === '2,3,4,5,,', [stage('30', '1', '18 m'), stage('30', '3'), stage('35', '8', '3'), stage('44', '15'), stage('60', '30'), stage('40', '8', '')].join());
+    { const x = newDoc('F'); x.people.p1.age = '9'; addParents(x, 'p1'); ok('a child patient counts as a child of the family', stageGuess(x).stage === '4'); }
+    // pages
+    const big = EXAMPLES.victoria ? EXAMPLES.victoria() : EXAMPLES[Object.keys(EXAMPLES).pop()](), bl = lay(big), T = TEXT.en;
+    for (const size of Object.keys(PAPER)) for (const land of [true, false]) for (const margin of Object.keys(MARGINS)) {
+      const pg = { size, land, margin, many: true }, plan = sheetPlan(big, bl, T, pg), all = unite(plan.pages.map((p) => p.view)), one = pageFrames(plan, { ...pg, many: false }).rects[0];
+      if (all[0] > 0 || all[1] > 0 || all[0] + all[2] < plan.W || all[1] + all[3] < plan.H) wrong += `${size} ${land} ${margin} leaves a part out; `;
+      if (one[2] < plan.W - 1 || one[3] < plan.H - 1) wrong += `${size} ${land} ${margin} one page too small; `;
+    }
+    ok('pages cover the whole sheet on every paper', !wrong, wrong);
+    ok('damaged page settings fall back to A4', cleanPage({ size: 'x', margin: 1 }).size === 'a4' && cleanPage(null).land === true);
+    // ecomap: circles never touch each other or the household
+    const e = newDoc('F'); for (let i = 0; i < 6; i++) addChild(e, 'p1', 'M'); e.homes.push({ id: 'h99', name: '', members: Object.keys(e.people) });
+    for (let n = 1; n <= MAX_ECO; n++) { e.eco.push({ id: 'e' + (100 + n), kind: 'work', name: '', link: 'plain', flow: '', who: '' }); const m = ecoLayout(e, lay(e)); m.nodes.forEach((a, i) => { if (Math.hypot(a.x, a.y) < m.R + m.r + 20) wrong += `${n} near the middle; `; m.nodes.slice(0, i).forEach((b) => { if (Math.hypot(a.x - b.x, a.y - b.y) < 2 * m.r + 2) wrong += `${n} touch ${i}; `; }); }); }
+    ok('ecomap circles keep apart', !wrong, wrong);
+  }
   // relationship names
   d = newDoc('F');
   const rel = (id, l = 'en') => relationTo(d, id, l), eq = (name, got, want) => ok('relationship: ' + name, got === want, got);
@@ -503,7 +552,7 @@ window.__pedigreeTests = async () => {
   }
   {
     const n = () => all('.canvas [data-person]').length, was = n();
-    ok('computer: one toolbar, with tabs', all('[role=toolbar]').length === 1 && all('[data-menu-bar]').length === 6 && all('[role=tab][data-menu-bar]').length === 5);
+    ok('computer: one toolbar, with tabs', all('[role=toolbar]').length === 1 && all('[data-menu-bar]').length === 7 && all('[role=tab][data-menu-bar]').length === 6);
     for (const [k, x] of [['insert', 'household'], ['review', 'review'], ['view', 'zoomIn'], ['help', 'guide'], ['home', 'copy']]) { $(`[data-menu-bar=${k}]`).click(); await tick(); ok(`tab ${k} shows its buttons`, $(`[data-ribbon] [data-menu-item=${x}]`) && $(`[data-menu-bar=${k}]`).getAttribute('aria-selected') === 'true' && all('[data-ribbon] [role=group]').every((g) => g.getAttribute('aria-label'))); }
     $('[data-ribbon] [data-fold]').click(); await tick(); ok('the toolbar folds away', !$('[data-ribbon]'));
     $('[data-menu-bar=view]').click(); await tick(); ok('a tab shows it for a moment', $('[data-ribbon] [data-menu-item=fit]')); $('[data-bar]').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); await tick(); ok('and it goes when something else is pressed', !$('[data-ribbon]'));
@@ -641,6 +690,32 @@ window.__pedigreeTests = async () => {
     localStorage.setItem('ped-keep:old', JSON.stringify({ at: Date.now() - 8 * 864e5, doc: newDoc() })); localStorage.setItem('ped-keep:bad', '{'); localStorage.setItem('ped-keep:ok', JSON.stringify({ at: Date.now(), doc: newDoc() }));
     const f = await keptByOthers('me'); ok('old and damaged copies are deleted, others offered', f.length === 1 && f[0].k === 'ped-keep:ok' && kept().join() === 'ped-keep:ok');
     await menu('file', 'keep'); $('[data-keep-on]').click(); await tick(); ok('switching it off deletes every copy', kept().length === 0); await shut();
+  }
+  {
+    const wait = (ms = 330) => new Promise((x) => setTimeout(x, ms)), menu = async (bar, item) => { $(`[data-menu-bar=${bar}]`).click(); await tick(); $(`[data-menu-item=${item}]`).click(); await tick(); }, shut = async () => { $('[role=dialog] [aria-label=Close]').click(); await wait(); };
+    const choose = async (el, v) => { Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(el, v); el.dispatchEvent(new Event('change', { bubbles: true })); await tick(); };
+    const right = async (el) => { await wait(950); const r = (el.querySelector('.halo') || el).getBoundingClientRect(); el.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 })); await tick(); };
+    const me = () => $('.canvas [data-person=p1]'), n = all('.canvas [data-person]').length;
+    await right(me()); ok('right-click on a person opens their menu', $('[data-ctx-menu]') && $('[data-ctx=brother]') && $('.person.sel').getAttribute('data-person') === 'p1', $('[data-ctx-menu]') && $('[data-ctx-menu]').textContent);
+    $('[data-ctx=tie]').click(); await tick(); ok('relationship opens inside the menu', all('[data-ctx^=tie-]').length === TIES.length); $('[data-ctx=back]').click(); await tick();
+    $('[data-ctx=brother]').click(); await tick(); ok('the menu adds a relative and closes', !$('[data-ctx-menu]') && all('.canvas [data-person]').length === n + 1); $('[data-tool=undo]').click(); await tick();
+    await right(me()); $('[data-ctx-menu]').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await tick(); ok('Escape closes the menu', !$('[data-ctx-menu]'));
+    await menu('review', 'thal'); const pick = () => all('[role=dialog] [data-thal]');
+    ok('thalassaemia couple opens with two people', pick().length === 4, pick().length);
+    for (const [i, v] of [[0, 'a1'], [1, 'b'], [2, 'a1'], [3, 'e']]) await choose(pick()[i], v);
+    ok('the couple risk is shown', $('[data-thal-result]').textContent.includes('7 in 16') && $('[data-out=barts]').textContent.includes('1 in 4'), $('[data-thal-result]').textContent); await shut();
+    ok('the types are on the drawing', $('#sheet').textContent.includes('α-thal 1 trait'));
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'p', ctrlKey: true, bubbles: true })); await tick(); [...$('[role=dialog]').querySelectorAll('button')].find((x) => x.textContent === 'Full record').click(); await tick(); await shut();
+    await menu('review', 'fam'); await choose($('[data-stage]'), '4'); for (let i = 0; i < 5; i++) { $(`[data-apgar="${i}-1"]`).click(); await tick(); }
+    ok('APGAR adds up', $('[data-apgar-sum]').textContent.startsWith('5/10')); await shut(); ok('the assessment is on the printed sheet', $('#sheet').textContent.includes('Family APGAR: 5/10'));
+    await menu('review', 'eco'); $('[data-eco-add=work]').click(); await tick(); $('[data-eco-add=vhv]').click(); await tick(); [...$('[data-eco-edit]').querySelectorAll('button')].find((x) => x.textContent === 'Stressful').click(); await tick();
+    ok('ecomap draws the circles and is what prints', all('.eco [data-eco-node]').length === 2 && $('.eco [data-eco-line=stress]') && $('#sheet [data-eco-sheet]') && !$('#sheet').textContent.includes('Family APGAR')); await shut();
+    ok('the genogram prints again after closing the ecomap', !$('#sheet [data-eco-sheet]'));
+    await menu('insert', 'example'); $('[data-ex=victoria]').click(); await wait();
+    $('[data-menu-bar=layout]').click(); await tick(); ok('Layout shows the page edges', $('.canvas [data-pages="1"]') && $('[data-page-info]').textContent.includes('1 page'));
+    $('[data-tool=port]').click(); await tick(); $('[data-tool=margin]').click(); await tick(); $('[data-page=wide]').click(); await tick(); ok('paper settings reach the printer', $('#sheet style').textContent.includes('size:210mm 297mm;margin:20mm'), $('#sheet style').textContent);
+    $('[data-tool=manyPages]').click(); await tick(); ok('several pages: as many frames as printed pages', all('#sheet .tile').length > 1 && +$('.canvas [data-pages]').getAttribute('data-pages') === all('#sheet .tile').length, all('#sheet .tile').length);
+    $('[data-menu-bar=home]').click(); await tick(); ok('the page edges go away with the tab', !$('.canvas [data-pages]')); localStorage.removeItem('ped-page');
   }
   return out;
 };

@@ -22,13 +22,14 @@ const blankPerson = (id, sex) => ({
   id, sex, name: '', age: '', status: 'alive', aff: {}, gene: '', adopted: '', consultand: false,
   count: 1, twin: '', zyg: '', notes: '', eth: '', place: '', reviewed: false, // * in the 2022 standard: documented evaluation, records reviewed
   car: {}, birth: '', childless: '', reason: '', smoke: '', drink: '', job: '', lived: '', carer: false, color: '', nudge: 0,
+  thA: '', thB: '', // thalassaemia types, see family.js
   health: '', neg: [], // health: ''|'well' (asked, nothing known)|'unknown'; neg: conditions asked about and not present, by code or in words
 });
 const HEALTH = ['', 'well', 'unknown'], ASK = [...DX_CODES, 'cancer']; // ASK: questions for the whole family, doc.asked = {code: 'no'|'unk'}; doc.unk = father's, mother's side not known
 const cloneDoc = (d) => JSON.parse(JSON.stringify(d));
 const newDoc = (sex = 'F') => ({
   v: 1, proband: 'p1', next: 2, people: { p1: blankPerson('p1', sex) }, unions: {}, conditions: [], ties: [], homes: [], arts: [],
-  meta: { title: '', why: '', informant: '', recorder: '', date: '' }, look: { font: '', color: '', size: '' }, memos: [], asked: {}, unk: [false, false],
+  meta: { title: '', why: '', informant: '', recorder: '', date: '' }, look: { font: '', color: '', size: '' }, memos: [], asked: {}, unk: [false, false], fam: blankFam(), eco: [],
 });
 
 // The add functions change the doc they are given; callers pass a clone.
@@ -214,6 +215,7 @@ function removePerson(d, id) {
 function removeMany(d, ids) { const n = Object.keys(d.people).length; ids.forEach((id) => { if (d.people[id] && id !== d.proband) removePerson(d, id); }); return n - Object.keys(d.people).length; }
 // A recorded condition always wins over an older "well" or "does not have it"
 function tidyHealth(d) {
+  d.eco.forEach((e) => { if (e.who && !d.people[e.who]) e.who = ''; });
   Object.values(d.people).forEach((p) => {
     const on = d.conditions.filter((c) => c.id in p.aff || c.id in p.car);
     if (Object.keys(p.aff).length) p.health = '';
@@ -325,6 +327,7 @@ function parseDoc(text) {
     p.carer = !!s.carer;
     p.color = pick(s.color, COLORS, '');
     p.health = pick(s.health, HEALTH, '');
+    ['thA', 'thB'].forEach((k) => { p[k] = pick(s[k], Object.keys(TH_ALLELES[k]), ''); });
     p.neg = [...new Set((Array.isArray(s.neg) ? s.neg : []).map((x) => str(x).slice(0, 80)).filter(Boolean))].slice(0, 30);
     p.nudge = Number.isFinite(s.nudge) ? Math.max(-20000, Math.min(20000, Math.round(s.nudge))) : 0;
     p.consultand = !!s.consultand;
@@ -365,6 +368,12 @@ function parseDoc(text) {
     if (!s || !known(s.near)) throw new Error('broken link');
     if (str(s.text).trim()) d.memos.push({ id: extraId(s.id, 'm'), text: str(s.text).slice(0, MEMO_TEXT), near: s.near, dx: n(s.dx), dy: n(s.dy) });
   });
+  (Array.isArray(r.eco) ? r.eco : []).slice(0, MAX_ECO).forEach((s) => {
+    if (!s || !ECO_KINDS.includes(s.kind)) throw new Error('broken link');
+    d.eco.push({ id: extraId(s.id, 'e'), kind: s.kind, name: str(s.name).slice(0, 50), link: pick(s.link, ECO_LINKS, 'plain'), flow: pick(s.flow, ECO_FLOWS, ''), who: known(s.who) ? s.who : '' });
+  });
+  const f = r.fam || {};
+  d.fam = { stage: pick(f.stage, ['1', '2', '3', '4', '5', '6', '7', '8'], ''), apgar: d.fam.apgar.map((_, i) => pick(Array.isArray(f.apgar) ? f.apgar[i] : '', ['0', '1', '2'], '')), by: str(f.by).slice(0, 60) };
   // nobody may be their own ancestor
   const state = {};
   const walk = (x) => {
@@ -1097,7 +1106,7 @@ function shareDoc(d) {
     Object.keys(p.aff).forEach((c) => { p.aff[c] = cap(p.aff[c]); });
   });
   Object.values(s.unions).forEach((u) => { u.reason = ''; u.year = ''; u.endYear = ''; });
-  s.ties = []; s.homes = []; s.memos = [];
+  s.ties = []; s.homes = []; s.memos = []; s.eco = []; s.fam = blankFam();
   Object.keys(s.meta).forEach((k) => { s.meta[k] = ''; });
   return s;
 }

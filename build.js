@@ -37,7 +37,7 @@ const mod = (...p) => path.join(TOOLS, 'node_modules', ...p);
     .flatMap((l) => { const k = l.value.properties.map((q) => q.key.name || q.key.value); return k.filter((x, i) => k.indexOf(x) !== i); });
   if (twice.length) throw new Error(`text key used twice: ${twice.join(', ')}`);
 
-  const plain = require(mod('@babel', 'standalone')).transform(read('model.js') + '\n' + read('entry.js') + '\n' + read('history.js') + '\n' + read('app.jsx'), { presets: ['react'], compact: false }).code;
+  const plain = require(mod('@babel', 'standalone')).transform(['model.js', 'entry.js', 'family.js', 'history.js', 'family.jsx', 'app.jsx'].map(read).join('\n'), { presets: ['react'], compact: false }).code;
   // Top-level names are kept: the tests call them
   const js = (await require(mod('terser')).minify(plain, { compress: { passes: 2 }, mangle: true, toplevel: false, format: { comments: false } })).code;
   if (/<\/script/i.test(js)) throw new Error('app code contains a literal </script');

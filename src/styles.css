@@ -73,6 +73,11 @@ html.theme-fade * { transition: background-color .3s ease, color .3s ease, borde
 .preview { background: #fff !important; }
 .preview svg:not(svg svg) { display: block; width: 100%; height: auto; max-height: 34vh; }
 
+/* The ecomap on the screen looks as it prints */
+.eco { background: #fff !important; }
+.eco svg:not(svg svg) { display: block; width: 100%; height: auto; max-height: 62vh; }
+.canvas { -webkit-touch-callout: none; }
+
 /* The printed sheet is a separate, always-light copy of the drawing */
 #sheet { position: absolute; left: -99999px; top: 0; width: 1000px; }
 @page { size: A4 landscape; margin: 10mm; }
