@@ -155,7 +155,7 @@ function PageSeg({ t, page, setPage }) {
 const pageCss = (page) => { const one = pageBox(page), many = pageBox(page, 6); return `@page{size:${one.w}mm ${one.h}mm;margin:${one.m}mm}@media print{#sheet svg:not(svg svg){max-height:${one.ih}mm}#sheet .tile svg:not(svg svg){max-height:${many.ih}mm}}`; };
 
 /* ---------- Right-click (or press and hold) menu ---------- */
-// at = { x, y, id: a person, a line, a household or '', memo: a text note }
+// at = { x, y, id: a person, a line, a household or '', memo: a text or sticky note }
 function CtxMenu({ t, at, doc, lay, lang, run, onClose }) {
   const box = useRef(null), [page, setPage] = useState('main'), [pos, setPos] = useState([at.x, at.y]), p = doc.people[at.id];
   useLayoutEffect(() => { const e = box.current, r = [e.offsetWidth, e.offsetHeight]; setPos([Math.max(8, Math.min(at.x, window.innerWidth - r[0] - 8)), Math.max(8, Math.min(at.y, viewH() - r[1] - 8))]); const b = e.querySelector('button:not(:disabled)'); if (b) b.focus({ preventScroll: true }); }, [at, page]);
@@ -184,7 +184,7 @@ function CtxMenu({ t, at, doc, lay, lang, run, onClose }) {
       </>;
     }
     if (at.id) return item('line', I.edit, t.editLine, run.line);
-    return <>{item('note', I.note, t.note, run.note)}{item('entry', I.entry, t.entry, run.entry)}{item('selAll', I.fit, t.selAll, run.selAll)}{rule}{item('fit', I.fit, t.fit, run.fit)}{item('copy', I.copy, t.copy, run.copy)}{item('export', I.print, t.export, run.export)}</>;
+    return <>{item('sticky', I.sticky, t.sticky, run.sticky)}{item('note', I.note, t.note, run.note)}{item('entry', I.entry, t.entry, run.entry)}{item('selAll', I.fit, t.selAll, run.selAll)}{rule}{item('fit', I.fit, t.fit, run.fit)}{item('copy', I.copy, t.copy, run.copy)}{item('export', I.print, t.export, run.export)}</>;
   };
   return (
     <div ref={box} data-ctx-menu role="menu" aria-label={p ? placeName(lay, at.id) : t.menu} onKeyDown={keys} onContextMenu={(e) => e.preventDefault()} style={{ left: pos[0], top: pos[1] }} className="menu fixed z-40 w-60 max-h-[calc(var(--view,100vh)-16px)] overflow-y-auto p-1.5 rounded-xl border border-slate-200 bg-white shadow-sm">
