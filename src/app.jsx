@@ -1618,6 +1618,7 @@ function App() {
   const [uid, setUid] = useState('');
   const [wide, setWide] = useState(desk);
   const view = useRef({}); // zoom and fit, given by the drawing
+  const room = () => [800, 1000, 1200, 1280, 1360, 1500].filter((x) => window.innerWidth >= x).length, [, setRoom] = useState(room); // the toolbar is drawn again when the window passes one of its sizes
   const [narrow, setNarrow] = useState(() => window.innerWidth < 800);
   const t = TEXT[lang];
   const saved = useMemo(() => { try { return parseDoc(store('sessionStorage', 'ped-doc')); } catch (e) { return null; } }, []);
@@ -1657,7 +1658,7 @@ function App() {
   const putNote = () => { setMenu(''); setLink(null); setHome(null); setGroup(null); setPlacing(!placing); };
   const fresh = useMemo(() => added.filter((x) => doc.people[x]), [added, doc]);
   useEffect(() => { setFresh([]); setUid(''); }, [sel]);
-  useEffect(() => { const f = () => { setNarrow(window.innerWidth < 800); setWide(desk()); }; window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
+  useEffect(() => { const f = () => { setNarrow(window.innerWidth < 800); setWide(desk()); setRoom(room()); }; window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
   useEffect(() => { if (!menu) return undefined; const f = (e) => { if (!e.target.closest || !e.target.closest('[data-menu-box]')) setMenu(''); }; document.addEventListener('pointerdown', f); return () => document.removeEventListener('pointerdown', f); }, [menu]);
   const say = (text) => setToast({ text, k: Date.now() });
   useEffect(() => { if (!toast) return undefined; const id = setTimeout(() => setToast(null), 5000); return () => clearTimeout(id); }, [toast]);
