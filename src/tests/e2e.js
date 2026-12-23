@@ -503,8 +503,12 @@ window.__pedigreeTests = async () => {
   }
   {
     const n = () => all('.canvas [data-person]').length, was = n();
-    ok('computer: one toolbar and a menu bar', all('[role=toolbar]').length === 1 && all('[data-menu-bar]').length === 5);
-    ok('toolbar names the selected person', /^[IVX]+-\d+/.test($('[data-who]').textContent));
+    ok('computer: one toolbar, with tabs', all('[role=toolbar]').length === 1 && all('[data-menu-bar]').length === 6 && all('[role=tab][data-menu-bar]').length === 5);
+    for (const [k, x] of [['insert', 'household'], ['review', 'review'], ['view', 'zoomIn'], ['help', 'guide'], ['home', 'copy']]) { $(`[data-menu-bar=${k}]`).click(); await tick(); ok(`tab ${k} shows its buttons`, $(`[data-ribbon] [data-menu-item=${x}]`) && $(`[data-menu-bar=${k}]`).getAttribute('aria-selected') === 'true' && all('[data-ribbon] [role=group]').every((g) => g.getAttribute('aria-label'))); }
+    $('[data-ribbon] [data-fold]').click(); await tick(); ok('the toolbar folds away', !$('[data-ribbon]'));
+    $('[data-menu-bar=view]').click(); await tick(); ok('a tab shows it for a moment', $('[data-ribbon] [data-menu-item=fit]')); $('[data-bar]').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); await tick(); ok('and it goes when something else is pressed', !$('[data-ribbon]'));
+    $('[data-tabs] [data-fold]').click(); await tick(); $('[data-menu-bar=home]').click(); await tick(); ok('the toolbar can be kept open again', $('[data-ribbon] [data-rib=dead]'));
+    ok('toolbar names the selected person', /[IVX]+-\d+/.test($('[data-who]').textContent));
     $('[data-tool=sib]').click(); await tick(); $('[data-rib=sister]').click(); await tick();
     ok('toolbar adds a relative of the selected person', n() === was + 1 && $('[data-quick-age]'));
     $('[data-tool=undo]').click(); await tick();
@@ -513,8 +517,7 @@ window.__pedigreeTests = async () => {
     $('[data-rib-dx=dm]').click(); await tick();
     ok('pressing it again takes the mark away', !$('.person.sel').getAttribute('aria-label').includes('Diabetes'));
     $('[data-tool=dx]').click(); $('[data-tool=undo]').click(); await tick(); $('[data-tool=undo]').click(); await tick();
-    $('[data-menu-bar=edit]').click(); await tick(); $('[data-menu-item=undo]').click(); await tick();
-    ok('Edit menu undoes and closes', !$('[data-menu]')); $('[data-tool=redo]').click(); await tick();
+    ok('pressing another button closes the menu', !$('[data-menu]'));
     {
       const el = (x) => $(`.canvas [data-person="${x}"]`), me = $('.person.sel').getAttribute('data-person'), other = all('.canvas [data-person]').map((x) => x.getAttribute('data-person')).find((x) => x !== me);
       ok('general tools and person tools', $('[data-rib=dead]') && $('[data-tool=save]'));
@@ -522,12 +525,12 @@ window.__pedigreeTests = async () => {
       $('[data-tool=select]').click(); await tick(); await enter(other);
       if ($('[data-group]')) {
         const dm = () => all('.canvas .person.sel').filter((x) => x.getAttribute('aria-label').includes('Diabetes')).length;
-        ok('toolbar counts the group', $('[data-who]').textContent.startsWith('2') && !$('[data-tool=tie]'));
+        ok('toolbar counts the group', $('[data-who]').textContent.startsWith('2') && $('[data-tool=tie]').disabled);
         $('[data-tool=dx]').click(); await tick(); $('.menu [data-rib-dx=dm]').click(); await tick(); ok('toolbar marks a condition for the whole group', dm() === 2);
         $('[data-tool=undo]').click(); await tick(); ok('one undo takes it back for everyone', dm() === 0);
         $('[data-group] [aria-label=Close]').click(); await tick();
       } else ok('Select makes a group', false);
-      ok('no one chosen: person tools are away', !$('[data-person-tools]') && $('[data-tool=find]').textContent.includes('Find'));
+      ok('no one chosen: person tools stay in place, greyed out', $('[data-rib=dead]').disabled && $('[data-rib=parents]').disabled && $('[data-tool=tie]').disabled && $('[data-tool=find]').textContent.includes('Find'));
       await enter(me);
     }
     $('[data-tool=tie]').click(); await tick(); $('[data-rib-tie=close]').click(); await tick();
@@ -623,13 +626,13 @@ window.__pedigreeTests = async () => {
     type(box(), 'mother 61; nephew 10, no dm'); await tick(); const who = all('[data-entry-who]'); ok('quick entry asks whose son', who.length > 1 && $('[data-entry-add]').disabled, who.length); who[0].click(); await tick();
     ok('the choice completes the line', /^mother 61; \S+'s son 10, no dm$/.test(box().value) && !$('[data-entry-add]').disabled, box().value); type(box(), ''); await tick();
     const menu = async (bar, item) => { $(`[data-menu-bar=${bar}]`).click(); await tick(); $(`[data-menu-item=${item}]`).click(); await tick(); }, shut = async () => { $('[role=dialog] [aria-label=Close]').click(); await new Promise((x) => setTimeout(x, 300)); };
-    await menu('view', 'miss'); ok('what is missing opens', all('[data-miss]').length > 2);
+    await menu('review', 'miss'); ok('what is missing opens', all('[data-miss]').length > 2);
     const row = all('[data-miss]').find((x) => x.querySelector('[data-miss-age]') && x.querySelector('[data-miss-health]')), id = row.getAttribute('data-miss'), again = () => $(`[data-miss="${id}"]`);
     type(again().querySelector('[data-miss-age]'), '7'); await tick(); type(again().querySelector('[data-miss-age]'), '72'); await tick(); again().querySelector('[data-miss-health=well]').click(); await tick();
     ok('missing details are filled in on the spot', again() && $(`.canvas [data-person="${id}"]`).getAttribute('aria-label').includes('72') && $('#sheet').textContent.includes('well'));
     $('[data-ask-dx=stroke] [data-ask-set=no]').click(); await tick(); ok('asked, none goes on the printed sheet', $('#sheet').textContent.includes('Asked, none in the family: Stroke'));
-    await shut(); ok('filled-in people leave the list', (await menu('view', 'miss'), !(again() && again().querySelector('[data-miss-age]')))); const go = all('[data-miss] button')[0], gid = go.closest('[data-miss]').getAttribute('data-miss'); go.click(); await new Promise((x) => setTimeout(x, 300)); ok('tapping a person in the list goes to them', $('.person.sel').getAttribute('data-person') === gid && $('[data-tab=health]').getAttribute('aria-selected') === 'true');
-    await menu('view', 'sum'); ok('summary opens as text', $('[data-sum]').value.startsWith('Family history') && $('[data-sum]').value.includes('Asked, none in the family: Stroke')); await shut();
+    await shut(); ok('filled-in people leave the list', (await menu('review', 'miss'), !(again() && again().querySelector('[data-miss-age]')))); const go = all('[data-miss] button')[0], gid = go.closest('[data-miss]').getAttribute('data-miss'); go.click(); await new Promise((x) => setTimeout(x, 300)); ok('tapping a person in the list goes to them', $('.person.sel').getAttribute('data-person') === gid && $('[data-tab=health]').getAttribute('aria-selected') === 'true');
+    await menu('review', 'sum'); ok('summary opens as text', $('[data-sum]').value.startsWith('Family history') && $('[data-sum]').value.includes('Asked, none in the family: Stroke')); await shut();
     // recover unsaved work
     const kept = () => Object.keys(localStorage).filter((k) => k.startsWith('ped-keep:'));
     ok('nothing is kept on the device unless switched on', kept().length === 0);
