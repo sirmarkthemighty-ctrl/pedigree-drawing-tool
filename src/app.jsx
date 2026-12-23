@@ -6,7 +6,7 @@ const I = {
   check: 'M5 12l5 5L20 7', down: 'M6 9l6 6 6-6', menu: 'M4 6h16|M4 12h16|M4 18h16', undo: 'M3 7v6h6|M3 13a9 9 0 1 0 3-7.7L3 8', redo: 'M21 7v6h-6|M21 13a9 9 0 1 1-3-7.7L21 8',
   plus: 'M12 5v14|M5 12h14', minus: 'M5 12h14', fit: 'M8 3H5a2 2 0 0 0-2 2v3|M21 8V5a2 2 0 0 0-2-2h-3|M3 16v3a2 2 0 0 0 2 2h3|M16 21h3a2 2 0 0 0 2-2v-3',
   x: 'M18 6 6 18|M6 6l12 12', open: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
-  entry: 'M3 6h18v12H3z|M7 10h.01|M11 10h.01|M15 10h.01|M8 14h8', disk: 'M5 3h11l4 4v14H4V4a1 1 0 0 1 1-1z|M8 3v5h7V3|M8 21v-7h8v7', save: 'M12 3v12|M7 10l5 5 5-5|M5 21h14', image: 'M3 5h18v14H3z|M3 16l5-5 4 4 3-3 6 6', print: 'M6 9V3h12v6|M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2|M6 14h12v7H6z',
+  text: 'M5 3h14v18H5z|M9 8h6|M9 12h6|M9 16h3', miss: 'M9 4h6v3H9z|M9 5H5v16h14V5h-4|M10 11.5a2 2 0 1 1 2.6 1.9c-.4.1-.6.4-.6 .9|M12 17.5h.01', entry: 'M3 6h18v12H3z|M7 10h.01|M11 10h.01|M15 10h.01|M8 14h8', disk: 'M5 3h11l4 4v14H4V4a1 1 0 0 1 1-1z|M8 3v5h7V3|M8 21v-7h8v7', save: 'M12 3v12|M7 10l5 5 5-5|M5 21h14', image: 'M3 5h18v14H3z|M3 16l5-5 4 4 3-3 6 6', print: 'M6 9V3h12v6|M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2|M6 14h12v7H6z',
   info: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20|M12 16v-4|M12 8h.01', edit: 'M12 20h9|M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z', file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z|M14 2v6h6',
   sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8|M12 2v2|M12 20v2|M4.9 4.9l1.4 1.4|M17.7 17.7l1.4 1.4|M2 12h2|M20 12h2|M6.3 17.7l-1.4 1.4|M19.1 4.9l-1.4 1.4', moon: 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z',
   flag: 'M5 21V4|M5 4h13l-3 4.5L18 13H5', tidy: 'M4 5h16|M4 19h16|M8 9v6|M12 9v6|M16 9v6', swap: 'M7 4L3 8l4 4|M3 8h14|M17 12l4 4-4 4|M21 16H7',
@@ -45,7 +45,14 @@ const TEXT = {
   en: {
     title: 'Genogram Maker', newF: 'New', open: 'Open', save: 'Save', image: 'Image', print: 'Print', details: 'Details', key: 'Key', undo: 'Undo', redo: 'Redo',
     toLight: 'Light mode', toDark: 'Dark mode', zoomIn: 'Zoom in', zoomOut: 'Zoom out', fit: 'Fit to screen', shut: 'Close', canvas: 'Pedigree drawing',
-    hint: 'Tap a person to add relatives or details', people: (n) => (n === 1 ? '1 person' : `${n} people`), notSaved: 'Not saved', allSaved: 'Saved to file', saveNew: 'Save (not saved yet)', map: 'Overview: tap to move there', moreDx: 'More conditions', dxTip: 'Use Condition on the toolbar to mark one.', dxOff: 'Take the mark away', lossT: 'Pregnancy or loss', menuDraw: 'Drawing', entry: 'Quick entry', entryPh: 'mother 61 breast 48', entryAdd: 'Add', entryNew: 'New', entryFill: 'Fills in', entryHelp: 'Relative of the patient, age, then each condition with its age at diagnosis. Also: d 72 (died at 72), carrier, name Anna. Put ; between people.', entryErr: { start: (w) => `Start with a relative, such as mother, brother or maternal aunt${w ? `. Not understood: ${w}` : ''}`, side: (w) => `${w}: mother’s side or father’s side?`, word: (w) => `Not understood: ${w}`, full: 'No more than 8 conditions fit on one drawing.' }, entryOwn: 'new condition', entryLeft: (x) => `Left out: ${x}`, entryLate: 'Age at diagnosis is above the age. Check it.', entryWas: (a, b) => `Changes ${a} to ${b}`, entryDone: (x) => `Added: ${x}`, linkHint: 'Tap the partner of', cancel: 'Cancel',
+    hint: 'Tap a person to add relatives or details', people: (n) => (n === 1 ? '1 person' : `${n} people`), notSaved: 'Not saved', allSaved: 'Saved to file', saveNew: 'Save (not saved yet)', map: 'Overview: tap to move there', moreDx: 'More conditions', dxTip: 'Use Condition on the toolbar to mark one.', dxOff: 'Take the mark away', lossT: 'Pregnancy or loss', menuDraw: 'Drawing', entry: 'Quick entry', entryPh: 'mother 61 breast 48', entryAdd: 'Add', entryNew: 'New', entryFill: 'Fills in', entryHelp: 'Relative of the patient, age, then each condition with its age at diagnosis. Also: d 72 (died at 72), no diabetes, well, carrier, name Anna, brother’s son, III-1 (a person on the drawing). Put ; between people.', entryErr: { start: (w) => `Start with a relative, such as mother, brother or maternal aunt${w ? `. Not understood: ${w}` : ''}`, side: (w) => `${w}: mother’s side or father’s side?`, word: (w) => `Not understood: ${w}`, full: 'No more than 8 conditions fit on one drawing.' }, entryOwn: 'new condition', entryLeft: (x) => `Left out: ${x}`, entryLate: 'Age at diagnosis is above the age. Check it.', entryWas: (a, b) => `Changes ${a} to ${b}`, entryDone: (x) => `Added: ${x}`, linkHint: 'Tap the partner of', cancel: 'Cancel',
+    health: 'Health', sWell: 'No known conditions', sUnk: 'Health unknown', wellShort: 'well', unkShort: 'health unknown', noShort: 'no', negQ: 'Asked, does not have', anyCancer: 'Any cancer',
+    askNone: 'Asked, none in the family', askUnk: 'Not known', askNo: 'None', askDk: 'Unknown', askNot: 'Not asked', askYes: 'Recorded',
+    sum: 'Summary', sumT: 'Written summary', sumNote: 'Names, residence, relationship lines and households are left out. Check the text before pasting it into a record; you can edit it here first.', sumNotes: 'Include notes (may contain names)', sumCopy: 'Copy text', sumCopied: 'Text copied', sumLang: 'Language of the text',
+    sHead: 'Family history', sPatient: 'Patient', sAnd: 'and', sAt: (x) => ` at ${x}`, sNoOnset: ' (age at diagnosis not recorded)', sUnkOnset: ' (age at diagnosis unknown)', sDied: (x) => `died at ${x}`, sDiedNo: 'died, age not recorded', sDiedUnk: 'died, age unknown', sCar: (x) => `carrier of ${x}`, sNot: (l) => `no ${l.join(', no ')}`, sNoRec: 'Health not recorded', sMet: 'Criteria met (a prompt to review, not a diagnosis)',
+    miss: 'Missing', missT: "What's missing", missNote: 'Fill in here, or tap a person to go to them. Type ? for an age the family does not know.', missNone: 'Nothing is missing for the close blood relatives drawn.', missCause: 'Cause of death', missSide: (x) => `${x}: nothing recorded`, missSideUnk: 'History unknown', missAsk: 'Asked about the whole family', missAskNote: '“None” means you asked and no blood relative has it. Conditions already on the drawing are marked as recorded.', missGo: "See what's missing", mHist: 'History',
+    keep: 'Recover unsaved work', keepOn: 'Keep a copy of unsaved work on this device', keepNote: 'If the browser closes by accident, the app offers the drawing the next time it is opened on this device. The copy holds everything entered, including names.', keepWarn: 'Anyone who uses this browser could open it. Leave this off on a shared computer.', keepEnd: 'The copy is removed when you save the drawing to a file, when you turn this off, or when the app is next opened after 7 days.', keepFound: 'Unsaved drawing found on this device', keepOpen: 'Open it', keepDel: 'Delete it', keepGot: 'Unsaved drawing opened. Save it to a file.', privacyKeep: 'Nothing is uploaded. A copy of unsaved work is kept on this device, because “Recover unsaved work” is on.',
+    entryWho: (w) => `${w}: whose child?`, entryWhich: (w) => `${w}: which one?`, entryBorn: 'This person is recorded as a pregnancy or loss.', entryMean: 'Did you mean', entryOf: (x) => `child of ${x}`, entryClash: (x) => `Already recorded, and stays: ${x}`,
     addRel: 'Add relative', parents: 'Parents', partner: 'Partner', brother: 'Brother', sister: 'Sister', son: 'Son', daughter: 'Daughter', twin: 'Twin', pregnancy: 'Pregnancy',
     childWith: 'Child with', sex: 'Sex', M: 'Male', F: 'Female', U: 'Unknown', status: 'Status',
     alive: 'Living', dead: 'Deceased', preg: 'Pregnancy', sb: 'Stillbirth', sab: 'Miscarriage', top: 'Termination', ect: 'Ectopic',
@@ -83,12 +90,19 @@ const TEXT = {
     rule: { fhs: 'Hereditary breast cancer (FHS-7)', lynch: 'Lynch syndrome (Amsterdam II)', heart: 'Early heart disease in the family' },
     ruleDo: { fhs: 'One positive answer is enough to consider referral for genetic risk assessment. Tested in women in primary care in Brazil.', lynch: 'Three or more relatives with a Lynch-related cancer, one a first-degree relative of the other two, over two generations, one diagnosed before 50. Exclude familial adenomatous polyposis and confirm by pathology. Consider genetics referral.', heart: 'First-degree relative affected before 55 (male) or 65 (female). A risk-enhancing factor when estimating cardiovascular risk. Only coronary heart disease is checked.' },
     fhsQ: { 1: 'First-degree relative with breast or ovarian cancer', 3: 'Man with breast cancer', 4: 'Woman with both breast and ovarian cancer', 5: 'Woman with breast cancer before 50', 6: 'Two or more relatives with breast or ovarian cancer', 7: 'Two or more relatives with breast or colorectal cancer' },
-    steps: [['Start', 'Enter the family size in New. Parents and grandparents are drawn for you.'], ['Add people', 'Tap a person, then a + beside them, or choose a relative (toolbar on a computer, Family tab on a phone). Type the age straight away.'], ['Partner is a relative', 'Open the arrow beside Partner on the toolbar (Family tab on a phone) and choose how. The shared ancestors are drawn, and the inbreeding coefficient (F) is estimated.'], ['Quick entry', 'Press / or Quick entry and type a line such as: mother 61 breast 48. Check the reading, then press Enter.'], ['Record illness', 'Choose a condition (Condition on the toolbar, Health tab on a phone), then type the age at diagnosis in Health. Next person moves on.'], ['Link two people already drawn', 'Tap one person, then drag the + beside them onto the other. They become partners, with a double line if they are related.'], ['Edit text on the drawing', 'Click a number, name, age, diagnosis or note and type. On a phone, tap the person first, then the text.'], ['Edit a line', 'Tap a partner line, a relationship line or the edge of a household.'], ['Move someone', 'Tap a person, then drag them sideways. Use two fingers to zoom.'], ['Work with several people', 'Press Select several, then tap people or drag a box. On a computer, Shift+click also works.'], ['Add a text note', 'Press Text note, tap a place and type. Drag the note to move it. Shareable leaves it out.'], ['Keep it', 'Press Save to keep a file. Use Print / image to share, and choose Shareable to hide private details.']],
+    steps: [['Start', 'Enter the family size in New. Parents and grandparents are drawn for you.'], ['Add people', 'Tap a person, then a + beside them, or choose a relative (toolbar on a computer, Family tab on a phone). Type the age straight away.'], ['Partner is a relative', 'Open the arrow beside Partner on the toolbar (Family tab on a phone) and choose how. The shared ancestors are drawn, and the inbreeding coefficient (F) is estimated.'], ['Quick entry', 'Press / or Quick entry and type a line such as: mother 61 breast 48. Check the reading, then press Enter.'], ['Record illness', 'Choose a condition (Condition on the toolbar, Health tab on a phone), then type the age at diagnosis in Health. Next person moves on.'], ['Link two people already drawn', 'Tap one person, then drag the + beside them onto the other. They become partners, with a double line if they are related.'], ['Edit text on the drawing', 'Click a number, name, age, diagnosis or note and type. On a phone, tap the person first, then the text.'], ['Edit a line', 'Tap a partner line, a relationship line or the edge of a household.'], ['Move someone', 'Tap a person, then drag them sideways. Use two fingers to zoom.'], ['Work with several people', 'Press Select several, then tap people or drag a box. On a computer, Shift+click also works.'], ['Add a text note', 'Press Text note, tap a place and type. Drag the note to move it. Shareable leaves it out.'], ['Check the history', 'Missing lists ages and health still to ask about, and lets you record “asked, none” or “unknown”. Summary writes the history as text to copy.'], ['Keep it', 'Press Save to keep a file. Use Print / image to share, and choose Shareable to hide private details.']],
   },
   th: {
     title: 'Genogram Maker', newF: 'สร้างใหม่', open: 'เปิด', save: 'บันทึก', image: 'รูปภาพ', print: 'พิมพ์', details: 'รายละเอียด', key: 'สัญลักษณ์', undo: 'เลิกทำ', redo: 'ทำซ้ำ',
     toLight: 'โหมดสว่าง', toDark: 'โหมดมืด', zoomIn: 'ขยาย', zoomOut: 'ย่อ', fit: 'พอดีหน้าจอ', shut: 'ปิด', canvas: 'แผนผังพงศาวลี',
-    hint: 'แตะที่บุคคลเพื่อเพิ่มญาติหรือข้อมูล', people: (n) => `${n} คน`, notSaved: 'ยังไม่บันทึก', allSaved: 'บันทึกลงไฟล์แล้ว', saveNew: 'บันทึก (ยังไม่ได้บันทึก)', map: 'ภาพรวม: แตะเพื่อเลื่อนไปตำแหน่งนั้น', moreDx: 'โรคอื่น ๆ', dxTip: 'กด โรค บนแถบเครื่องมือเพื่อเลือกโรค', dxOff: 'นำเครื่องหมายออก', lossT: 'การตั้งครรภ์หรือการสูญเสียครรภ์', menuDraw: 'แผนผัง', entry: 'พิมพ์เร็ว', entryPh: 'แม่ 61 มะเร็งเต้านม 48', entryAdd: 'เพิ่ม', entryNew: 'เพิ่มใหม่', entryFill: 'กรอกให้', entryHelp: 'ญาติของผู้ป่วย อายุ แล้วตามด้วยโรคและอายุที่วินิจฉัย ใช้ได้อีก: เสียชีวิต 72, พาหะ, ชื่อ สมศรี คั่นแต่ละคนด้วย ;', entryErr: { start: (w) => `เริ่มด้วยญาติ เช่น แม่ พี่ชาย หรือ ป้าฝ่ายแม่${w ? ` ไม่เข้าใจ: ${w}` : ''}`, side: (w) => `${w}: ฝ่ายแม่หรือฝ่ายพ่อ`, word: (w) => `ไม่เข้าใจ: ${w}`, full: 'หนึ่งแผนผังใส่ได้ไม่เกิน 8 โรค' }, entryOwn: 'โรคใหม่', entryLeft: (x) => `ไม่ได้บันทึก: ${x}`, entryLate: 'อายุที่วินิจฉัยมากกว่าอายุ โปรดตรวจสอบ', entryWas: (a, b) => `เปลี่ยน ${a} เป็น ${b}`, entryDone: (x) => `เพิ่มแล้ว: ${x}`, linkHint: 'แตะคู่ของ', cancel: 'ยกเลิก',
+    hint: 'แตะที่บุคคลเพื่อเพิ่มญาติหรือข้อมูล', people: (n) => `${n} คน`, notSaved: 'ยังไม่บันทึก', allSaved: 'บันทึกลงไฟล์แล้ว', saveNew: 'บันทึก (ยังไม่ได้บันทึก)', map: 'ภาพรวม: แตะเพื่อเลื่อนไปตำแหน่งนั้น', moreDx: 'โรคอื่น ๆ', dxTip: 'กด โรค บนแถบเครื่องมือเพื่อเลือกโรค', dxOff: 'นำเครื่องหมายออก', lossT: 'การตั้งครรภ์หรือการสูญเสียครรภ์', menuDraw: 'แผนผัง', entry: 'พิมพ์เร็ว', entryPh: 'แม่ 61 มะเร็งเต้านม 48', entryAdd: 'เพิ่ม', entryNew: 'เพิ่มใหม่', entryFill: 'กรอกให้', entryHelp: 'ญาติของผู้ป่วย อายุ แล้วตามด้วยโรคและอายุที่วินิจฉัย ใช้ได้อีก: เสียชีวิต 72, ไม่เป็นเบาหวาน, แข็งแรงดี, พาหะ, ชื่อ สมศรี, ลูกชายของพี่สาว, III-1 (คนบนแผนผัง) คั่นแต่ละคนด้วย ;', entryErr: { start: (w) => `เริ่มด้วยญาติ เช่น แม่ พี่ชาย หรือ ป้าฝ่ายแม่${w ? ` ไม่เข้าใจ: ${w}` : ''}`, side: (w) => `${w}: ฝ่ายแม่หรือฝ่ายพ่อ`, word: (w) => `ไม่เข้าใจ: ${w}`, full: 'หนึ่งแผนผังใส่ได้ไม่เกิน 8 โรค' }, entryOwn: 'โรคใหม่', entryLeft: (x) => `ไม่ได้บันทึก: ${x}`, entryLate: 'อายุที่วินิจฉัยมากกว่าอายุ โปรดตรวจสอบ', entryWas: (a, b) => `เปลี่ยน ${a} เป็น ${b}`, entryDone: (x) => `เพิ่มแล้ว: ${x}`, linkHint: 'แตะคู่ของ', cancel: 'ยกเลิก',
+    health: 'สุขภาพ', sWell: 'ไม่มีโรคที่ทราบ', sUnk: 'ไม่ทราบสุขภาพ', wellShort: 'ไม่มีโรค', unkShort: 'ไม่ทราบสุขภาพ', noShort: 'ไม่เป็น', negQ: 'ถามแล้ว ไม่เป็น', anyCancer: 'มะเร็งทุกชนิด',
+    askNone: 'ถามแล้ว ไม่มีในครอบครัว', askUnk: 'ไม่ทราบ', askNo: 'ไม่มี', askDk: 'ไม่ทราบ', askNot: 'ยังไม่ได้ถาม', askYes: 'บันทึกแล้ว',
+    sum: 'สรุป', sumT: 'สรุปเป็นข้อความ', sumNote: 'ไม่รวมชื่อ ที่อยู่ เส้นความสัมพันธ์ และครัวเรือน ตรวจข้อความก่อนวางลงเวชระเบียน และแก้ไขที่นี่ได้', sumNotes: 'รวมหมายเหตุ (อาจมีชื่อบุคคล)', sumCopy: 'คัดลอกข้อความ', sumCopied: 'คัดลอกข้อความแล้ว', sumLang: 'ภาษาของข้อความ',
+    sHead: 'ประวัติครอบครัว', sPatient: 'ผู้ป่วย', sAnd: 'กับ', sAt: (x) => ` วินิจฉัยเมื่ออายุ ${x}`, sNoOnset: ' (ไม่ได้บันทึกอายุที่วินิจฉัย)', sUnkOnset: ' (ไม่ทราบอายุที่วินิจฉัย)', sDied: (x) => `เสียชีวิตเมื่ออายุ ${x}`, sDiedNo: 'เสียชีวิต ไม่ได้บันทึกอายุ', sDiedUnk: 'เสียชีวิต ไม่ทราบอายุ', sCar: (x) => `พาหะ${x}`, sNot: (l) => `ไม่เป็น${l.join(', ไม่เป็น')}`, sNoRec: 'ไม่ได้บันทึกสุขภาพ', sMet: 'เข้าเกณฑ์ (ใช้เตือนให้ทบทวน ไม่ใช่การวินิจฉัย)',
+    miss: 'ข้อมูลที่ขาด', missT: 'ข้อมูลที่ยังขาด', missNote: 'กรอกที่นี่ได้เลย หรือแตะบุคคลเพื่อไปยังบุคคลนั้น หากครอบครัวไม่ทราบอายุ ให้พิมพ์ ?', missNone: 'ญาติสายเลือดใกล้ชิดที่วาดไว้มีข้อมูลครบแล้ว', missCause: 'สาเหตุการเสียชีวิต', missSide: (x) => `${x}: ยังไม่มีข้อมูล`, missSideUnk: 'ไม่ทราบประวัติ', missAsk: 'คำถามเกี่ยวกับทั้งครอบครัว', missAskNote: '“ไม่มี” หมายถึงถามแล้วและไม่มีญาติสายเลือดเป็นโรคนี้ โรคที่อยู่บนแผนผังแล้วจะแสดงว่าบันทึกแล้ว', missGo: 'ดูข้อมูลที่ยังขาด', mHist: 'ประวัติ',
+    keep: 'กู้คืนงานที่ยังไม่บันทึก', keepOn: 'เก็บสำเนางานที่ยังไม่บันทึกไว้ในเครื่องนี้', keepNote: 'หากเบราว์เซอร์ปิดโดยไม่ตั้งใจ แอปจะเสนอให้เปิดแผนผังเดิมในครั้งถัดไปบนเครื่องนี้ สำเนามีทุกอย่างที่กรอก รวมถึงชื่อ', keepWarn: 'ผู้ที่ใช้เบราว์เซอร์นี้อาจเปิดดูได้ ไม่ควรเปิดใช้บนคอมพิวเตอร์ที่ใช้ร่วมกัน', keepEnd: 'สำเนาจะถูกลบเมื่อบันทึกแผนผังลงไฟล์ เมื่อปิดตัวเลือกนี้ หรือเมื่อเปิดแอปอีกครั้งหลังครบ 7 วัน', keepFound: 'พบแผนผังที่ยังไม่บันทึกในเครื่องนี้', keepOpen: 'เปิด', keepDel: 'ลบ', keepGot: 'เปิดแผนผังที่ยังไม่บันทึกแล้ว โปรดบันทึกลงไฟล์', privacyKeep: 'ไม่มีการอัปโหลดข้อมูล มีสำเนางานที่ยังไม่บันทึกเก็บไว้ในเครื่องนี้ เพราะเปิดใช้ “กู้คืนงานที่ยังไม่บันทึก”',
+    entryWho: (w) => `${w}: ลูกของใคร`, entryWhich: (w) => `${w}: คนไหน`, entryBorn: 'บุคคลนี้บันทึกเป็นการตั้งครรภ์หรือการสูญเสียครรภ์', entryMean: 'หมายถึง', entryOf: (x) => `ลูกของ ${x}`, entryClash: (x) => `บันทึกไว้แล้วและคงไว้: ${x}`,
     addRel: 'เพิ่มญาติ', parents: 'พ่อแม่', partner: 'คู่', brother: 'พี่/น้องชาย', sister: 'พี่/น้องสาว', son: 'ลูกชาย', daughter: 'ลูกสาว', twin: 'แฝด', pregnancy: 'ตั้งครรภ์',
     childWith: 'ลูกกับ', sex: 'เพศ', M: 'ชาย', F: 'หญิง', U: 'ไม่ทราบ', status: 'สถานะ',
     alive: 'มีชีวิต', dead: 'เสียชีวิต', preg: 'ตั้งครรภ์', sb: 'ตายคลอด', sab: 'แท้งเอง', top: 'ยุติการตั้งครรภ์', ect: 'ท้องนอกมดลูก',
@@ -126,7 +140,7 @@ const TEXT = {
     rule: { fhs: 'มะเร็งเต้านมทางพันธุกรรม (FHS-7)', lynch: 'กลุ่มอาการลินช์ (Amsterdam II)', heart: 'โรคหัวใจก่อนวัยในครอบครัว' },
     ruleDo: { fhs: 'เข้าเกณฑ์เพียงข้อเดียวก็ควรพิจารณาส่งประเมินความเสี่ยงทางพันธุกรรม ศึกษาในผู้หญิงในหน่วยปฐมภูมิ ประเทศบราซิล', lynch: 'ญาติอย่างน้อย 3 คนเป็นมะเร็งที่เกี่ยวกับลินช์ โดยคนหนึ่งเป็นญาติสายตรงลำดับแรกของอีกสองคน อย่างน้อย 2 รุ่น และมีผู้ได้รับการวินิจฉัยก่อนอายุ 50 ปี ต้องแยก familial adenomatous polyposis และยืนยันด้วยผลพยาธิวิทยา พิจารณาส่งปรึกษาพันธุศาสตร์', heart: 'ญาติสายตรงลำดับแรกเป็นโรคก่อนอายุ 55 ปี (ชาย) หรือ 65 ปี (หญิง) เป็นปัจจัยเพิ่มความเสี่ยงเมื่อประเมินความเสี่ยงโรคหัวใจและหลอดเลือด ตรวจเฉพาะโรคหลอดเลือดหัวใจ' },
     fhsQ: { 1: 'ญาติสายตรงลำดับแรกเป็นมะเร็งเต้านมหรือรังไข่', 3: 'ผู้ชายเป็นมะเร็งเต้านม', 4: 'ผู้หญิงเป็นทั้งมะเร็งเต้านมและรังไข่', 5: 'ผู้หญิงเป็นมะเร็งเต้านมก่อนอายุ 50 ปี', 6: 'ญาติ 2 คนขึ้นไปเป็นมะเร็งเต้านมหรือรังไข่', 7: 'ญาติ 2 คนขึ้นไปเป็นมะเร็งเต้านมหรือลำไส้ใหญ่' },
-    steps: [['เริ่มต้น', 'กด สร้างใหม่ แล้วใส่จำนวนคนในครอบครัว ระบบวาดพ่อแม่และปู่ย่าตายายให้'], ['เพิ่มคน', 'แตะที่บุคคล แล้วแตะ + ข้างตัว หรือเลือกญาติ (แถบเครื่องมือบนคอมพิวเตอร์ แท็บ ครอบครัว บนโทรศัพท์) จากนั้นพิมพ์อายุได้ทันที'], ['คู่เป็นญาติกัน', 'กดลูกศรข้างปุ่ม คู่ บนแถบเครื่องมือ (แท็บ ครอบครัว บนโทรศัพท์) แล้วเลือกความเกี่ยวข้อง ระบบวาดบรรพบุรุษร่วมและประมาณค่า F ให้'], ['พิมพ์เร็ว', 'กด / หรือ พิมพ์เร็ว แล้วพิมพ์ เช่น แม่ 61 มะเร็งเต้านม 48 ตรวจสิ่งที่ระบบอ่านได้ แล้วกด Enter'], ['บันทึกโรค', 'เลือกโรค (ปุ่ม โรค บนแถบเครื่องมือ หรือแท็บ สุขภาพ บนโทรศัพท์) แล้วพิมพ์อายุที่วินิจฉัยในแท็บ สุขภาพ แตะ คนถัดไป เพื่อทำต่อ'], ['เชื่อมสองคนที่วาดไว้แล้ว', 'แตะคนหนึ่ง แล้วลาก + ข้างตัวไปวางบนอีกคน ทั้งสองจะเป็นคู่กัน และเป็นเส้นคู่หากเป็นญาติกัน'], ['แก้ไขข้อความบนแผนผัง', 'คลิกที่หมายเลข ชื่อ อายุ โรค หรือหมายเหตุ แล้วพิมพ์ บนโทรศัพท์ให้แตะบุคคลก่อน แล้วแตะข้อความ'], ['แก้ไขเส้น', 'แตะเส้นคู่ เส้นความสัมพันธ์ หรือขอบของครัวเรือน'], ['ย้ายตำแหน่ง', 'แตะที่บุคคล แล้วลากไปด้านข้าง ใช้สองนิ้วเพื่อซูม'], ['ทำพร้อมกันหลายคน', 'กด เลือกหลายคน แล้วแตะทีละคนหรือลากกรอบล้อมรอบ บนคอมพิวเตอร์ใช้ Shift+คลิก ได้ด้วย'], ['เพิ่มข้อความอิสระ', 'กด ข้อความอิสระ แตะตำแหน่งแล้วพิมพ์ ลากเพื่อย้าย ฉบับสำหรับแบ่งปันจะไม่มีข้อความนี้'], ['เก็บงาน', 'กด บันทึก เพื่อเก็บไฟล์ ใช้ พิมพ์/รูปภาพ เพื่อส่งต่อ และเลือก สำหรับเผยแพร่ เพื่อซ่อนข้อมูลส่วนตัว']],
+    steps: [['เริ่มต้น', 'กด สร้างใหม่ แล้วใส่จำนวนคนในครอบครัว ระบบวาดพ่อแม่และปู่ย่าตายายให้'], ['เพิ่มคน', 'แตะที่บุคคล แล้วแตะ + ข้างตัว หรือเลือกญาติ (แถบเครื่องมือบนคอมพิวเตอร์ แท็บ ครอบครัว บนโทรศัพท์) จากนั้นพิมพ์อายุได้ทันที'], ['คู่เป็นญาติกัน', 'กดลูกศรข้างปุ่ม คู่ บนแถบเครื่องมือ (แท็บ ครอบครัว บนโทรศัพท์) แล้วเลือกความเกี่ยวข้อง ระบบวาดบรรพบุรุษร่วมและประมาณค่า F ให้'], ['พิมพ์เร็ว', 'กด / หรือ พิมพ์เร็ว แล้วพิมพ์ เช่น แม่ 61 มะเร็งเต้านม 48 ตรวจสิ่งที่ระบบอ่านได้ แล้วกด Enter'], ['บันทึกโรค', 'เลือกโรค (ปุ่ม โรค บนแถบเครื่องมือ หรือแท็บ สุขภาพ บนโทรศัพท์) แล้วพิมพ์อายุที่วินิจฉัยในแท็บ สุขภาพ แตะ คนถัดไป เพื่อทำต่อ'], ['เชื่อมสองคนที่วาดไว้แล้ว', 'แตะคนหนึ่ง แล้วลาก + ข้างตัวไปวางบนอีกคน ทั้งสองจะเป็นคู่กัน และเป็นเส้นคู่หากเป็นญาติกัน'], ['แก้ไขข้อความบนแผนผัง', 'คลิกที่หมายเลข ชื่อ อายุ โรค หรือหมายเหตุ แล้วพิมพ์ บนโทรศัพท์ให้แตะบุคคลก่อน แล้วแตะข้อความ'], ['แก้ไขเส้น', 'แตะเส้นคู่ เส้นความสัมพันธ์ หรือขอบของครัวเรือน'], ['ย้ายตำแหน่ง', 'แตะที่บุคคล แล้วลากไปด้านข้าง ใช้สองนิ้วเพื่อซูม'], ['ทำพร้อมกันหลายคน', 'กด เลือกหลายคน แล้วแตะทีละคนหรือลากกรอบล้อมรอบ บนคอมพิวเตอร์ใช้ Shift+คลิก ได้ด้วย'], ['เพิ่มข้อความอิสระ', 'กด ข้อความอิสระ แตะตำแหน่งแล้วพิมพ์ ลากเพื่อย้าย ฉบับสำหรับแบ่งปันจะไม่มีข้อความนี้'], ['ตรวจประวัติ', 'ข้อมูลที่ขาด แสดงอายุและสุขภาพที่ยังไม่ได้ถาม และบันทึก “ถามแล้ว ไม่มี” หรือ “ไม่ทราบ” ได้ ส่วน สรุป เขียนประวัติเป็นข้อความให้คัดลอก'], ['เก็บงาน', 'กด บันทึก เพื่อเก็บไฟล์ ใช้ พิมพ์/รูปภาพ เพื่อส่งต่อ และเลือก สำหรับเผยแพร่ เพื่อซ่อนข้อมูลส่วนตัว']],
   },
 };
 // A typed name that means one of the common conditions gets its code, so the criteria can use it
@@ -171,6 +185,8 @@ function labelLines(doc, p, t, showNames, relLang) {
     doc.conditions.forEach((c) => { if (c.id in p.aff) add(`${t.dxAt} ${c.name} ${withUnit(p.aff[c.id], t)}`.trim(), 'dx'); });
     doc.conditions.forEach((c) => { if (c.id in p.car) add(`${t.carrierOf} ${c.name}`); });
   }
+  if (p.neg.length) add(`${t.noShort} ${p.neg.map((x) => (doc.conditions.some((c) => c.abbr) && DX_SHORT[x]) || negName(x, t)).join(', ')}`);
+  if (p.health) add(p.health === 'well' ? t.wellShort : t.unkShort);
   add(p.notes, 'notes');
   if (p.childless && !unionsOf(doc, p.id).length) add(p.reason, 'reason');
   add(p.job, 'job');
@@ -413,7 +429,7 @@ const marks = (doc, t) => {
 const PAGE = [1240, 800], LAP = 90;
 function sheetPlan(doc, lay, t) {
   const m = doc.meta, W = Math.max(lay.box.w + 40, 640), H0 = 30;
-  const head = [[t.why, m.why], [t.dInf, m.informant], [t.dRec, m.recorder], [t.dDate, m.date]].filter((x) => x[1]).map(([a, b]) => `${a}: ${b}`);
+  const head = [[t.why, m.why], [t.dInf, m.informant], [t.dRec, m.recorder], [t.dDate, m.date], ...askedLines(doc, t)].filter((x) => x[1]).map(([a, b]) => `${a}: ${b}`);
   const headLines = wrapText(head.join('   '), Math.floor(W / 6.4));
   const titleLines = m.title ? wrapText(m.title, Math.floor(W / 11)) : [];
   const top = H0 + titleLines.length * 22 + headLines.length * 15;
@@ -478,7 +494,7 @@ function Modal({ title, onClose, t, children, footer }) {
   const trap = (e) => {
     if (e.key === 'Escape') { e.stopPropagation(); onClose(); }
     if (e.key !== 'Tab') return;
-    const f = [...box.current.querySelectorAll('button:not(:disabled), input, a[href]')];
+    const f = [...box.current.querySelectorAll('button:not(:disabled), input, textarea, a[href]')];
     const a = document.activeElement;
     if (e.shiftKey && (a === f[0] || a === box.current)) { e.preventDefault(); f[f.length - 1].focus(); }
     else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
@@ -511,17 +527,91 @@ function Leaving({ children }) {
 }
 
 /* ---------- Dialogs ---------- */
-function QuickStart({ t, hasWork, onCreate, onClose, onExample, onGuide }) {
+// "Recover unsaved work": off unless switched on. Each tab keeps its own copy, removed once the drawing is in a file.
+const KEEP = 'ped-keep:', keptKeys = () => { try { return Object.keys(window.localStorage).filter((k) => k.startsWith(KEEP)); } catch (e) { return []; } };
+const forget = (k) => { try { window.localStorage.removeItem(k); } catch (e) {} };
+const readKept = (k) => { try { const x = JSON.parse(store('localStorage', k)); if (Date.now() - x.at > 7 * 864e5) throw new Error('old'); return { k, at: x.at, doc: parseDoc(JSON.stringify(x.doc)) }; } catch (e) { forget(k); return null; } };
+// copies that belong to a tab still open are left alone
+const keptByOthers = async (mine) => {
+  let open = [];
+  try { open = (await navigator.locks.query()).held.map((x) => x.name); } catch (e) {}
+  return keptKeys().filter((k) => k !== KEEP + mine && !open.includes(k)).map(readKept).filter(Boolean).sort((a, b) => b.at - a.at);
+};
+const KeptList = ({ t, lang, kept, onOpen, onDrop }) => kept.length > 0 && (
+  <div data-kept className="rounded-lg border border-amber-200 bg-amber-50 p-3 space-y-2"><p className="text-xs font-bold text-amber-800">{t.keepFound}</p>
+    {kept.map((x) => <div key={x.k} className="flex flex-wrap items-center gap-1.5 text-xs text-slate-700"><span className="flex-1 min-w-[9rem]">{x.doc.meta.title && `${x.doc.meta.title}, `}{t.people(Object.keys(x.doc.people).length)}, {new Date(x.at).toLocaleString(lang === 'th' ? 'th-TH' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</span>
+      <button type="button" data-kept-open onClick={() => onOpen(x)} className={`${PRIMARY} !h-9 !px-3 !text-xs`}>{t.keepOpen}</button><button type="button" data-kept-drop onClick={() => onDrop(x)} className={`${BTN} h-9 px-3`}>{t.keepDel}</button></div>)}
+  </div>
+);
+function KeepModal({ t, on, setOn, onClose }) {
+  return (
+    <Modal title={t.keep} t={t} onClose={onClose} footer={<button className={PRIMARY} onClick={onClose}>{t.done}</button>}>
+      <p className="text-sm text-slate-700">{t.keepNote}</p>
+      <p className="text-sm font-semibold text-rose-700">{t.keepWarn}</p>
+      <label className="flex items-center gap-2 text-sm font-semibold text-slate-800 min-h-[44px]"><input type="checkbox" data-keep-on className="w-5 h-5 accent-indigo-600" checked={on} onChange={(e) => setOn(e.target.checked)} />{t.keepOn}</label>
+      <p className="text-xs text-slate-600">{t.keepEnd}</p>
+    </Modal>
+  );
+}
+function SummaryModal({ t, doc, lang, onClose }) {
+  const [l, setL] = useState(lang), [notes, setNotes] = useState(false), auto = useMemo(() => summaryText(doc, l, notes), [doc, l, notes]);
+  const [text, setText] = useState(auto), [done, setDone] = useState(false), box = useRef(null);
+  useEffect(() => { setText(auto); }, [auto]);
+  useEffect(() => { setDone(false); }, [text]);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(text); setDone(true); } catch (e) { box.current.focus(); box.current.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (x) {} setDone(ok); }
+  };
+  return (
+    <Modal title={t.sumT} t={t} onClose={onClose} footer={<div className="flex items-center gap-3"><span role="status" className="text-xs font-semibold text-indigo-700">{done ? t.sumCopied : ''}</span><button data-sum-copy className={PRIMARY} onClick={copy}>{t.sumCopy}</button></div>}>
+      <p className="text-xs text-slate-600">{t.sumNote}</p>
+      <Seg label={t.sumLang} value={l} options={[['en', 'English'], ['th', 'ไทย']]} onChange={setL} />
+      <textarea ref={box} data-sum aria-label={t.sumT} lang={l} rows={13} className="w-full rounded-lg border border-slate-300 bg-white text-slate-800 p-2.5 text-base sm:text-sm leading-relaxed" value={text} onChange={(e) => setText(e.target.value)} />
+      <label className="flex items-center gap-2 text-xs text-slate-700 min-h-[34px]"><input type="checkbox" data-sum-notes className="w-4 h-4 accent-indigo-600" checked={notes} onChange={(e) => setNotes(e.target.checked)} />{t.sumNotes}</label>
+    </Modal>
+  );
+}
+// The rows stay in place while they are filled in; opening the list again shows what is left
+function MissingModal({ t, lang, doc, lay, act, onPerson, onClose }) {
+  const [start] = useState(() => familyGaps(doc)), ask = useRef(null), rows = start.rows.filter((x) => doc.people[x.id]);
+  const set = (id, k, v) => act((d) => { d.people[id][k] = v; }, k === 'health' ? null : `${id}.${k}`);
+  const small = `${FIELD} !w-[5.5rem]`;
+  return (
+    <Modal title={t.missT} t={t} onClose={onClose} footer={<button className={PRIMARY} onClick={onClose}>{t.done}</button>}>
+      <p className="text-xs text-slate-600">{rows.length || start.sides.length ? t.missNote : t.missNone}</p>
+      {rows.length > 3 && <button type="button" data-to-ask onClick={() => ask.current.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' })} className={`${BTN} min-h-[36px] px-3`}>{t.missAsk}<Icon d={I.down} className="w-3.5 h-3.5" /></button>}
+      {start.sides.map((n) => <div key={n} data-miss-side={n} className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-700"><span className="flex-1 min-w-[9rem]">{t.missSide(t['side' + n])}</span><Toggle on={doc.unk[n]} onClick={() => act((d) => { d.unk[n] = !d.unk[n]; })}>{t.missSideUnk}</Toggle></div>)}
+      {rows.length > 0 && <ul className="divide-y divide-slate-200 border-y border-slate-200">{rows.map((x) => { const p = doc.people[x.id], sick = Object.keys(p.aff).length > 0; return (
+        <li key={x.id} data-miss={x.id} className="py-2.5 space-y-1.5">
+          <button onClick={() => onPerson(x.id)} className="min-h-[30px] text-left text-xs font-bold text-indigo-700 hover:underline">{placeName(lay, x.id)} <span className="font-semibold text-slate-600">{x.id === doc.proband ? t.proband : relationTo(doc, x.id, lang)}</span></button>
+          <div className="flex flex-wrap items-end gap-2">
+            {x.onset.filter((c) => c in p.aff).map((c) => <label key={c} className="block"><Label>{doc.conditions.find((y) => y.id === c).name}: {t.onset}</Label><input data-miss-onset={c} className={small} maxLength={20} value={p.aff[c]} onChange={(e) => { const v = e.target.value; act((d) => { d.people[x.id].aff[c] = v; }, `${x.id}.${c}`); }} /></label>)}
+            {x.age && <label className="block"><Label>{p.status === 'dead' ? t.ageDead : t.age}</Label><input data-miss-age className={small} maxLength={40} value={p.age} onChange={(e) => set(x.id, 'age', e.target.value)} /></label>}
+            {x.cause && <label className="block flex-1 min-w-[9rem]"><Label>{t.missCause}</Label><input data-miss-cause className={FIELD} maxLength={200} value={p.notes} onChange={(e) => set(x.id, 'notes', e.target.value)} /></label>}
+            {x.health && !sick && <div role="group" aria-label={t.health} className="flex flex-wrap gap-1.5">{[['well', t.sWell], ['unknown', t.sUnk]].map(([k, l]) => <Toggle key={k} data-miss-health={k} on={p.health === k} onClick={() => set(x.id, 'health', p.health === k ? '' : k)}>{l}</Toggle>)}</div>}
+          </div>
+        </li>); })}</ul>}
+      <section ref={ask} className="space-y-2"><h3 className="text-sm font-extrabold text-slate-800">{t.missAsk}</h3><p className="text-xs text-slate-600">{t.missAskNote}</p>
+        {ASK.map((k) => { const v = askedOf(doc, k); return (
+          <div key={k} role="group" aria-label={negName(k, t)} data-ask-dx={k} className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-700"><span className="flex-1 min-w-[8rem]">{negName(k, t)}</span>
+            {v === 'yes' ? <span className="text-slate-600 min-h-[34px] flex items-center">{t.askYes}: {kinWith(doc, k).slice(0, 4).map((x) => placeName(lay, x)).join(', ')}{kinWith(doc, k).length > 4 ? ' …' : ''}</span>
+              : [['no', t.askNo], ['unk', t.askDk]].map(([a, l]) => <Toggle key={a} data-ask-set={a} on={v === a} onClick={() => act((d) => { if (v === a) delete d.asked[k]; else d.asked[k] = a; })}>{l}</Toggle>)}
+          </div>); })}
+      </section>
+    </Modal>
+  );
+}
+function QuickStart({ t, kept, keepOn, hasWork, onCreate, onClose, onExample, onGuide }) {
   const [q, setQ] = useState({ sex: 'F', brothers: 0, sisters: 0, sons: 0, daughters: 0, grandparents: true, pUncles: 0, pAunts: 0, mUncles: 0, mAunts: 0 });
   const step = (k) => <Stepper key={k} label={t[k]} value={q[k]} onChange={(v) => setQ({ ...q, [k]: v })} />;
   return (
     <Modal title={t.quick} t={t} onClose={onClose} footer={<><button type="button" data-example className={`${BTN} h-10 px-3`} onClick={onExample}>{t.example}</button><button type="button" data-guide className={`${BTN} h-10 px-3 ml-1.5 mr-auto`} onClick={onGuide}>{t.guide}</button><button className={PRIMARY} data-create onClick={() => onCreate(q)}>{t.create}</button></>}>
+      {kept}
       <p className="text-xs text-slate-600">{t.quickSub}{hasWork ? ' ' + t.replace : ''}</p>
       <Seg label={t.patient} value={q.sex} options={['F', 'M', 'U'].map((s) => [s, t[s]])} onChange={(sex) => setQ({ ...q, sex })} />
       <div className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">{['brothers', 'sisters', 'sons', 'daughters'].map(step)}</div>
       <div className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 border-t border-slate-200 pt-3">{['pUncles', 'mUncles', 'pAunts', 'mAunts'].map(step)}</div>
       <label className="flex items-center gap-2 text-xs text-slate-700 min-h-[34px]"><input type="checkbox" className="w-4 h-4 accent-indigo-600" checked={q.grandparents} onChange={(e) => setQ({ ...q, grandparents: e.target.checked })} />{t.gp}</label>
-      <p className="text-[11px] text-slate-500">{t.privacy}</p>
+      <p className="text-[11px] text-slate-500">{keepOn ? t.privacyKeep : t.privacy}</p>
     </Modal>
   );
 }
@@ -602,7 +692,7 @@ function ExportModal({ t, doc, lay, labels, share, setShare, many, setMany, onIm
   );
 }
 
-function ReviewModal({ t, lay, found, onPerson, onClose }) {
+function ReviewModal({ t, lay, found, onPerson, onMissing, onClose }) {
   const who = (list) => list.map((x) => <button key={x} onClick={() => onPerson(x)} className="min-h-[30px] px-2 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">{placeName(lay, x)}</button>);
   const rules = ['fhs', 'lynch', 'heart'], met = rules.filter((k) => found.hits.some((h) => h.rule === k));
   const about = (k) => <p className="text-xs text-slate-600">{t.ruleDo[k]} <a className="text-indigo-600 underline" href={RULE_REF[k][1]} target="_blank" rel="noopener noreferrer">{RULE_REF[k][0]}</a></p>;
@@ -614,6 +704,7 @@ function ReviewModal({ t, lay, found, onPerson, onClose }) {
         {about(k)}</section>)}
       {found.ask.length > 0 && <div data-ask className="space-y-1"><p className="text-xs font-semibold text-slate-700">{t.rAsk}</p><div className="flex flex-wrap gap-1">{who(found.ask)}</div></div>}
       {met.length < rules.length && <div className="space-y-2 border-t border-slate-200 pt-3"><Label>{t.rChecked}</Label>{rules.filter((k) => !met.includes(k)).map((k) => <div key={k}><p className="text-xs font-semibold text-slate-700">{t.rule[k]}</p>{about(k)}</div>)}</div>}
+      <button data-to-missing onClick={onMissing} className={`${BTN} min-h-[36px] px-3`}><Icon d={I.miss} className="w-3.5 h-3.5" />{t.missGo}</button>
       <p className="text-[11px] text-slate-600">{t.rLimits}</p>
     </Modal>
   );
@@ -854,6 +945,8 @@ function Panel({ t, lang, doc, lay, id, act, grow, fresh, setFresh, tab, setTab,
           </div>
         </div>
 
+        {born && !Object.keys(p.aff).length && <Seg label={t.health} value={p.health} options={[['', t.notRec], ['well', t.sWell], ['unknown', t.sUnk]]} onChange={(v) => setField(id, 'health', v)} />}
+        {born && <details data-neg key={'neg' + id} open={p.neg.length > 0 || undefined}><summary className="text-xs font-bold text-slate-700 cursor-pointer py-1">{t.negQ}{p.neg.length ? ` (${p.neg.length})` : ''}</summary><div className="flex flex-wrap gap-1.5 pt-1">{[...new Set([...DX_CODES, ...doc.conditions.filter((c) => !c.code).map((c) => c.name), ...p.neg])].filter((k) => !doc.conditions.some((c) => (c.code || c.name) === k && (c.id in p.aff || c.id in p.car))).map((k) => { const on = p.neg.includes(k); return <Toggle key={k} data-neg-dx={k} on={on} onClick={() => act((d) => { const q = d.people[id]; q.neg = on ? q.neg.filter((x) => x !== k) : [...q.neg, k]; })}>{negName(k, t)}</Toggle>; })}</div></details>}
         <Input label={t.notes} placeholder={t.notesPh} value={p.notes} onChange={(v) => setField(id, 'notes', v)} maxLength={200} />
         <button data-next-person onClick={() => step(1, true)} className={`${BTN} w-full h-10`}>{t.nextP}<Icon d={I.right} className="w-3.5 h-3.5" /></button>
         </>}
@@ -989,6 +1082,7 @@ function GroupPanel({ t, doc, lay, ids, act, dark, wide, onAll, onHome, onClose 
             {doc.conditions.map((c) => { const has = hasDx(c.id), on = has === n; return <Toggle key={c.id} data-group-dx={c.code || c.id} on={on} onClick={() => mark(c.id, !on)}>{c.name}{has > 0 && !on ? ` ${has}/${n}` : ''}</Toggle>; })}
           </div>{doc.conditions.length < MAX_CONDITIONS && <MoreDx t={t} doc={doc}>{rest.map((k) => <Toggle key={k} data-group-dx={k} on={false} onClick={() => addDx(k)}>{t.dx[k]}</Toggle>)}</MoreDx>}</div>}
           {!wide && <div><Label>{t.symCol}</Label><Colors t={t} name={t.symCol} value={color} dark={dark} onChange={(v) => setAll('color', v)} /></div>}
+          {born.some((x) => !Object.keys(doc.people[x].aff).length) && <Seg label={t.health} value={born.every((x) => doc.people[x].health === doc.people[born[0]].health) ? doc.people[born[0]].health : null} options={[['', t.notRec], ['well', t.sWell], ['unknown', t.sUnk]]} onChange={(v) => setAll('health', v, born)} />}
           <div className="flex flex-wrap gap-1.5 pt-1"><button data-group-home onClick={onHome} className={`${BTN} h-10 px-3`}><Icon d={I.home} className="w-3.5 h-3.5" />{t.household}</button>
             <button data-group-del disabled={!gone} onClick={() => { act((d) => { removeMany(d, ids); return null; }, null, t.removed(gone)); onClose(); }} className="inline-flex items-center gap-1.5 h-10 px-3 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold"><Icon d={I.trash} className="w-3.5 h-3.5" />{gone > 1 ? t.delMore(gone) : t.del}</button></div>
           {ids.includes(doc.proband) && <p className="text-[11px] text-slate-600">{t.selDel}</p>}
@@ -1013,15 +1107,21 @@ function LookModal({ t, doc, lay, id, act, setField, dark, onClose }) {
 function Entry({ t, lang, doc, lay, act, say, up, onClose }) {
   const [text, setText] = useState(''), box = useRef(null);
   useEffect(() => { box.current.focus({ preventScroll: true }); }, []);
+  const nums = useMemo(() => personNumbers(lay), [lay]);
   const read = useMemo(() => {
     const d = cloneDoc(doc);
-    return readEntries(text, doc).map((e) => { if (e.err) return e; const old = cloneDoc(d), r = putEntry(d, e), o = old.people[r.id], q = d.people[r.id];
+    return readEntries(text, doc, nums).map((e) => {
+      if (e.err) return e;
+      const old = cloneDoc(d), r = putEntry(d, e), o = r.id && old.people[r.id], q = r.id && d.people[r.id];
+      if (r.err) { Object.assign(d, old); return { ...e, ...r }; }
       // what was already recorded and would now be different
       const over = o ? [[o.age, q.age], [o.name, q.name], ...Object.keys(o.aff).map((c) => [o.aff[c], q.aff[c] === undefined ? t.carrier : q.aff[c]])].filter(([a, b]) => a && a !== b) : [];
-      return r.full ? { ...e, err: 'full' } : { ...e, ...r, over, who: r.id === d.proband ? t.proband : relationTo(d, r.id, lang), p: d.people[r.id] }; });
-  }, [text, doc, t, lang]);
+      const via = r.via && lay.pos[r.via] ? placeName(lay, r.via) : '';
+      return r.full ? { ...e, err: 'full' } : { ...e, ...r, over, by: via && parentsOf(d, r.id) && [parentsOf(d, r.id).a, parentsOf(d, r.id).b].includes(r.via) ? t.entryOf(via) : '', who: r.id === d.proband ? t.proband : relationTo(d, r.id, lang) };
+    });
+  }, [text, doc, t, lang, nums]);
   const ready = read.length > 0 && read.every((e) => !e.err);
-  const facts = (e) => [e.name, e.dead ? `${t.dead}${e.age ? ` ${withUnit(e.age, t)}` : ''}` : e.age ? withUnit(e.age, t) : '', ...e.dx.map((q) => `${q.car ? `${t.carrierOf} ` : ''}${q.code ? t.dx[q.code] : q.name}${q.onset ? ` ${withUnit(q.onset, t)}` : ''}${q.fresh ? ` (${t.entryOwn})` : ''}`), ...e.notes].filter(Boolean).join(', ');
+  const facts = (e) => [e.name, e.dead ? `${t.dead}${e.age ? ` ${withUnit(e.age, t)}` : ''}` : e.age ? withUnit(e.age, t) : '', ...e.dx.map((q) => `${q.car ? `${t.carrierOf} ` : ''}${q.code ? t.dx[q.code] : q.name}${q.onset ? ` ${withUnit(q.onset, t)}` : ''}${q.fresh ? ` (${t.entryOwn})` : ''}`), e.neg.length ? `${t.negQ}: ${e.neg.map((x) => negName(x, t)).join(', ')}` : '', e.health && !e.dx.some((q) => !q.car) ? (e.health === 'well' ? t.sWell : t.sUnk) : '', ...e.notes].filter(Boolean).join(', ');
   const add = (ev) => {
     ev.preventDefault();
     if (!ready) return;
@@ -1029,12 +1129,24 @@ function Entry({ t, lang, doc, lay, act, say, up, onClose }) {
     box.current.focus({ preventScroll: true });
   };
   // the side goes in front of the relative that needs it
-  const side = (n) => { const parts = text.split(/([;\n]+)/), at = parts.findIndex((x) => x.trim() && !/^[;\n]+$/.test(x) && readEntry(x.trim(), doc).err === 'side'), w = parts[at].trim(), word = readEntry(w, doc).word; parts[at] = `${at ? ' ' : ''}${isThai(word) ? w.replace(word, `${word}${t.sideWord[n]} `) : `${['paternal', 'maternal'][n]} ${w}`}`; setText(parts.join('')); box.current.focus({ preventScroll: true }); };
+  const side = (n) => { const parts = text.split(/([;\n]+)/), at = parts.findIndex((x) => x.trim() && !/^[;\n]+$/.test(x) && readEntry(x.trim(), doc, nums).err === 'side'), w = parts[at].trim(), word = readEntry(w, doc, nums).word; parts[at] = `${at ? ' ' : ''}${isThai(word) ? w.replace(word, `${word}${t.sideWord[n]} `) : `${['paternal', 'maternal'][n]} ${w}`}`; setText(parts.join('')); box.current.focus({ preventScroll: true }); };
+  // rewrites the n-th person in the line
+  const fix = (n, how) => { let k = -1; setText(text.split(/([;\n]+)/).map((x, i) => { if (i % 2 || !x.trim()) return x; k++; return k === n ? (i ? ' ' : '') + how(x.trim().replace(/[’‘]/g, "'").replace(/\s+/g, ' ')).trim() : x; }).join('')); box.current.focus({ preventScroll: true }); };
+  const swap = (a, b) => (x) => { const at = x.toLowerCase().indexOf(a.toLowerCase()); return at < 0 ? x : x.slice(0, at) + b + x.slice(at + a.length); };
   const ask = read.find((e) => e.err === 'side');
-  const seen = text.trim() ? <ul data-entry-read aria-live="polite" className="space-y-1 text-xs text-slate-700">{read.map((e, i) => (
-    <li key={i} className="flex flex-wrap items-center gap-x-2 gap-y-1">{e.err ? <span className="font-semibold text-rose-700">{typeof t.entryErr[e.err] === 'function' ? t.entryErr[e.err](e.word) : t.entryErr[e.err]}</span> : <>
-      <b className={e.made ? 'text-indigo-700' : ''}>{e.made ? t.entryNew : `${t.entryFill} ${placeName(lay, e.id)}`}: {e.who}</b><span>{facts(e)}</span>
-      {e.left.length > 0 && <span className="font-semibold text-amber-800">{t.entryLeft(e.left.join('; '))}</span>}{e.over.map(([a, b], j) => <span key={j} className="font-semibold text-amber-800">{t.entryWas(a, b)}</span>)}{e.late && <span className="font-semibold text-amber-800">{t.entryLate}</span>}</>}
+  const pill = `${BTN} min-h-[36px] px-2.5`;
+  const means = (e, i, from, list) => list.length > 0 && <span className="inline-flex flex-wrap items-center gap-1.5"><span className="font-semibold text-amber-800">{t.entryMean}</span>{list.map(([k, w]) => <button key={k} type="button" data-entry-mean={w} onClick={() => fix(i, swap(from, w))} className={pill}>{t.dx[k] || w}</button>)}</span>;
+  // "nephew 10" with several brothers and sisters: one button for each possible parent
+  const chooseWho = (e, i) => { const l = isThai(e.word) ? 'th' : 'en'; return [...e.ask.filter((x) => lay.pos[x]).map((x) => [placeName(lay, x), `${placeName(lay, x)} ${relationTo(doc, x, lang)}`, chainText(placeName(lay, x), e.links, l)]), ...e.make.map((x) => { const w = linkWord(x, lang); return [w, `${t.entryNew}: ${w}`, chainText(linkWord(x, l), e.links, l)]; })].map(([k, label, line]) => <button key={k} type="button" data-entry-who={k} onClick={() => fix(i, () => `${line} ${e.rest}`)} className={pill}>{label}</button>); };
+  const wrong = (e) => (e.err === 'who' ? (e.rel.k === 'cousin' || e.rel.k === 'nibling' || e.rel.k === 'gchild' || e.rel.k === 'lan' ? t.entryWho(e.word) : t.entryWhich(e.word)) : e.err === 'born' ? t.entryBorn : typeof t.entryErr[e.err] === 'function' ? t.entryErr[e.err](e.word) : t.entryErr[e.err]);
+  const warn = (x, k) => <span key={k} className="font-semibold text-amber-800">{x}</span>;
+  const seen = text.trim() ? <ul data-entry-read aria-live="polite" className="space-y-1 text-xs text-slate-700 max-h-[30vh] overflow-y-auto">{read.map((e, i) => (
+    <li key={i} className="flex flex-wrap items-center gap-x-2 gap-y-1">{e.err ? <span className="font-semibold text-rose-700">{wrong(e)}</span> : <>
+      <b className={e.made ? 'text-indigo-700' : ''}>{e.made ? t.entryNew : `${t.entryFill} ${placeName(lay, e.id)}`}: {e.who}{e.by && ` (${e.by})`}</b><span>{facts(e)}</span>
+      {e.left.length > 0 && warn(t.entryLeft(e.left.join('; ')))}{e.over.map(([a, b], j) => warn(t.entryWas(a, b), j))}{e.clash.length > 0 && warn(t.entryClash(e.clash.map((c) => doc.conditions.find((x) => x.id === c)).filter(Boolean).map((c) => c.name).join(', ')))}{e.late && warn(t.entryLate)}
+      {e.dx.filter((q) => q.fresh).map((q) => <React.Fragment key={q.name}>{means(e, i, q.name, q.guess)}</React.Fragment>)}</>}
+      {e.err === 'start' && e.guess && means(e, i, e.word, e.guess.map((x) => [x, x]))}
+      {e.err === 'who' && chooseWho(e, i)}
       {e === ask && [1, 0].map((n) => <button key={n} type="button" data-entry-side={n} onClick={() => side(n)} className={`${BTN} h-9 px-3`}>{t[`side${n}`]}</button>)}</li>))}</ul> : <p className="text-[11px] text-slate-600">{t.entryHelp}</p>;
   return (
     <form data-entry onSubmit={add} onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } }} className={`shrink-0 flex gap-2 px-3 py-2 bg-white border-t border-slate-200 ${up ? 'flex-col-reverse' : 'flex-col'}`}>
@@ -1046,10 +1158,10 @@ function Entry({ t, lang, doc, lay, act, say, up, onClose }) {
 }
 // Undo and text stay on the left. With no one chosen, the general tools show their names on the right; with someone chosen those shrink
 // to pictures and the person tools stand between, always in the same places. For several people, only what works on a group is shown.
-function Ribbon({ unsaved, entry, entering, t, doc, lay, id, ids, wait, act, grow, onKin, startLink, save, keys, setField, startTie, onHealth, household, review, met, print, undo, redo, menu, setMenu, dark, lang, find, hl, setHl, copy, note, noting, select, selecting }) {
+function Ribbon({ open, unsaved, entry, entering, t, doc, lay, id, ids, wait, act, grow, onKin, startLink, save, keys, setField, startTie, onHealth, household, review, met, print, undo, redo, menu, setMenu, dark, lang, find, hl, setHl, copy, note, noting, select, selecting }) {
   const large = window.innerWidth >= 1500; // names beside the pictures when there is room
   const roomy = window.innerWidth >= 800; // smaller windows find these in the Home menu
-  const g = ids && ids.length ? groupOf(doc, ids, act) : null, some = !!g || !!id, named = large || !some;
+  const g = ids && ids.length ? groupOf(doc, ids, act) : null, some = !!g || !!id, named = large || (!some && window.innerWidth >= 1000);
   const tight = some && window.innerWidth < 1280, tiny = some && window.innerWidth < 1000; // the menus hold what is left out
   const p = id && doc.people[id], born = p && isBorn(p), off = !p || wait, still = off && !g, why = off ? { title: t.pickFirst } : {};
   const dead = g ? g.dead : !!p && p.status === 'dead', color = g ? g.color : p ? p.color : '';
@@ -1123,6 +1235,7 @@ function Ribbon({ unsaved, entry, entering, t, doc, lay, id, ids, wait, act, gro
       </div>}
       {!tiny && <div data-general className="ml-auto flex flex-wrap items-center">
         {!tight && <Group label={t.entry}><Tool bare={!named} icon={<Icon d={I.entry} />} label={t.entry} on={entering ? true : undefined} data-tool="entry" title={`${t.entry} (/)`} onClick={entry} /></Group>}
+        {!some && window.innerWidth >= 1200 && <Group label={t.mHist}><Tool icon={<Icon d={I.miss} />} label={t.miss} data-tool="miss" title={t.missT} onClick={() => open('miss')} /><Tool icon={<Icon d={I.text} />} label={t.sum} data-tool="sum" title={t.sumT} onClick={() => open('sum')} /></Group>}
         {!tight && <Group label={t.mFile}>
         <Tool bare={!named} icon={<span className="relative"><Icon d={I.disk} />{unsaved && <span data-unsaved className={DOT} />}</span>} label={t.save} aria-label={unsaved ? t.saveNew : t.save} data-tool="save" title={`${unsaved ? t.saveNew : t.save} (Ctrl+S)`} onClick={save} />
         <Tool bare={!named} icon={<Icon d={I.print} />} label={named ? t.printBtn : t.export} aria-label={t.export} data-tool="export" title={`${t.export} (Ctrl+P)`} onClick={print} />
@@ -1522,6 +1635,13 @@ function App() {
   const [grab, setGrab] = useState(null); // {id, dx} while someone is dragged
   const [share, setShare] = useState(false);
   const [many, setMany] = useState(false);
+  const [keep, setKeep] = useState(() => store('localStorage', 'ped-keep') === '1'), [kept, setKept] = useState([]); // recover unsaved work
+  const tabId = useMemo(() => { const x = store('sessionStorage', 'ped-tab') || Math.random().toString(36).slice(2); store('sessionStorage', 'ped-tab', x); return x; }, []);
+  useEffect(() => {
+    // the lock tells other tabs that this one is still open
+    try { navigator.locks.request(KEEP + tabId, () => new Promise(() => {})).catch(() => {}); } catch (e) {}
+    keptByOthers(tabId).then(setKept);
+  }, []);
   const file = useRef(null), live = useRef(h);
   const [base, setBase] = useState(() => (saved && store('sessionStorage', 'ped-dirty') === '1' ? null : h.doc)), [filed, setFiled] = useState(false), unsaved = h.doc !== base; // base: the drawing as last saved or opened; filed: it is in a file
   live.current = h;
@@ -1554,6 +1674,7 @@ function App() {
     if (aged.current && !(tag && live.current.tag === tag)) settle();
     const cur = live.current, d = cloneDoc(cur.doc), r = fn(d);
     if (r === false) return false;
+    tidyHealth(d);
     const join = tag && cur.tag === tag;
     live.current = { past: join ? cur.past : [...cur.past.slice(-99), cur.doc], doc: d, next: [], tag: tag || null };
     setH(live.current);
@@ -1587,6 +1708,10 @@ function App() {
   const setUnion = (id, k, v) => act((d) => { d.unions[id][k] = v; });
 
   useEffect(() => { store('sessionStorage', 'ped-doc', JSON.stringify(h.doc)); }, [h.doc]);
+  useEffect(() => { if (keep && unsaved) store('localStorage', KEEP + tabId, JSON.stringify({ at: Date.now(), doc: h.doc })); else forget(KEEP + tabId); }, [h.doc, keep, unsaved]);
+  const switchKeep = (v) => { setKeep(v); store('localStorage', 'ped-keep', v ? '1' : '0'); if (!v) { keptKeys().forEach(forget); setKept([]); } };
+  const openKept = (x) => { load(x.doc); setBase(null); setFiled(false); setSel(null); forget(x.k); setKept(kept.filter((y) => y !== x)); setDlg(null); say(t.keepGot); };
+  const dropKept = (x) => { forget(x.k); setKept(kept.filter((y) => y !== x)); };
   useEffect(() => { document.documentElement.lang = lang; store('localStorage', 'ped-lang', lang); }, [lang]);
   useEffect(() => { store('sessionStorage', 'ped-dirty', unsaved ? '1' : '0'); if (!unsaved) return undefined; const f = (e) => { e.preventDefault(); e.returnValue = ''; }; window.addEventListener('beforeunload', f); return () => window.removeEventListener('beforeunload', f); }, [unsaved]);
   useEffect(() => {
@@ -1681,14 +1806,14 @@ function App() {
   const tool = (k, ic, go, { phone, wide, ...extra } = {}) => <button key={k} data-tool={k} onClick={go} aria-label={t[k]} title={t[k]} className={`${BTN} ${wide ? 'hidden md:inline-flex' : 'w-full md:w-auto'} h-11 md:h-9 min-w-0 flex-col md:flex-row !gap-0.5 md:!gap-1.5 px-0.5 md:px-2.5 lg:px-3`} {...extra}><Icon d={ic} /><span className="md:hidden text-[10px] leading-tight max-w-full truncate">{phone || t[k]}</span><span className="hidden md:inline">{t[k]}</span></button>;
   const flag = (k, set, on) => (v = !on) => { set(v); store('localStorage', k, v ? '1' : '0'); }, goneN = picked && picked !== doc.proband ? removalSet(doc, picked).length : 0;
   const menus = !wide ? NONE : [
-    ['file', t.mFile, [['newF', I.file, t.newF, () => setDlg('new')], ['open', I.open, t.open, () => file.current.click(), { hint: 'Ctrl+O' }], ['save', I.disk, t.save, saveFile, { hint: 'Ctrl+S' }], [], ['details', I.edit, t.details, () => setDlg('details')], ['export', I.print, t.export, () => setDlg('export'), { hint: 'Ctrl+P' }]]],
+    ['file', t.mFile, [['newF', I.file, t.newF, () => setDlg('new')], ['open', I.open, t.open, () => file.current.click(), { hint: 'Ctrl+O' }], ['save', I.disk, t.save, saveFile, { hint: 'Ctrl+S' }], [], ['details', I.edit, t.details, () => setDlg('details')], ['export', I.print, t.export, () => setDlg('export'), { hint: 'Ctrl+P' }], [], ['keep', I.disk, t.keep, () => setDlg('keep'), { on: keep }]]],
     ['home', t.mHome, [...FONTS.map((f) => ['font-' + (f || 'plain'), '', <span className="text-sm font-normal" style={{ fontFamily: FACE[f] }}>{t.fonts[f]}</span>, () => setLook(act, 'font', f), { on: doc.look.font === f }]), [], ['look', I.edit, t.look, () => setDlg('look')], ['note', I.note, t.note, putNote]]],
     ['edit', t.mEdit, [['entry', I.entry, t.entry, openEntry, { hint: '/' }], [], ['undo', I.undo, t.undo, undo, { hint: 'Ctrl+Z', disabled: !h.past.length }], ['redo', I.redo, t.redo, redo, { hint: 'Ctrl+Y', disabled: !h.next.length }], [], ['find', I.find, t.find, () => (document.querySelector('[data-tool=find]') ? setMenu('find') : setDlg('find')), { hint: 'Ctrl+F' }], ['copy', I.copy, t.copy, copyImage, { hint: 'Ctrl+C' }], ['select', I.select, t.select, pickGroup], ['selAll', '', t.selAll, pickAll, { hint: 'Ctrl+A' }], [], ['clear', I.x, t.clear, () => act((d) => { clearPerson(d, picked); }), { disabled: !picked }], ['del', I.trash, goneN > 1 ? t.delMore(goneN) : t.del, () => act((d) => { removePerson(d, picked); return null; }, null, t.removed(goneN)), { disabled: !goneN }]]],
-    ['view', t.mView, [['zoomIn', I.plus, t.zoomIn, () => view.current.zoom(1.25)], ['zoomOut', I.minus, t.zoomOut, () => view.current.zoom(0.8)], ['fit', I.fit, t.fit, () => view.current.fitAll()], ['hl', I.hl, t.hl, () => (document.querySelector('[data-tool=hl]') ? setMenu('hl') : setDlg('hl'))], ['household', I.home, t.household, () => editHome(null)], ['review', I.flag, t.review, () => setDlg('review')], [], ['names', '', t.showNames, () => setShowNames(!showNames), { on: showNames }], ['rel', '', t.showRel, flag('ped-show-rel', setShowRel, showRel), { on: showRel }], ['short', '', t.shortDx, flag('ped-short', setShort, short), { on: short }]]],
+    ['view', t.mView, [['zoomIn', I.plus, t.zoomIn, () => view.current.zoom(1.25)], ['zoomOut', I.minus, t.zoomOut, () => view.current.zoom(0.8)], ['fit', I.fit, t.fit, () => view.current.fitAll()], ['hl', I.hl, t.hl, () => (document.querySelector('[data-tool=hl]') ? setMenu('hl') : setDlg('hl'))], ['household', I.home, t.household, () => editHome(null)], ['review', I.flag, t.review, () => setDlg('review')], ['miss', I.miss, t.missT, () => setDlg('miss')], ['sum', I.text, t.sumT, () => setDlg('sum')], [], ['names', '', t.showNames, () => setShowNames(!showNames), { on: showNames }], ['rel', '', t.showRel, flag('ped-show-rel', setShowRel, showRel), { on: showRel }], ['short', '', t.shortDx, flag('ped-short', setShort, short), { on: short }]]],
     ['help', t.mHelp, [['guide', I.info, t.guide, () => setDlg('guide')], ['keys', I.edit, t.keysT, () => setDlg('keys'), { hint: '?' }], ['key', I.menu, t.key, () => setDlg('key')], ['example', I.image, t.example, () => setDlg('examples')]]],
   ];
-  const files = [['newF', I.file, () => setDlg('new')], ['open', I.open, () => file.current.click()], ['save', I.save, saveFile], ['details', I.edit, () => setDlg('details')], ['look', I.image, () => setDlg('look')], ['find', I.find, () => setDlg('find')], ['hl', I.hl, () => setDlg('hl')], ['copy', I.copy, copyImage], ['note', I.note, putNote], ['select', I.select, pickGroup], ['entry', I.entry, openEntry]];
-  const phone = [[t.mFile, ['newF', 'open', 'save', 'details']], [t.menuDraw, ['look', 'copy', 'note', 'entry']], [t.mFindHl, ['find', 'hl', 'select']]];
+  const files = [['newF', I.file, () => setDlg('new')], ['open', I.open, () => file.current.click()], ['save', I.save, saveFile], ['details', I.edit, () => setDlg('details')], ['look', I.image, () => setDlg('look')], ['find', I.find, () => setDlg('find')], ['hl', I.hl, () => setDlg('hl')], ['copy', I.copy, copyImage], ['note', I.note, putNote], ['select', I.select, pickGroup], ['entry', I.entry, openEntry], ['miss', I.miss, () => setDlg('miss')], ['sum', I.text, () => setDlg('sum')], ['keep', I.disk, () => setDlg('keep')]];
+  const phone = [[t.mHist, ['entry', 'miss', 'sum']], [t.mFile, ['newF', 'open', 'save', 'details', 'keep']], [t.menuDraw, ['look', 'copy', 'note']], [t.mFindHl, ['find', 'hl', 'select']]];
   return (
     <>
       <div className="app flex flex-col bg-slate-100">
@@ -1708,7 +1833,7 @@ function App() {
           </div>
         </header>
         <input ref={file} type="file" accept=".json,application/json" className="hidden" onChange={openFile} aria-hidden="true" tabIndex={-1} />
-        {wide ? <div className="pt-2"><Ribbon unsaved={unsaved} entry={openEntry} entering={entering} t={t} doc={doc} lay={lay} onKin={onKin} startLink={() => setLink({ from: picked })} save={saveFile} keys={keys} lang={lang} find={(x) => { if (busy && !placing) pick(x); else { setPlacing(false); setSel(x); } }} hl={lit ? hl : null} setHl={setHl} copy={copyImage} note={putNote} noting={placing} select={pickGroup} selecting={!!group} id={group ? null : picked} ids={group ? chosen : null} wait={busy && !group} act={act} grow={grow} setField={setField} startTie={(type) => setLink({ from: picked, type })} onHealth={(x, other) => { setSel(x); setTab('health'); if (other) setTimeout(() => { const e = document.querySelector('[data-cond]'); if (e) e.focus(); }, 60); }} household={() => editHome(null)} review={() => setDlg('review')} met={met} print={() => setDlg('export')} undo={h.past.length ? undo : null} redo={h.next.length ? redo : null} menu={menu} setMenu={setMenu} dark={dark} /></div> : null}
+        {wide ? <div className="pt-2"><Ribbon open={setDlg} unsaved={unsaved} entry={openEntry} entering={entering} t={t} doc={doc} lay={lay} onKin={onKin} startLink={() => setLink({ from: picked })} save={saveFile} keys={keys} lang={lang} find={(x) => { if (busy && !placing) pick(x); else { setPlacing(false); setSel(x); } }} hl={lit ? hl : null} setHl={setHl} copy={copyImage} note={putNote} noting={placing} select={pickGroup} selecting={!!group} id={group ? null : picked} ids={group ? chosen : null} wait={busy && !group} act={act} grow={grow} setField={setField} startTie={(type) => setLink({ from: picked, type })} onHealth={(x, other) => { setSel(x); setTab('health'); if (other) setTimeout(() => { const e = document.querySelector('[data-cond]'); if (e) e.focus(); }, 60); }} household={() => editHome(null)} review={() => setDlg('review')} met={met} print={() => setDlg('export')} undo={h.past.length ? undo : null} redo={h.next.length ? redo : null} menu={menu} setMenu={setMenu} dark={dark} /></div> : null}
         {wide && entering && <Entry t={t} lang={lang} doc={doc} lay={lay} act={act} say={say} up={!wide} onClose={() => setEntering(false)} />}
         <main className="flex-1 min-h-0 overflow-hidden bg-white flex flex-col lg:flex-row border-t border-slate-200 relative">
           <Canvas api={view} act={act} onJoin={(a, b) => { if (!canPair(doc, a, b) || !act((d) => linkPartners(d, a, b) && unionsOf(d, a).slice(-1)[0].id)) say(t.linkBad); }} doc={doc} lay={lay} labels={labels} t={t} dark={dark} grab={grab} lit={lit} boxing={!!group} onBox={link || home || placing ? null : shiftPick} onShift={shiftPick} placing={placing} onPlaced={() => setPlacing(false)} onGrab={busy ? null : setGrab} onDrop={drop} onTidy={() => act((d) => { Object.values(d.people).forEach((p) => { p.nudge = 0; }); })} sel={home ? home.members : group ? group : picked || line} onPick={pick} onClear={(mouse) => { if (group) { if (mouse) setGroup(null); } else if (!link && !home) setSel(null); }} linking={busy} {...small} fresh={picked && !busy ? fresh : NONE} onAdd={grow} onLasso={home ? (ids) => setHome({ ...home, members: new Set([...home.members, ...ids]) }) : null} />
@@ -1751,7 +1876,7 @@ function App() {
         <div className="whole"><Sheet {...paper} t={t} /></div>
         {many && pages.length > 1 && pages.map((g, i) => <div key={i} className="tile"><p>{t.pageOf(i + 1, pages.length, g.r, g.c)}</p><Sheet {...paper} t={t} view={g.view} /></div>)}
       </div>
-      <Leaving>{dlg === 'new' ? <QuickStart t={t} hasWork={Object.keys(doc.people).length > 1} onClose={() => setDlg(null)} onCreate={(q) => { const d = buildFamily(q); d.meta.date = today(); load(d); setSel(d.proband); setDlg(null); }} onGuide={() => setDlg('guide')} onExample={() => setDlg('examples')} />
+      <Leaving>{dlg === 'new' ? <QuickStart t={t} keepOn={keep} kept={<KeptList t={t} lang={lang} kept={kept} onOpen={openKept} onDrop={dropKept} />} hasWork={Object.keys(doc.people).length > 1} onClose={() => setDlg(null)} onCreate={(q) => { const d = buildFamily(q); d.meta.date = today(); load(d); setSel(d.proband); setDlg(null); }} onGuide={() => setDlg('guide')} onExample={() => setDlg('examples')} />
         : dlg === 'look' ? <LookModal t={t} doc={doc} lay={lay} id={picked} act={act} setField={setField} dark={dark} onClose={() => setDlg(null)} />
         : dlg === 'find' ? <Modal title={t.find} t={t} onClose={() => setDlg(null)}><FindList t={t} lang={lang} doc={doc} lay={lay} onPick={(x) => { setDlg(null); if (busy && !placing) pick(x); else { setPlacing(false); setSel(x); } }} /></Modal>
         : dlg === 'hl' ? <Modal title={t.hl} t={t} onClose={() => setDlg(null)}><HighlightList t={t} doc={doc} lay={lay} id={picked} hl={lit ? hl : null} setHl={(v) => { setDlg(null); setHl(v); }} /></Modal>
@@ -1759,7 +1884,10 @@ function App() {
         : dlg === 'keys' ? <KeysModal t={t} on={keys} setOn={(v) => { setKeys(v); store('localStorage', 'ped-keys', v ? '1' : '0'); }} onClose={() => setDlg(null)} />
         : dlg === 'guide' ? <GuideModal t={t} onClose={() => setDlg(null)} onExample={() => setDlg('examples')} />
         : dlg === 'export' ? <ExportModal t={t} {...paper} share={share} setShare={setShare} many={many} setMany={setMany} onImage={exportImage} onCopy={copyImage} onPrint={() => window.print()} onClose={() => setDlg(null)} />
-        : dlg === 'review' ? <ReviewModal t={t} lay={lay} found={found} onPerson={(x) => { setSel(x); setTab('health'); setDlg(null); }} onClose={() => setDlg(null)} />
+        : dlg === 'review' ? <ReviewModal t={t} lay={lay} found={found} onPerson={(x) => { setSel(x); setTab('health'); setDlg(null); }} onMissing={() => setDlg('miss')} onClose={() => setDlg(null)} />
+        : dlg === 'miss' ? <MissingModal t={t} lang={lang} doc={doc} lay={lay} act={act} onPerson={(x) => { setGroup(null); setSel(x); setTab('health'); setDlg(null); }} onClose={() => setDlg(null)} />
+        : dlg === 'sum' ? <SummaryModal t={t} lang={lang} doc={h.doc} onClose={() => setDlg(null)} />
+        : dlg === 'keep' ? <KeepModal t={t} on={keep} setOn={switchKeep} onClose={() => setDlg(null)} />
         : dlg === 'key' ? <KeyModal t={t} dark={dark} onClose={() => setDlg(null)} />
         : dlg === 'details' ? <DetailsModal t={t} doc={doc} setMeta={(k, v) => act((d) => { d.meta[k] = v; }, 'meta.' + k)} showNames={showNames} setShowNames={setShowNames} showRel={showRel} setShowRel={(v) => { setShowRel(v); store('localStorage', 'ped-show-rel', v ? '1' : '0'); }} short={short} setShort={(v) => { setShort(v); store('localStorage', 'ped-short', v ? '1' : '0'); }} onClose={() => setDlg(null)} /> : null}</Leaving>
     </>

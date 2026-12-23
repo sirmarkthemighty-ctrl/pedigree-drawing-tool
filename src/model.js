@@ -22,11 +22,13 @@ const blankPerson = (id, sex) => ({
   id, sex, name: '', age: '', status: 'alive', aff: {}, gene: '', adopted: '', consultand: false,
   count: 1, twin: '', zyg: '', notes: '', eth: '', place: '', reviewed: false, // * in the 2022 standard: documented evaluation, records reviewed
   car: {}, birth: '', childless: '', reason: '', smoke: '', drink: '', job: '', carer: false, color: '', nudge: 0,
+  health: '', neg: [], // health: ''|'well' (asked, nothing known)|'unknown'; neg: conditions asked about and not present, by code or in words
 });
+const HEALTH = ['', 'well', 'unknown'], ASK = [...DX_CODES, 'cancer']; // ASK: questions for the whole family, doc.asked = {code: 'no'|'unk'}; doc.unk = father's, mother's side not known
 const cloneDoc = (d) => JSON.parse(JSON.stringify(d));
 const newDoc = (sex = 'F') => ({
   v: 1, proband: 'p1', next: 2, people: { p1: blankPerson('p1', sex) }, unions: {}, conditions: [], ties: [], homes: [], arts: [],
-  meta: { title: '', why: '', informant: '', recorder: '', date: '' }, look: { font: '', color: '', size: '' }, memos: [],
+  meta: { title: '', why: '', informant: '', recorder: '', date: '' }, look: { font: '', color: '', size: '' }, memos: [], asked: {}, unk: [false, false],
 });
 
 // The add functions change the doc they are given; callers pass a clone.
@@ -210,6 +212,14 @@ function removePerson(d, id) {
 
 // Changes to several people at once
 function removeMany(d, ids) { const n = Object.keys(d.people).length; ids.forEach((id) => { if (d.people[id] && id !== d.proband) removePerson(d, id); }); return n - Object.keys(d.people).length; }
+// A recorded condition always wins over an older "well" or "does not have it"
+function tidyHealth(d) {
+  Object.values(d.people).forEach((p) => {
+    const on = d.conditions.filter((c) => c.id in p.aff || c.id in p.car);
+    if (Object.keys(p.aff).length) p.health = '';
+    if (p.neg.length && on.length) p.neg = p.neg.filter((x) => !on.some((c) => c.code === x || c.name.toLowerCase() === x.toLowerCase()));
+  });
+}
 function markMany(d, ids, cond, on) { ids.forEach((id) => { const p = d.people[id]; if (!on) delete p.aff[cond]; else if (!(cond in p.aff)) { p.aff[cond] = ''; delete p.car[cond]; } }); }
 
 // Genetic parents: none known when adopted in; a donor takes the place of the parent they donated for
@@ -314,6 +324,8 @@ function parseDoc(text) {
     p.drink = pick(s.drink, ['no', 'yes', 'harm'], '');
     p.carer = !!s.carer;
     p.color = pick(s.color, COLORS, '');
+    p.health = pick(s.health, HEALTH, '');
+    p.neg = [...new Set((Array.isArray(s.neg) ? s.neg : []).map((x) => str(x).slice(0, 80)).filter(Boolean))].slice(0, 30);
     p.nudge = Number.isFinite(s.nudge) ? Math.max(-20000, Math.min(20000, Math.round(s.nudge))) : 0;
     p.consultand = !!s.consultand;
     p.reviewed = !!s.reviewed;
@@ -367,6 +379,9 @@ function parseDoc(text) {
   Object.keys(d.people).forEach(walk);
   Object.keys(d.meta).forEach((k) => { d.meta[k] = str(r.meta && r.meta[k]); });
   d.look = { font: pick(r.look && r.look.font, FONTS, ''), color: pick(r.look && r.look.color, COLORS, ''), size: pick(r.look && r.look.size, Object.keys(SIZES), '') };
+  ASK.forEach((k) => { const v = r.asked && r.asked[k]; if (v === 'no' || v === 'unk') d.asked[k] = v; });
+  d.unk = [0, 1].map((n) => !!(Array.isArray(r.unk) && r.unk[n]));
+  tidyHealth(d);
   d.next = max + 1;
   // people with no link to the proband cannot be drawn
   const lost = removalSet(d, null);

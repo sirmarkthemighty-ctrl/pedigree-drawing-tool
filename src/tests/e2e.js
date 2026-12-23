@@ -369,14 +369,58 @@ window.__pedigreeTests = async () => {
   ok('layout is quick', slow < 400, slow);
 
   {
-    const rd = (x, d = newDoc('F')) => readEntry(x, d), dx = (e) => e.dx.map((q) => `${q.code || q.name}:${q.car ? 'car' : q.onset}`).join(), is = (x, want, d) => { const e = rd(x, d), got = e.err ? `!${e.err}` : `${e.rel.k}${e.rel.side ?? ''}${e.rel.sex || ''}|${e.dead ? 'd' : ''}${e.age}|${dx(e)}|${e.left.join('/')}`; ok(`quick entry reads: ${x}`, got === want, got); };
+    const rd = (x, d = newDoc('F')) => readEntry(x, d), dx = (e) => e.dx.map((q) => `${q.code || q.name}:${q.car ? 'car' : q.onset}`).join(), is = (x, want, d) => { const e = rd(x, d), got = e.err ? `!${e.err}` : `${e.rel.k}${e.rel.side ?? ''}${e.rel.sex || ''}|${e.dead ? 'd' : ''}${e.age}|${dx(e)}|${e.left.join('/')}${e.neg.length ? `|no:${e.neg}` : ''}${e.health ? `|${e.health}` : ''}${e.steps.map((x) => `>${x.k}${x.sex || ''}`).join('')}`; ok(`quick entry reads: ${x}`, got === want, got); };
     is('mother 61 breast 48', 'parent1F|61|breast:48|'); is('Mum 61, breast ca 48, DM', 'parent1F|61|breast:48,dm:|'); is('father d 72 mi 60', 'parent0M|d72|chd:60|');
     is('father died of stroke 70', 'parent0M|d70|stroke:|'); is('dad died at 66, colon cancer 60', 'parent0M|d66|bowel:60|'); is('mgm d. 66 ovarian 64', 'gparent1F|d66|ovary:64|');
     is('maternal aunt 58 ovarian cancer 55', 'psib1F|58|ovary:55|'); is("mother's brother 60", 'psib1M|60||'); is('uncle paternal 70 htn dm50', 'psib0M|70|htn:,dm:50|'); is('aunt 50', '!side');
-    is('sister 34 no breast cancer', 'sib F|34||no breast cancer'.replace(' ', '')); is('sister 34 no diabetes or htn, asthma', 'sibF|34|asthma:|no diabetes or htn'); is('brother possible thalassemia', 'sibM|||possible thalassemia');
+    is('sister 34 no breast cancer', 'sibF|34|||no:breast'); is('sister 34 no diabetes or htn, asthma', 'sibF|34|asthma:||no:dm,htn'); is('brother possible thalassemia', 'sibM|||possible thalassemia');
     is('brother 41y carrier thalassemia', 'sibM|41|thal:car|'); is('son 3mo', 'childM|3 mo||'); is('son 10 thal carrier', 'childM|10|thal:car|'); is('daughter 7 lupus 5', 'childF|7|lupus:5|');
-    is('mother 1950', '!word'); is('cousin 40', '!start'); is('brother in law 40', '!start'); is('mother 61 father 65', '!word'); is('mother 61 48', '!word'); is("wife's father 60", '!start'); is('mother-in-law 60', '!start'); is('mother brca1 61', 'parent1F|61||');
-    is('แม่ 61 มะเร็งเต้านม 48', 'parent1F|61|breast:48|'); is('แม่อายุ61ปีเป็นเบาหวานตอนอายุ50', 'parent1F|61|dm:50|'); is('พ่อเสียชีวิต 72 เบาหวาน 55', 'parent0M|d72|dm:55|'); is('ป้าฝ่ายแม่ ๕๘ มะเร็งรังไข่', 'psib1F|58|ovary:|'); is('ตา 80', 'gparent1M|80||'); is('ยาย ตาย 80', 'gparent1F|d80||'); is('ลุง 60', '!side'); is('น้องชาย 20 ไม่เป็นเบาหวาน', 'sibM|20||ไม่เป็น เบาหวาน');
+    is('mother 1950', '!word'); is('cousin 40', '!side'); is('brother in law 40', '!start'); is('mother 61 father 65', '!word'); is('mother 61 48', '!word'); is("wife's father 60", 'partnerF|60||>parentM'); is('mother-in-law 60', 'partner|60||>parentF'); is('mother brca1 61', 'parent1F|61||');
+    is('แม่ 61 มะเร็งเต้านม 48', 'parent1F|61|breast:48|'); is('แม่อายุ61ปีเป็นเบาหวานตอนอายุ50', 'parent1F|61|dm:50|'); is('พ่อเสียชีวิต 72 เบาหวาน 55', 'parent0M|d72|dm:55|'); is('ป้าฝ่ายแม่ ๕๘ มะเร็งรังไข่', 'psib1F|58|ovary:|'); is('ตา 80', 'gparent1M|80||'); is('ยาย ตาย 80', 'gparent1F|d80||'); is('ลุง 60', '!side'); is('น้องชาย 20 ไม่เป็นเบาหวาน', 'sibM|20|||no:dm');
+    // several links, person numbers, denials
+    is("maternal aunt's daughter 40 breast 38", 'psib1F|40|breast:38|>childF'); is("aunt's son 40", '!side'); is("brother's son 10", 'sibM|10||>childM'); is('maternal cousin 40', 'cousin1U|40||'); is('paternal male cousin 40', 'cousin0M|40||'); is('nephew 10 asthma', 'niblingM|10|asthma:|'); is('granddaughter 3', 'gchildF|3||'); is("mother's father's brother 80", 'gparent1M|80||>sibM'); is('son-in-law 30', 'childF|30||>partnerM');
+    is('step mother 60', '!start'); is('second cousin 40', '!start'); is("brother's 40", '!start'); is("brother's friend 40", '!start'); is("sister's husband's brother 40", 'sibF|40||>partnerM>sibM');
+    is('ลูกสาวของป้าฝ่ายแม่ 40 มะเร็งเต้านม 38', 'psib1F|40|breast:38|>childF'); is('ลูกชายพี่สาว 10', 'sibF|10||>childM'); is('ลูกพี่ลูกน้องฝ่ายพ่อ 40', 'cousin0U|40||'); is('หลานชาย 5', 'lanM|5||'); is('แม่ของสามี 70', 'partnerM|70||>parentF'); is('ลูกเขย 40', 'childF|40||>partnerM'); is('แม่เลี้ยง 60', '!start'); is('ลูกเลี้ยง 10', '!start'); is('พ่อตาย 72', 'parent0M|d72||'); is('ลูกอายุ 10', 'childU|10||');
+    is('mother 61 no known problems', 'parent1F|61|||well'); is('mother 61 well', 'parent1F|61|||well'); is('brother 40 healthy', 'sibM|40|||well'); is('father unknown', 'parent0M||||unknown'); is('father age unknown, dm 50', 'parent0M|?|dm:50|'); is('father 60 history unknown', 'parent0M|60|||unknown'); is('แม่ 61 ไม่มีโรคประจำตัว', 'parent1F|61|||well'); is('พ่อ 70 แข็งแรงดี', 'parent0M|70|||well'); is('พี่ชาย 40 ไม่เป็นเบาหวานหรือมะเร็งเต้านม', 'sibM|40|||no:dm,breast');
+    is('sister no dm htn', 'sibF|||no dm htn'); is('sister no dm and htn 50', 'sibF|||no dm and htn 50'); is('sister no lupus', 'sibF|||no lupus'); is('sister no longer smoking', 'sibF|||no longer smoking'); is('sister not well', 'sibF|||not well'); is('sister possible dm', 'sibF|||possible dm'); is('sister without breast cancer, ovary 50', 'sibF||ovary:50||no:breast'); is('sister unknown cancer', 'sibF|||unknown cancer');
+    const guess = (x) => { const e = rd(x), q = e.dx[0]; return e.err ? e.guess.join() : q.guess.map((y) => y[0]).join(); };
+    ok('a misspelt condition is offered, not changed', guess('mother brest 48') === 'breast' && guess('mother diabetis') === 'dm' && guess('mother hypertenson') === 'htn' && guess('แม่ เบาหาน') === 'dm' && rd('mother brest 48').dx[0].name === 'brest', [guess('mother brest 48'), guess('mother diabetis'), guess('mother hypertenson'), guess('แม่ เบาหาน')]);
+    ok('other conditions are not "corrected"', ['lupus', 'gout', 'epilepsy', 'glaucoma', 'migraine', 'schizophrenia', 'anemia', 'copd', 'gerd', 'goitre', 'rickets', 'autism'].every((x) => !guess('mother ' + x)), ['lupus', 'gout', 'epilepsy', 'glaucoma', 'migraine', 'schizophrenia', 'anemia', 'copd', 'gerd', 'goitre', 'rickets', 'autism'].filter((x) => guess('mother ' + x)));
+    ok('a misspelt relative is offered', guess('mohter 61') === 'mother' && guess('neice 10') === 'niece', [guess('mohter 61'), guess('neice 10')]);
+    {
+      const F = () => buildFamily({ sex: 'F', brothers: 1, sisters: 1, sons: 1, daughters: 0, grandparents: true, pUncles: 0, pAunts: 0, mUncles: 0, mAunts: 1 }), rel = (q, x, l = 'en') => relationTo(q, x, l);
+      const run = (x, q = F(), nums = {}) => { const e = readEntries(x, q, nums)[0], z = putEntry(q, e); return { ...z, q, e, rel: z.id && !z.err && rel(q, z.id) }; };
+      const c = run('maternal cousin 40 breast 38'); ok('a cousin goes under the only aunt drawn', c.rel === 'maternal 1st cousin' && c.made && q0(c.q, c.via) === 'maternal aunt' && !check(c.q), [c.rel, c.err]);
+      function q0(q, x) { return rel(q, x); }
+      const n = run('nephew 10'); ok('a nephew asks whose son when there are several', n.err === 'who' && n.ask.length === 2 && chainText('III-1', n.links, 'en') === "III-1's son" && chainText('III-1', n.links, 'th') === 'ลูกชายของ III-1', [n.err, n.ask]);
+      const m = run('paternal cousin 30'); ok('a cousin with no uncle or aunt drawn offers both', m.err === 'who' && !m.ask.length && m.make.map((x) => linkWord(x, 'en')).join() === 'paternal uncle,paternal aunt' && chainText(linkWord(m.make[1], 'en'), m.links, 'en') === "paternal aunt's child");
+      const g = run('granddaughter 3'); ok('a granddaughter goes under the only child', g.rel === 'granddaughter' && !check(g.q), g.rel);
+      const b = run("brother's son 10"); ok("a brother's son goes under the brother drawn", b.rel === 'nephew' && !check(b.q), b.rel);
+      const w = run("husband's mother 70 dm 50"); ok("the husband's mother is drawn", w.rel === "partner's mother" && !check(w.q), w.rel);
+      const l = run("maternal grandmother's sister 80"); ok("a grandmother's sister is drawn", l.rel === 'maternal great-aunt' && !check(l.q), l.rel);
+      const th = run('ลูกชายของป้าฝ่ายพ่อ 30'); ok('Thai chain adds the aunt and her son', th.rel === 'paternal 1st cousin' && !check(th.q), th.rel);
+      { const q = F(), lay = layout(q, Object.fromEntries(Object.keys(q.people).map((x) => [x, []]))), nums = personNumbers(lay), a = Object.keys(q.people).find((x) => rel(q, x) === 'maternal aunt'), N = placeName(lay, a), z = run(`${N} 58 ovary 55`, q, nums); ok('a person number fills in that person', z.id === a && q.people[a].age === '58' && !z.made); const y = run(`${N}'s daughter 30`, q, nums), k = run(`ลูกชายของ${N} 28`, q, nums); ok("a number's child, in both languages", y.rel === 'maternal 1st cousin' && k.rel === 'maternal 1st cousin' && q.people[k.id].sex === 'M', [y.rel, k.err, k.rel]); ok('a number that is not drawn is refused', readEntry('IX-9 40', q, nums).err === 'start'); }
+      const q = F(), M = putEntry(q, readEntry('mother 61 breast 48', q)).id, again = putEntry(q, readEntry('mother no breast cancer', q));
+      ok('a recorded condition stays when the line says no', again.clash.length === 1 && !q.people[M].neg.length && q.people[M].aff[q.conditions[0].id] === '48');
+      putEntry(q, readEntry('mother no dm', q)); ok('a denial is kept on the person, without a new condition in the legend', q.people[M].neg.join() === 'dm' && q.conditions.length === 1);
+      putEntry(q, readEntry('mother dm 60', q)); ok('a later diagnosis replaces the denial', !q.people[M].neg.length);
+      // what is missing, what was asked, and the summary
+      const gp = familyGaps(q), one = (x) => gp.rows.find((y) => y.id === x), au = Object.keys(q.people).find((x) => rel(q, x) === 'maternal aunt');
+      ok('missing: ages and health of close relatives', one(au).age && one(au).health && !one(M) && one('p1') && gp.sides.join() === '0,1', [gp.sides, gp.rows.length]);
+      q.people[au].status = 'dead'; q.people[au].age = '58'; addDxTo(q, au, '', 'ovary'); const g2 = familyGaps(q);
+      ok('missing: age at diagnosis comes first', g2.rows[0].id === au && g2.rows[0].onset.length === 1 && !g2.rows[0].age && !g2.rows[0].cause);
+      q.unk[0] = true; const g3 = familyGaps(q); ok("missing: a side marked unknown is not asked about", !g3.sides.length && !g3.rows.some((x) => sideOf(q, x.id) === 0) && g3.rows.some((x) => rel(q, x.id) === 'father'));
+      q.asked = { ovary: 'no', stroke: 'no', bowel: 'unk', cancer: 'no' };
+      ok('a recorded relative wins over "none"', askedOf(q, 'ovary') === 'yes' && askedOf(q, 'cancer') === 'yes' && askedOf(q, 'stroke') === 'no');
+      const back = parseDoc(JSON.stringify(q)); ok('answers are saved and read back', back.asked.stroke === 'no' && back.unk[0] && !back.unk[1]); ok('bad answers in a file are ignored', (() => { const x = JSON.parse(JSON.stringify(q)); x.asked = { stroke: 'yes', evil: 'no' }; x.unk = 'x'; x.people.p1.health = 'bad'; x.people.p1.neg = [1, '', null, 'dm']; const y = parseDoc(JSON.stringify(x)); return !Object.keys(y.asked).length && y.people.p1.health === '' && y.people.p1.neg.join() === '1,dm'; })());
+      ok('files from before still open', (() => { const x = JSON.parse(JSON.stringify(q)); delete x.asked; delete x.unk; Object.values(x.people).forEach((p) => { delete p.health; delete p.neg; }); return parseDoc(JSON.stringify(x)).people.p1.neg.length === 0; })());
+      Object.assign(q.people[M], { name: 'Somying', status: 'dead', notes: 'told by Somchai' }); q.people.p1.age = '38'; const son = Object.keys(q.people).find((x) => rel(q, x) === 'son'); q.people[son].health = 'well'; q.people[son].age = '10';
+      const T1 = summaryText(q, 'en'), T2 = summaryText(q, 'th'), T3 = summaryText(q, 'en', true);
+      ok('summary in English', ['Patient, female, 38: health not recorded', 'Mother: diabetes at 60, breast cancer at 48, died at 61', 'Maternal aunt: ovarian cancer (age at diagnosis not recorded), died at 58', 'No known conditions: son 10', 'Asked, none in the family: Stroke', "Not known: Colorectal cancer, Father's side", 'Criteria met'].every((x) => T1.replace('breast cancer at 48, diabetes at 60', 'diabetes at 60, breast cancer at 48').includes(x)), T1);
+      ok('summary leaves out names, and notes unless asked', !/Somying|Somchai/.test(T1 + T2) && T3.includes('told by Somchai') && !T3.includes('Somying'));
+      ok('summary in Thai', T2.includes('มะเร็งเต้านม วินิจฉัยเมื่ออายุ 48 ปี') && T2.includes('เสียชีวิตเมื่ออายุ 61 ปี') && !/[a-z]{4}/.test(T2.replace(/FHS|Lynch|Amsterdam/g, '')), T2);
+      for (const k of Object.keys(EXAMPLES)) { const x = EXAMPLES[k](), y = summaryText(x, 'en') + summaryText(x, 'th'); ok(`summary of ${k}`, y.length > 80 && !/undefined|null|NaN|\[object/.test(y) && !Object.values(x.people).some((p) => p.name.length > 3 && y.includes(p.name)) && familyGaps(x).rows.every((z) => x.people[z.id]), y); }
+    }
     const d = buildFamily({ sex: 'F', brothers: 1, sisters: 0, sons: 0, daughters: 0, grandparents: true, pUncles: 0, pAunts: 0, mUncles: 0, mAunts: 0 }), n0 = Object.keys(d.people).length, put = (x) => readEntries(x, d).map((e) => putEntry(d, e));
     d.people.p1.age = '38';
     const [m, b, a, b2] = put('mother 61 breast 48; brother 41; maternal aunt 58 ovary 55; brother 30');
@@ -558,6 +602,28 @@ window.__pedigreeTests = async () => {
     $('[data-tool=undo]').click(); await tick(); ok('one undo takes the entry back', all('.canvas [data-person]').length === n);
     const mk = URL.createObjectURL; URL.createObjectURL = () => mk.call(URL, new Blob([])); $('[data-tool=save]') ? $('[data-tool=save]').click() : window.dispatchEvent(new KeyboardEvent('keydown', { key: 's', ctrlKey: true, bubbles: true })); await tick(); URL.createObjectURL = mk;
     ok('saving takes the dot away', !$('[data-unsaved]') && $('[data-save-state]').textContent.includes('Saved to file'));
+  }
+  {
+    const box = () => $('[data-entry] input'), n = all('.canvas [data-person]').length;
+    type(box(), 'brother brest 40'); await tick(); ok('quick entry offers the right spelling', $('[data-entry-mean=breast]')); $('[data-entry-mean=breast]').click(); await tick(); ok('the spelling is corrected in the line', box().value === 'brother breast 40', box().value);
+    type(box(), 'mother 61; nephew 10, no dm'); await tick(); const who = all('[data-entry-who]'); ok('quick entry asks whose son', who.length > 1 && $('[data-entry-add]').disabled, who.length); who[0].click(); await tick();
+    ok('the choice completes the line', /^mother 61; \S+'s son 10, no dm$/.test(box().value) && !$('[data-entry-add]').disabled, box().value); type(box(), ''); await tick();
+    const menu = async (bar, item) => { $(`[data-menu-bar=${bar}]`).click(); await tick(); $(`[data-menu-item=${item}]`).click(); await tick(); }, shut = async () => { $('[role=dialog] [aria-label=Close]').click(); await new Promise((x) => setTimeout(x, 300)); };
+    await menu('view', 'miss'); ok('what is missing opens', all('[data-miss]').length > 2);
+    const row = all('[data-miss]').find((x) => x.querySelector('[data-miss-age]') && x.querySelector('[data-miss-health]')), id = row.getAttribute('data-miss'), again = () => $(`[data-miss="${id}"]`);
+    type(again().querySelector('[data-miss-age]'), '7'); await tick(); type(again().querySelector('[data-miss-age]'), '72'); await tick(); again().querySelector('[data-miss-health=well]').click(); await tick();
+    ok('missing details are filled in on the spot', again() && $(`.canvas [data-person="${id}"]`).getAttribute('aria-label').includes('72') && $('#sheet').textContent.includes('well'));
+    $('[data-ask-dx=stroke] [data-ask-set=no]').click(); await tick(); ok('asked, none goes on the printed sheet', $('#sheet').textContent.includes('Asked, none in the family: Stroke'));
+    await shut(); ok('filled-in people leave the list', (await menu('view', 'miss'), !(again() && again().querySelector('[data-miss-age]')))); const go = all('[data-miss] button')[0], gid = go.closest('[data-miss]').getAttribute('data-miss'); go.click(); await new Promise((x) => setTimeout(x, 300)); ok('tapping a person in the list goes to them', $('.person.sel').getAttribute('data-person') === gid && $('[data-tab=health]').getAttribute('aria-selected') === 'true');
+    await menu('view', 'sum'); ok('summary opens as text', $('[data-sum]').value.startsWith('Family history') && $('[data-sum]').value.includes('Asked, none in the family: Stroke')); await shut();
+    // recover unsaved work
+    const kept = () => Object.keys(localStorage).filter((k) => k.startsWith('ped-keep:'));
+    ok('nothing is kept on the device unless switched on', kept().length === 0);
+    await menu('file', 'keep'); $('[data-keep-on]').click(); await tick(); ok('unsaved work is kept once switched on', kept().length === 1 && JSON.parse(localStorage.getItem(kept()[0])).doc.asked.stroke === 'no');
+    const mk = URL.createObjectURL; URL.createObjectURL = () => mk.call(URL, new Blob([])); await shut(); window.dispatchEvent(new KeyboardEvent('keydown', { key: 's', ctrlKey: true, bubbles: true })); await tick(); URL.createObjectURL = mk; ok('saving to a file removes the copy', kept().length === 0);
+    localStorage.setItem('ped-keep:old', JSON.stringify({ at: Date.now() - 8 * 864e5, doc: newDoc() })); localStorage.setItem('ped-keep:bad', '{'); localStorage.setItem('ped-keep:ok', JSON.stringify({ at: Date.now(), doc: newDoc() }));
+    const f = await keptByOthers('me'); ok('old and damaged copies are deleted, others offered', f.length === 1 && f[0].k === 'ped-keep:ok' && kept().join() === 'ped-keep:ok');
+    await menu('file', 'keep'); $('[data-keep-on]').click(); await tick(); ok('switching it off deletes every copy', kept().length === 0); await shut();
   }
   return out;
 };
