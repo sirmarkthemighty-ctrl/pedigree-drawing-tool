@@ -54,6 +54,43 @@ window.__pedigreeTests = async () => {
   ok('last twin is no longer a twin', d.people.p1.twin === '');
 
   {
+    // chance for the next child: against a plain count of every possible family, for each pattern
+    const brute = (d, u, c, mode, opt) => {
+      const X = mode[0] === 'X', S = X ? 5 : 3, ids = Object.keys(d.people), q = 1e-6, k = 1 / opt.oneIn, base = X ? [1 - q, q, 1 - 2 * q, 2 * q, q * q].map((v) => v / 2) : mode === 'AR' ? [1 - k, k, k * k / 4] : [1 - 2 * q, 2 * q, q * q], fit = ids.map((x) => genoFit(d.people[x], c, mode, opt.all).fits), up = ids.map((x) => bioParents(d, x).map((y) => ids.indexOf(y))), out = Array(S * S).fill(0), at = Array(ids.length).fill(0), ia = ids.indexOf(u.a), ib = ids.indexOf(u.b);
+      const order = ids.map((_, i) => i).sort((x, y) => ancestors(d, ids[x]).size - ancestors(d, ids[y]).size);
+      const go = (n, w) => { if (!w) return; if (n === ids.length) { out[at[ia] + S * at[ib]] += w; return; } const i = order[n]; for (let s = 0; s < S; s++) { at[i] = s; go(n + 1, w * fit[i][s] * (up[i].length ? passOn(mode, s, at[up[i][0]], at[up[i][1]]) : base[s])); } };
+      go(0, 1); const sum = out.reduce((x, y) => x + y, 0); return sum ? out.map((v) => v / sum) : null;
+    };
+    let seed = 7, bad = '', none = 0, some = 0; const rnd = (n) => { seed = (seed * 16807) % 2147483647; return seed % n; };
+    for (let run = 0; run < 160 && !bad; run++) {
+      const e = newDoc(rnd(2) ? 'F' : 'M'), c = 'c' + e.next++; e.conditions.push({ id: c, name: 'X', code: '' });
+      const u0 = addParents(e, 'p1'); addSibling(e, 'p1', rnd(2) ? 'F' : 'M'); if (rnd(2)) addParents(e, rnd(2) ? u0.a : u0.b); addPartner(e, 'p1'); if (rnd(2)) addChild(e, 'p1', rnd(2) ? 'F' : 'M');
+      if (run % 4 === 0) { const s = u0.children.find((x) => x !== 'p1'); if (e.people[s].sex !== e.people.p1.sex) { const v = unionsOf(e, 'p1')[0], out = partnerIn(v, 'p1'); if (v.a === out) v.a = s; else v.b = s; delete e.people[out]; } } // partners who are brother and sister
+      Object.values(e.people).forEach((p) => { const r = rnd(7); if (r === 0) p.aff[c] = ''; else if (r === 1 && p.sex === 'F') p.car[c] = 1; else if (r === 2) p.health = 'unknown'; });
+      const v = unionsOf(e, 'p1')[0], mode = ['AR', 'AD', 'XR', 'XD'][run % 4 === 0 ? rnd(4) : run % 4], opt = { all: !!rnd(2), oneIn: 20 }, x = coupleStates(e, v.a, v.b, c, mode, opt), y = brute(e, v, c, mode, opt);
+      if (!x !== !y || (x && x.some((n, i) => Math.abs(n - y[i]) > 1e-6))) bad = `${run} ${mode} ${JSON.stringify(x)} / ${JSON.stringify(y)}`; if (y) some++; else none++;
+    }
+    ok('next child: exact against every possible family', !bad && some > 80 && none > 3, bad || `${some} ${none}`);
+    const near = (x, y) => Math.abs(x - y) < 2e-4, fam = (sex) => { const e = newDoc(sex), c = 'c' + e.next++; e.conditions.push({ id: c, name: 'X', code: '' }); return [e, c]; };
+    let [e, c] = fam('F'); addPartner(e, 'p1'); const u = () => unionsOf(e, 'p1')[0].id, him = () => partnerIn(unionsOf(e, 'p1')[0], 'p1');
+    e.people.p1.car[c] = 1; e.people[him()].car[c] = 1; let r = nextChild(e, u(), c, 'AR'); ok('next child: two carriers 1 in 4', near(r.two, 0.25) && near(r.one, 0.5));
+    r = nextChild(e, u(), c, 'XR'); ok('next child: mother a carrier, X-linked: each son 1 in 2', near(r.son, 0.5));
+    [e, c] = fam('F'); addPartner(e, 'p1'); e.people[him()].aff[c] = ''; r = nextChild(e, u(), c, 'XR'); ok('next child: affected father, X-linked: no son, every daughter a carrier', r.son < 1e-4 && near(r.girl1, 1), JSON.stringify(r));
+    r = nextChild(e, u(), c, 'AD'); ok('next child: affected parent, dominant 1 in 2', near(r.one, 0.5)); ok('next child: father does not pass mitochondria', nextChild(e, u(), c, 'MT').mt === 'no');
+    [e, c] = fam('F'); const bro = addSibling(e, 'p1', 'M'); e.people[bro].aff[c] = ''; r = nextChild(e, '+p1', c, 'AR', { oneIn: 100 }); ok('next child: sister of an affected boy is a carrier in 2 of 3', near(r.gene[0], 2 / 3) && near(r.two, 1 / 600) && chance(r.two).about && chance(r.two).b === 600, JSON.stringify(r)); ok('next child: the drawing is not changed', Object.keys(e.people).length === 4);
+    addPartner(e, 'p1'); addChild(e, 'p1', 'M'); addChild(e, 'p1', 'M'); r = nextChild(e, u(), c, 'XR'); ok('next child: two healthy sons lower the carrier chance to 1 in 5', near(r.gene[0], 0.2) && near(r.son, 0.1), JSON.stringify(r));
+    [e, c] = fam('F'); addParents(e, 'p1'); addPartner(e, 'p1'); e.people.p1.aff[c] = ''; r = nextChild(e, parentsOf(e, 'p1').id, c, 'AD', { all: true }); ok('next child: healthy parents and full penetrance need a new mutation', r.bad === 'fit');
+    const cl = buildCleopatra(), cc = 'c' + cl.next++; cl.conditions.push({ id: cc, name: 'X', code: '' }); cl.people.p1.aff[cc] = ''; const t0 = performance.now(), rr = riskCouples(cl, 'p1').map((x) => nextChild(cl, x, cc, 'AR')); ok('next child: a tangled family is worked out quickly', rr.every((x) => x.bad !== 'big') && performance.now() - t0 < 3000, performance.now() - t0);
+    ok('chances in words', [0.25, 2 / 3, 0, 1, 0.999, 0.0051, 0.37].map((x) => { const k = chance(x); return k.kind === 'in' ? `${k.a}/${k.b}` : k.kind; }).join() === '1/4,2/3,low,all,most,1/200,pct');
+    // timeline
+    const yr = (s) => { const l = lifeYears(s); return [l.born && l.born.y, l.died && l.died.y].map((x) => x || '').join('/'); };
+    const got = ['1819–1901', '69–30 BC', 'd. c. 279 BC', 'b. 40 BC', '2510', '2470–2551', '1819–61', '1950–', '12/5/1960', '1960-05-12', '63 BC–14 AD', '–1980'].map(yr).join(' ');
+    ok('years of life are read', got === '1819/1901 -69/-30 /-279 -40/ 1967/ 1927/2008 1819/1861 1950/ 1960/ 1960/ -63/14 /1980', got);
+    [e, c] = fam('F'); e.meta.date = '2020-05-01'; e.people.p1.age = '40'; e.people.p1.aff[c] = '35'; addParents(e, 'p1'); const mum = parentsOf(e, 'p1').b; Object.assign(e.people[mum], { lived: '1950–2010', status: 'dead' }); parentsOf(e, 'p1').year = '1975';
+    const ev = familyEvents(e, 2026), line = ev.list.map((x) => `${x.kind}${x.y}${x.about ? '~' : ''}${x.mine === undefined ? '' : ':' + x.mine}`).join(' '); ok('timeline: years, estimates and the age of the patient', line === 'born1950 couple1975 born1980~:0 died2010:30 dx2015~:35' && ev.none.length === 1, line);
+    ok('timeline: Queen Victoria’s family', familyEvents(buildVictoria(), 2026).list.length > 60);
+  }
+  {
     // thalassaemia: every pair of types against a plain count of the four possible children per gene
     let wrong = ''; const G = TH_ALLELES, sorted = (x) => [...x].sort().join('');
     for (const g of ['thA', 'thB']) for (const a of Object.keys(G[g])) for (const b of Object.keys(G[g])) {
@@ -751,6 +788,18 @@ window.__pedigreeTests = async () => {
       await menu('view', 'full2'); await wait(); ok('full screen hides the tools', !$('header') && !$('#ribbon') && !!$('[data-full-off]')); $('[data-full-off]').click(); await wait(); ok('full screen ends', !!$('header'));
       await menu('review', 'inh'); ok('pattern window', all('[data-pattern]').length === 5); await shut();
       await menu('insert', 'tpl'); ok('five templates', all('[data-tpl]').length === 5); $('[data-tpl=blended]').click(); await wait(900); ok('template opens', drawn() === 7 && !$('[role=dialog]'), drawn()); $('[data-tool=undo]').click(); await wait(900); ok('undo brings the family back', drawn() === n0); }
+    await menu('insert', 'example'); $('[data-ex=victoria]').click(); await wait(900);
+    await menu('review', 'risk'); ok('next child opens on the patient, X-linked', $('[data-risk-mode]').value === 'XR' && $('[data-risk=son]') && $('[data-risk=girl1]').textContent.includes('Certain'), $('[data-risk-out]') && $('[data-risk-out]').textContent);
+    await choose($('[data-risk-mode]'), 'AR'); ok('the carrier number is asked for a recessive pattern', !!$('[data-risk-freq]') && !!$('[data-risk-sways]')); await choose($('[data-risk-mode]'), 'MT'); ok('no number for mitochondria', !!$('[data-risk-mt]')); await shut();
+    await menu('review', 'time'); ok('timeline lists events and is what prints', all('[data-event]').length > 60 && $('#sheet [data-time-sheet]') && $('#sheet').textContent.includes('Queen Victoria: born'), $('#sheet').textContent.slice(0, 200)); { const n1 = all('[data-event]').length; $('[data-time-kind=died]').click(); await tick(); ok('a kind of event can be left out', all('[data-event]').length < n1 && !$('[data-event=died]')); }
+    $('[data-event] button').click(); await wait(); ok('an event leads to the person', !$('[data-time]') && !!$('.person.sel') && !$('#sheet [data-time-sheet]'));
+    { const now = navigator.canShare, sh = navigator.share, sent = []; Object.defineProperty(navigator, 'canShare', { configurable: true, value: (x) => !/json$/.test(x.files[0].name) }); Object.defineProperty(navigator, 'share', { configurable: true, value: async (x) => { sent.push(x.files[0]); } });
+      await menu('file', 'send'); const seg = async (w) => { [...$('[role=dialog]').querySelectorAll('button')].find((x) => x.textContent === w).click(); for (let i = 0; i < 60 && (await wait(50), $('[data-send-go]').disabled); i++); };
+      ok('sending starts with the version without private details', !$('[data-send-warn]')); await seg('Family file'); $('[data-send-go]').click(); await wait(); const txt = sent[0] && await sent[0].text();
+      ok('the family file is sent as text, without names', sent.length === 1 && /shareable.*txt$/.test(sent[0].name) && !/Victoria|Leopold/.test(txt) && Object.keys(parseDoc(txt).people).length > 30 && !$('[role=dialog]'), sent[0] && sent[0].name);
+      await menu('file', 'send'); await seg('Full record'); ok('the full record is sent with a warning', !!$('[data-send-warn]')); await seg('Family file'); $('[data-send-go]').click(); await wait(); ok('the full family file holds the names', /Leopold/.test(await sent[1].text()));
+      Object.defineProperty(navigator, 'canShare', { configurable: true, value: now }); Object.defineProperty(navigator, 'share', { configurable: true, value: sh }); }
+    { const was = sessionStorage.getItem('ped-doc'); await menu('help', 'tour'); let seen = 0; for (let i = 0; i < 8; i++) { await wait(700); if ($('[data-tour-ring]')) seen++; ok(`tour step ${i + 1}`, $('[data-tour]').getAttribute('data-tour') === String(i) && (i === 0 || !!$('[data-tour-ring]'))); $('[data-tour-next]').click(); } await wait(); ok('the tour ends and changes nothing', !$('[data-tour]') && sessionStorage.getItem('ped-doc') === was && localStorage.getItem('ped-tour') === '1', seen); localStorage.removeItem('ped-tour'); }
     $('[data-donate]').click(); await wait(); { const q = $('[data-donate-qr]'); ok('donate opens the PromptPay code', !!q && /^data:image\/jpeg/.test(q.src) && q.naturalWidth > 300 && q.getBoundingClientRect().bottom <= innerHeight); } await shut(); ok('donate closes', !$('[data-donate-qr]'));
   }
   return out;
