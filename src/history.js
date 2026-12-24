@@ -50,7 +50,7 @@ function summaryText(raw, lang, notes) {
   const num = (v) => (th ? withUnit(v, t).replace(/\u00A0/g, ' ') : v.trim());
   const at = (v) => (!v.trim() ? t.sNoOnset : v.trim() === '?' ? t.sUnkOnset : t.sAt(num(v)));
   const died = (p) => (!p.age.trim() ? t.sDiedNo : p.age.trim() === '?' ? t.sDiedUnk : t.sDied(num(p.age)));
-  const who = (id) => { const p = P[id], a = p.status === 'alive' && p.age.trim() && p.age.trim() !== '?' ? `, ${num(p.age)}` : ''; return `${relationTo(d, id, lang)}${p.count > 1 ? ` (${t.people(p.count)})` : ''}${a}`; };
+  const who = (id) => { const p = P[id], a = p.status === 'alive' && p.age.trim() && p.age.trim() !== '?' ? `, ${num(p.age)}` : ''; return `${relationTo(d, id, lang)}${p.count > 1 ? ` (${p.many ? low(t.manyK) : t.people(p.count)})` : ''}${a}`; };
   const facts = (id) => {
     const p = P[id], out = [], any = Object.keys(p.aff).length || Object.keys(p.car).length;
     if (!bornP(p)) out.push(`${low(t[p.status])}${p.age ? ` (${p.age})` : ''}`);

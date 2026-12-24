@@ -64,7 +64,7 @@ const TEXT = {
     age: 'Age', ageDead: 'Age at death', ageGest: 'Gestation', agePh: '45 or 3 mo', gestPh: '12 wk', name: 'Initials or first name', eth: 'Ethnicity', place: 'Residence', reviewed: 'Records reviewed', reviewedK: 'Documented evaluation, records reviewed', degree: 'Relationship', degreePh: 'e.g. 2nd cousins',
     conditions: 'Affected by', addCond: 'Add condition', addCondPh: 'e.g. breast cancer', onset: 'Age at diagnosis', add: 'Add', maxCond: 'Up to 8 conditions per pedigree', removeCond: 'Remove condition from the pedigree',
     gene: 'Gene status', none: 'None', carrier: 'Carrier', presym: 'Presymptomatic', notes: 'Notes', notesPh: 'Cause of death, test result',
-    more: 'More', role: 'Role', proband: 'Proband', makeProband: 'Set as proband', consultand: 'Consultand', adopted: 'Adoption', in: 'Adopted in', out: 'Adopted out', count: 'Number of people in this symbol',
+    more: 'More', role: 'Role', proband: 'Proband', makeProband: 'Set as proband', consultand: 'Consultand', adopted: 'Adoption', in: 'Adopted in', out: 'Adopted out', count: 'Number of people in this symbol', many: 'Number unknown (n)', manyK: 'Several people, number unknown', carrierKey: 'Carrier: one line pattern for each condition',
     order: 'Birth order', orderQ: 'Ages also put living brothers and sisters in order.', earlier: 'Born earlier', later: 'Born later', zyg: 'Twin type', mz: 'Identical', dz: 'Fraternal',
     withP: 'Partner', pStatus: 'Partner status', together: 'Married', cohab: 'Living together', sep: 'Separated', div: 'Divorced', ties: 'Relationship with another person', tieHint: { any: 'Tap the person they have this relationship with:', abuse: 'Tap the person who is harmed by' }, close: 'Close', fused: 'Very close', distant: 'Distant', conflict: 'Conflict', closeConflict: 'Close but in conflict', cutoff: 'Cut off', abuse: 'Abuse', abuseBy: 'Abuse by this person', by: 'by', tieDel: 'Remove relationship', household: 'Household', homes: 'Lives in', newHome: 'New household', homeHint: 'Circle the people in this home, or tap each one', homeName: 'Household name', homeN: (n) => `Home ${n}`, chosen: (n) => `${n} selected`, homeK: 'People living in the same home', consang: 'Consanguineous', childless: 'No children', choice: 'By choice', infertile: 'Infertile', linkP: 'Link to a person already drawn',
     clear: 'Clear details', del: 'Delete', delMore: (n) => `Delete (${n} people)`, removed: (n) => (n === 1 ? 'Deleted 1 person' : `Deleted ${n} people`), linkBad: 'These two cannot be linked as partners',
@@ -74,7 +74,7 @@ const TEXT = {
     bad: 'This file is not a pedigree saved from this tool', opened: 'Pedigree opened', saved: 'File saved', imgFail: 'The image could not be made. Use Print instead.', png: 'PNG image', svg: 'SVG (editable)',
     privacy: 'Nothing is uploaded. The drawing stays in this browser tab until you close it, so save a file to keep it.',
     disc: 'Drawing aid for healthcare professionals. Check the pedigree against the history before using it.',
-    keySource: 'Symbols follow the NSGC pedigree standard (2022, corrected 2025). Relationship lines and households are genogram marks. References:', couple: 'Married or partners', consL: 'Consanguineous', twinsMz: 'Identical twins', twinsDz: 'Fraternal twins', unkTwin: 'Twins, type unknown', affected: 'Affected', several: 'Several people', probandK: 'Proband (P): first affected person to seek care', consK: 'Consultand: person asking for advice', adoptK: 'Adopted (dashed line = adopted in)', numK: 'Roman numeral = generation, number = person',
+    keySource: 'Symbols follow the NSGC pedigree standard (2022, corrected 2025). Relationship lines and households are genogram marks. References:', couple: 'Married or partners', consL: 'Consanguineous', twinsMz: 'Identical twins', twinsDz: 'Fraternal twins', unkTwin: 'Twins, type unknown', affected: 'Affected', several: 'Several people', probandK: 'Proband (P): first affected person to seek care', consK: 'Consultand (arrow alone): person asking for advice', adoptK: 'Adopted (dashed line = adopted in)', numK: 'Roman numeral = generation, number = person',
     kinPair: (k, a, b) => (k === '0,1' ? `${{ M: 'father', F: 'mother' }[a] || 'parent'} and ${{ M: 'son', F: 'daughter' }[b] || 'child'}` : `${{ M: 'uncle', F: 'aunt' }[a] || 'uncle/aunt'} and ${{ M: 'nephew', F: 'niece' }[b] || 'niece/nephew'}`),
     kin: { '0,1': 'parent and child', '1,1': 'siblings', '1,2': 'uncle/aunt and niece/nephew', '2,2': '1st cousins', '2,3': '1st cousins once removed', '3,3': '2nd cousins', '3,4': '2nd cousins once removed', '4,4': '3rd cousins' }, related: 'related',
     dxAt: 'dx', yr: 'y', dAt: 'd.',
@@ -148,7 +148,7 @@ const TEXT = {
     age: 'อายุ', ageDead: 'อายุที่เสียชีวิต', ageGest: 'อายุครรภ์', agePh: '45, 3 เดือน', gestPh: '12 สัปดาห์', name: 'อักษรย่อหรือชื่อต้น', eth: 'เชื้อชาติ', place: 'ที่อยู่ (จังหวัด)', reviewed: 'ตรวจสอบเวชระเบียนแล้ว', reviewedK: 'มีบันทึกการประเมิน ตรวจสอบเวชระเบียนแล้ว', degree: 'ความเกี่ยวข้อง', degreePh: 'เช่น 2nd cousins',
     conditions: 'เป็นโรค', addCond: 'เพิ่มโรค', addCondPh: 'เช่น มะเร็งเต้านม', onset: 'อายุที่วินิจฉัย', add: 'เพิ่ม', maxCond: 'ไม่เกิน 8 โรคต่อหนึ่งแผนผัง', removeCond: 'ลบโรคนี้ออกจากแผนผัง',
     gene: 'สถานะยีน', none: 'ไม่มี', carrier: 'พาหะ', presym: 'มียีน ยังไม่มีอาการ', notes: 'หมายเหตุ', notesPh: 'สาเหตุการเสียชีวิต ผลตรวจ',
-    more: 'เพิ่มเติม', role: 'บทบาท', proband: 'Proband', makeProband: 'ตั้งเป็น proband', consultand: 'ผู้ขอคำปรึกษา', adopted: 'บุตรบุญธรรม', in: 'รับเข้ามา', out: 'ยกให้ผู้อื่น', count: 'จำนวนคนในสัญลักษณ์นี้',
+    more: 'เพิ่มเติม', role: 'บทบาท', proband: 'Proband', makeProband: 'ตั้งเป็น proband', consultand: 'ผู้ขอคำปรึกษา', adopted: 'บุตรบุญธรรม', in: 'รับเข้ามา', out: 'ยกให้ผู้อื่น', count: 'จำนวนคนในสัญลักษณ์นี้', many: 'ไม่ทราบจำนวน (n)', manyK: 'หลายคน ไม่ทราบจำนวน', carrierKey: 'พาหะ: หนึ่งลายเส้นต่อหนึ่งโรค',
     order: 'ลำดับการเกิด', orderQ: 'อายุที่กรอกจะช่วยเรียงพี่น้องที่ยังมีชีวิตให้ด้วย', earlier: 'เลื่อนซ้าย', later: 'เลื่อนขวา', zyg: 'ชนิดแฝด', mz: 'แฝดเหมือน', dz: 'แฝดต่างไข่',
     withP: 'คู่', pStatus: 'สถานะคู่', together: 'แต่งงาน', cohab: 'อยู่กินด้วยกัน', sep: 'แยกกันอยู่', div: 'หย่า', ties: 'ความสัมพันธ์กับบุคคลอื่น', tieHint: { any: 'แตะคนที่มีความสัมพันธ์นี้กับ', abuse: 'แตะผู้ที่ถูกกระทำโดย' }, close: 'ใกล้ชิด', fused: 'ใกล้ชิดมาก', distant: 'ห่างเหิน', conflict: 'ขัดแย้ง', closeConflict: 'ใกล้ชิดแต่ขัดแย้ง', cutoff: 'ตัดขาด', abuse: 'ทำร้าย', abuseBy: 'คนนี้เป็นผู้ทำร้าย', by: 'โดย', tieDel: 'ลบความสัมพันธ์', household: 'ครัวเรือน', homes: 'อาศัยอยู่ใน', newHome: 'เพิ่มครัวเรือน', homeHint: 'วาดวงรอบคนที่อยู่บ้านเดียวกัน หรือแตะทีละคน', homeName: 'ชื่อครัวเรือน', homeN: (n) => `บ้าน ${n}`, chosen: (n) => `เลือก ${n} คน`, homeK: 'คนที่อยู่บ้านเดียวกัน', consang: 'แต่งงานในเครือญาติ', childless: 'ไม่มีบุตร', choice: 'โดยตั้งใจ', infertile: 'มีบุตรยาก', linkP: 'เชื่อมกับคนที่อยู่ในแผนผังแล้ว',
     clear: 'ล้างข้อมูล', del: 'ลบ', delMore: (n) => `ลบ (${n} คน)`, removed: (n) => `ลบแล้ว ${n} คน`, linkBad: 'เชื่อมสองคนนี้เป็นคู่กันไม่ได้',
@@ -158,7 +158,7 @@ const TEXT = {
     bad: 'ไฟล์นี้ไม่ใช่พงศาวลีที่บันทึกจากเครื่องมือนี้', opened: 'เปิดพงศาวลีแล้ว', saved: 'บันทึกไฟล์แล้ว', imgFail: 'สร้างรูปภาพไม่สำเร็จ ให้ใช้การพิมพ์แทน', png: 'รูปภาพ PNG', svg: 'SVG (แก้ไขได้)',
     privacy: 'ไม่มีการส่งข้อมูลออก แผนผังอยู่ในแท็บนี้จนกว่าจะปิด ให้บันทึกไฟล์หากต้องการเก็บไว้',
     disc: 'เครื่องมือช่วยวาดสำหรับบุคลากรทางการแพทย์ ตรวจสอบกับประวัติก่อนนำไปใช้',
-    keySource: 'สัญลักษณ์ตามมาตรฐาน NSGC (2022 แก้ไข 2025) เส้นความสัมพันธ์และครัวเรือนเป็นสัญลักษณ์ genogram อ้างอิง:', couple: 'คู่', consL: 'แต่งงานในเครือญาติ', twinsMz: 'แฝดเหมือน', twinsDz: 'แฝดต่างไข่', unkTwin: 'แฝด ไม่ทราบชนิด', affected: 'เป็นโรค', several: 'หลายคน', probandK: 'Proband (P): ผู้ป่วยคนแรกที่มารับการรักษา', consK: 'ผู้ขอคำปรึกษา (consultand)', adoptK: 'บุตรบุญธรรม (เส้นประ = รับเข้ามา)', numK: 'เลขโรมัน = รุ่น, ตัวเลข = บุคคล',
+    keySource: 'สัญลักษณ์ตามมาตรฐาน NSGC (2022 แก้ไข 2025) เส้นความสัมพันธ์และครัวเรือนเป็นสัญลักษณ์ genogram อ้างอิง:', couple: 'คู่', consL: 'แต่งงานในเครือญาติ', twinsMz: 'แฝดเหมือน', twinsDz: 'แฝดต่างไข่', unkTwin: 'แฝด ไม่ทราบชนิด', affected: 'เป็นโรค', several: 'หลายคน', probandK: 'Proband (P): ผู้ป่วยคนแรกที่มารับการรักษา', consK: 'ผู้ขอคำปรึกษา (consultand): มีลูกศรอย่างเดียว', adoptK: 'บุตรบุญธรรม (เส้นประ = รับเข้ามา)', numK: 'เลขโรมัน = รุ่น, ตัวเลข = บุคคล',
     kinPair: (k, a, b) => (k === '0,1' ? `${{ M: 'พ่อ', F: 'แม่' }[a] || 'พ่อ/แม่'}กับ${{ M: 'ลูกชาย', F: 'ลูกสาว' }[b] || 'ลูก'}` : `${{ M: 'ลุง/น้า/อา', F: 'ป้า/น้า/อา' }[a] || 'ลุงป้าน้าอา'}กับ${{ M: 'หลานชาย', F: 'หลานสาว' }[b] || 'หลาน'}`),
     kin: { '0,1': 'พ่อ/แม่กับลูก', '1,1': 'พี่น้อง', '1,2': 'ลุงป้าน้าอากับหลาน', '2,2': 'ลูกพี่ลูกน้อง', '2,3': '1st cousins once removed', '3,3': '2nd cousins', '3,4': '2nd cousins once removed', '4,4': '3rd cousins' }, related: 'เป็นญาติกัน',
     dxAt: 'วินิจฉัย', yr: 'ปี', dAt: 'เสียชีวิต',
@@ -225,6 +225,7 @@ const named = (doc, t, short) => ({ ...doc, conditions: doc.conditions.map((c) =
 // "1st cousins", "half 1st cousins", "double 1st cousins", or '' when no shared ancestor is drawn
 const kinName = (doc, u, t) => { const k = kinship(doc, u.a, u.b), n = k ? sharedCount(doc, u.a, u.b) : 0, key = k && k.join(','), e = (key === '0,1' || key === '1,2') && elder(doc, u.a, u.b), x = k && (e ? t.kinPair(key, ...e.map((q) => doc.people[q].sex)) : t.kin[key] || t.related); return !k ? '' : k[0] > 0 && n === 1 ? t.half(x) : k.join() === '2,2' && n === 4 ? t.dbl(x) : x; };
 const fraction = (v) => { let b = 1; while (v * b !== Math.round(v * b) && b < 2 ** 30) b *= 2; return `${v * b}/${b} (${+(v * 100).toPrecision(3)}%)`; };
+const clipped = (s) => (s.length > 24 ? s.slice(0, 23) + '…' : s); // the full name stands beside its solid part
 const legendName = (c) => (c.abbr && c.abbr !== c.name ? `${c.abbr} = ${c.name}` : c.name);
 const REFS = [['Bennett 2022', 'https://doi.org/10.1002/jgc4.1621'], ['Correction 2025', 'https://doi.org/10.1002/jgc4.2020']];
 // The names of the diseases that the made-up families type in, in the language of the screen
@@ -291,6 +292,8 @@ function briefLines(doc, p, t) {
 const briefRoom = (lines) => Array(Math.ceil((lines.length * BIG_H + 8) / LINE_H)).fill('');
 
 /* ---------- Drawing ---------- */
+// A symbol for an unknown number (n) stands for at least two people
+const headCount = (doc, t) => { const P = Object.values(doc.people), n = P.reduce((k, x) => k + x.count, 0); return t.people(P.some((x) => x.many) ? `${n}+` : n); };
 // The part of a symbol that condition i of n fills: all, a half, a quarter, or a wedge
 const sector = (i, n, r) => {
   const box = (x, y, w, h) => `M${x} ${y}h${w}v${h}h${-w}Z`;
@@ -302,6 +305,13 @@ const sector = (i, n, r) => {
 };
 const spokes = (n, r) => { if (n < 2) return ''; if (n === 2) return `M0 ${-r}V${r}`; if (n <= 4) return `M0 ${-r}V${r}M${-r} 0H${r}`; const k = n <= 6 ? 6 : 8; return Array.from({ length: k }, (_, j) => `M0 0L${(Math.sin((j * 2 * Math.PI) / k) * r * 1.6).toFixed(2)} ${(-Math.cos((j * 2 * Math.PI) / k) * r * 1.6).toFixed(2)}`).join(''); };
 const hatch = (r, step = 5) => { let d = ''; for (let y = -r + step / 2; y < r; y += step) d += `M${-r} ${y}H${r}`; return d; };
+// Carriers: one line pattern for each condition (NSGC 2022), in the order of the conditions
+const slant = (r, s, step = 6) => { let d = ''; for (let x = -2 * r + step / 2; x < 2 * r; x += step) d += `M${x - r * s} ${r}L${x + r * s} ${-r}`; return d; };
+const upright = (r, step = 5) => { let d = ''; for (let x = -r + step / 2; x < r; x += step) d += `M${x} ${-r}V${r}`; return d; };
+const dots = (r, step = 5) => { let d = ''; for (let y = -r + step / 2; y < r; y += step) for (let x = -r + step / 2; x < r; x += step) d += `M${x} ${y}h.01`; return d; };
+const zigzag = (r, step = 6) => { let d = ''; for (let y = -r + step / 2; y < r + step; y += step) { d += `M${-r} ${y}`; for (let x = -r + 3, up = 1; x <= r + 3; x += 3, up = !up) d += `L${x} ${y - (up ? 3 : 0)}`; } return d; };
+const CAR_LINES = [hatch, upright, (r) => slant(r, 1), (r) => slant(r, -1), (r) => hatch(r) + upright(r), dots, (r) => slant(r, 1) + slant(r, -1), zigzag];
+const carLines = (i, r) => CAR_LINES[Math.max(0, i) % CAR_LINES.length](r);
 const shapeOf = (p) => {
   const r = SYM / 2;
   if (TRIANGLE[p.status]) return <path d={`M0 ${-r * 0.7}L${r * 0.8} ${r * 0.6}H${-r * 0.8}Z`} />;
@@ -309,18 +319,20 @@ const shapeOf = (p) => {
   if (p.sex === 'F') return <circle r={r - 1} />;
   return <path d={`M0 ${-r}L${r} 0L0 ${r}L${-r} 0Z`} />;
 };
+// P only for someone affected; a well person who asks for advice (consultand) has the arrow alone (NSGC 2022, figure 2)
+const isProband = (p) => Object.keys(p.aff).length > 0 && !p.consultand;
 const PersonSymbol = React.memo(function PersonSymbol({ p, conds, uid, ink, paper, proband, letter }) {
   const r = SYM / 2, on = conds.map((c, i) => (c.id in p.aff ? i : -1)).filter((i) => i >= 0), n = conds.length;
   const car = p.gene === 'carrier' ? [-1] : conds.map((c, i) => (c.id in p.car && !(c.id in p.aff) ? i : -1)).filter((i) => i >= 0);
   const clip = `${uid}-clip`;
-  const inner = p.count > 1 ? String(p.count) : p.status === 'preg' ? 'P' : letter || '';
+  const inner = p.many ? 'n' : p.count > 1 ? String(p.count) : p.status === 'preg' ? 'P' : letter || '';
   const covered = on.length > 0 && on.length === n && [1, 2, 4, 6, 8].includes(n);
   const small = !!TRIANGLE[p.status];
   return (
     <g stroke={ink} strokeWidth="1.8" fill="none" strokeLinejoin="round" strokeLinecap="round">
       <clipPath id={clip}>{shapeOf(p)}</clipPath>
       <g fill={paper} stroke="none">{shapeOf(p)}</g>
-      {car.map((i) => <g key={'c' + i + n} className="mark" clipPath={`url(#${clip})`}><clipPath id={`${clip}${i}`}><path d={sector(Math.max(0, i), i < 0 ? 1 : n, r)} /></clipPath><path clipPath={`url(#${clip}${i})`} d={hatch(r)} strokeWidth="1.7" /></g>)}
+      {car.map((i) => <g key={'c' + i + n} className="mark" clipPath={`url(#${clip})`}><clipPath id={`${clip}${i}`}><path d={sector(Math.max(0, i), i < 0 ? 1 : n, r)} /></clipPath><path clipPath={`url(#${clip}${i})`} d={carLines(i, r)} strokeWidth="1.7" /></g>)}
       {n > 1 && on.length + car.length > 0 && !small && <g clipPath={`url(#${clip})`} strokeWidth="1"><path d={spokes(n, r)} /></g>}
       <g clipPath={`url(#${clip})`} fill={ink}>{on.map((i) => <path key={i + '/' + n} className="mark" d={sector(i, n, r)} stroke={n > 1 ? paper : 'none'} strokeWidth="1.4" />)}</g>
       {shapeOf(p)}
@@ -333,7 +345,7 @@ const PersonSymbol = React.memo(function PersonSymbol({ p, conds, uid, ink, pape
         // the arrow comes from the lower left; it sits lower when a death line already ends there
         <g transform={p.status === 'dead' || p.status === 'sb' || p.adopted ? `translate(${-r - (p.adopted ? 9 : 1)},${r - 14})` : `translate(${-r + (p.sex === 'M' || small ? 0 : 4)},${r - (p.sex === 'M' ? 2 : 5)})`}>
           <path d="M-17 11L-3 2" /><path d="M-3 2L-11 2.6L-7.2 8.6Z" fill={ink} strokeWidth="1" />
-          {proband && <text x="-26" y="20" fontSize="13" fontWeight="700" fill={ink} stroke="none" textAnchor="middle">P</text>}
+          {proband && isProband(p) && <text x="-26" y="20" fontSize="13" fontWeight="700" fill={ink} stroke="none" textAnchor="middle">P</text>}
         </g>
       )}
     </g>
@@ -495,7 +507,8 @@ const Swatch = ({ i, n, size = 16, ink = 'currentColor' }) => (
 const marks = (doc, t) => {
   const P = Object.values(doc.people), has = (l) => P.some((p) => artLetter(doc, p.id) === l), letter = (l) => <text y="4.5" fontSize="12" fontWeight="700" textAnchor="middle" fill="currentColor" stroke="none">{l}</text>;
   return [
-    P.some((p) => p.gene === 'carrier' || Object.keys(p.car).length) && [<path d={hatch(9, 4.5)} />, t.carrierK],
+    P.some((p) => p.gene === 'carrier') && [<path d={hatch(9, 4.5)} />, t.carrierK],
+    ...doc.conditions.map((c, i) => P.some((p) => c.id in p.car && !(c.id in p.aff)) && [<svg x="-9" y="-9" width="18" height="18" viewBox="-9 -9 18 18"><path d={carLines(i, 9)} /></svg>, `${t.carrierOf} ${clipped(c.abbr || c.name)}`]),
     P.some((p) => p.gene === 'presym') && [<path d="M0 -9V9" strokeWidth="2.2" />, t.presymK],
     doc.conditions.some((c) => c.abbr && P.some((p) => p.aff[c.id])) && [<text y="4.5" fontSize="13" fontWeight="700" textAnchor="middle" fill="currentColor" stroke="none">dx</text>, t.dxK, true],
     has('D') && [letter('D'), t.donorK], has('G') && [letter('G'), t.gestK],
@@ -706,7 +719,7 @@ function KeyModal({ t, dark, onClose }) {
   const one = [{ id: 'c1' }], ink = 'currentColor', paper = 'transparent';
   const items = [
     [P({}), t.M], [P({ sex: 'F' }), t.F], [P({ sex: 'U' }), t.U], [P({ aff: { c1: '' } }), t.affected, one],
-    [P({ sex: 'F', car: { c1: 1 } }), t.carrier, [{ id: 'c1' }, { id: 'c2' }]], [P({ sex: 'F', gene: 'presym' }), t.presym], [P({ status: 'dead' }), t.dead], [P({ sex: 'U', count: 3 }), t.several],
+    [P({ sex: 'F', car: { c1: 1, c2: 1 } }), t.carrierKey, [{ id: 'c1' }, { id: 'c2' }]], [P({ sex: 'F', gene: 'presym' }), t.presym], [P({ status: 'dead' }), t.dead], [P({ sex: 'U', count: 3 }), t.several], [P({ sex: 'U', count: 2, many: true }), t.manyK],
     [P({ sex: 'U', status: 'preg' }), t.preg], [P({ sex: 'U', status: 'sb' }), t.sb + ' (SB)'], [P({ status: 'sab' }), t.sab + ' (SAB)'], [P({ status: 'top' }), t.top + ' (TOP)'],
     [P({ status: 'ect' }), t.ect + ' (ECT)'], [P({ adopted: 'in' }), t.adoptK], [P({ sex: 'F', aff: { c1: '' } }), t.probandK, one, true], [P({ sex: 'F', consultand: true }), t.consK],
     [P({}), t.donorK, null, false, 'D'], [P({ sex: 'F' }), t.gestK, null, false, 'G'], [P({ reviewed: true }), t.reviewedK],
@@ -960,6 +973,7 @@ function Panel({ onThal, t, lang, doc, lay, id, act, grow, fresh, setFresh, tab,
   const nudge = (n) => act((d) => { d.people[id].nudge = Math.round(lay.pos[id].x - lay.auto[id] + n); });
   const solo = born && !us.length;
   const loss = !us.length && id !== doc.proband && <Seg label={t.lossT} value={p.status} options={STATUSES.map((x) => [x, t[x]])} onChange={(v) => setField(id, 'status', v)} />;
+  const arrowOnly = id === doc.proband && !Object.keys(p.aff).length; // a patient who is well is drawn as a consultand
   const gone = id === doc.proband ? 0 : removalSet(doc, id).length;
   return (
     <section aria-label={placeName(lay, id)} data-panel className={SIDE}>
@@ -1084,14 +1098,14 @@ function Panel({ onThal, t, lang, doc, lay, id, act, grow, fresh, setFresh, tab,
             {p.twin && <Seg label={t.zyg} value={p.zyg} options={[['mz', t.mz], ['dz', t.dz], ['', t.U]]} onChange={(v) => act((d) => Object.values(d.people).forEach((x) => { if (x.twin === p.twin) x.zyg = v; }))} />}
             <div role="group" aria-label={t.role}><Label>{t.role}</Label><div className="flex flex-wrap gap-1.5">
               <button disabled={id === doc.proband} onClick={() => act((d) => { d.proband = id; })} className={`${BTN} h-9 px-3`}>{t.makeProband}</button>
-              <button aria-pressed={p.consultand} onClick={() => setField(id, 'consultand', !p.consultand)} className={`h-9 px-3 rounded-lg border text-xs font-bold ${p.consultand ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}`}>{t.consultand}</button>
+              <button aria-pressed={p.consultand || arrowOnly} disabled={arrowOnly} onClick={() => setField(id, 'consultand', !p.consultand)} className={`h-9 px-3 rounded-lg border text-xs font-bold ${p.consultand || arrowOnly ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}`}>{t.consultand}</button>
             </div></div>
             <div role="group" aria-label={t.position}><Label>{t.position}</Label><p className="text-[11px] text-slate-600 mb-1.5">{t.posHint}</p><div className="flex gap-1.5">{[[-60, I.left, t.nudgeL], [60, I.right, t.nudgeR]].map(([n, ic, l]) => <button key={n} data-nudge={n} onClick={() => nudge(n)} className={`${BTN} h-9 px-3`}><Icon d={ic} className="w-3.5 h-3.5" />{l}</button>)}</div></div>
             <div role="group" aria-label={t.art}><Label>{t.art}</Label><div className="flex flex-wrap gap-1.5">{ART.map((k) => { const q = artOf(doc, id, k); return <Toggle key={k} data-art={k} on={!!q} onClick={() => (q ? act((d) => { dropArt(d, id, k); }) : startArt(k))}>{t[k]}{q ? ` ${placeName(lay, q)}` : ''}</Toggle>; })}</div></div>
             {born && <Seg label={t.birthSex} value={p.birth} options={[['', t.none], ...['AMAB', 'AFAB', 'UAAB'].map((k) => [k, t[k]])]} onChange={(v) => setField(id, 'birth', v)} />}
             <Input label={t.place} value={p.place} onChange={(v) => setField(id, 'place', v)} maxLength={60} />
             <Seg label={t.adopted} value={p.adopted} options={[['', t.none], ['in', t.in], ['out', t.out]]} onChange={(v) => setField(id, 'adopted', v)} />
-            {id !== doc.proband && !us.length && <Stepper label={t.count} value={p.count} min={1} max={99} onChange={(v) => setField(id, 'count', v)} />}
+            {id !== doc.proband && !us.length && <div className="space-y-1.5">{!p.many && <Stepper label={t.count} value={p.count} min={1} max={99} onChange={(v) => setField(id, 'count', v)} />}<Toggle data-many on={p.many} onClick={() => act((d) => { Object.assign(d.people[id], p.many ? { many: false, count: 1 } : { many: true, count: 2 }); })}>{t.many}</Toggle></div>}
           </div>
 
         <div className="border-t border-slate-200 pt-3 flex flex-wrap gap-1.5">
@@ -1919,7 +1933,7 @@ function App() {
   const load = (d) => { act(() => {}); live.current = { ...live.current, doc: refit(d) }; setH(live.current); setLink(null); setHome(null); setGroup(null); setHl(null); setPlacing(false); setBrush(null); setOnlyRaw(''); };
   const undo = () => { aged.current = null; const c = live.current; if (c.past.length) { setToast(null); setLink(null); setHome(null); setH({ past: c.past.slice(0, -1), doc: c.past[c.past.length - 1], next: [c.doc, ...c.next], tag: null }); } };
   const redo = () => { aged.current = null; const c = live.current; if (c.next.length) { setLink(null); setHome(null); setH({ past: [...c.past, c.doc], doc: c.next[0], next: c.next.slice(1), tag: null }); } };
-  const setField = (id, k, v) => act((d) => { d.people[id][k] = v; if (k === 'status' && TRIANGLE[v]) d.people[id].count = 1; }, ['age', 'name', 'notes', 'eth', 'place', 'reason', 'job', 'lived'].includes(k) ? `${id}.${k}` : null);
+  const setField = (id, k, v) => act((d) => { d.people[id][k] = v; if (k === 'status' && TRIANGLE[v]) Object.assign(d.people[id], { count: 1, many: false }); }, ['age', 'name', 'notes', 'eth', 'place', 'reason', 'job', 'lived'].includes(k) ? `${id}.${k}` : null);
   const setUnion = (id, k, v) => act((d) => { d.unions[id][k] = v; });
 
   useEffect(() => { store('sessionStorage', 'ped-doc', JSON.stringify(h.doc)); }, [h.doc]);
@@ -2130,7 +2144,7 @@ function App() {
           <p role="status" className="flex-1 min-w-0 flex items-center gap-3 font-semibold">{toast ? <span>{toast.text}</span> : busy ? <span>{painting ? <>{t.paintHint(placeName(lay, painting))}<button data-paint-done className="min-h-[36px] md:min-h-[28px] ml-2 font-bold text-indigo-700 underline" onClick={() => setBrush(null)}>{t.done}</button></> : placing ? <>{t.noteHint}<button className="min-h-[36px] md:min-h-[28px] ml-2 font-bold text-indigo-700 underline" onClick={() => setPlacing(false)}>{t.cancel}</button></> : group ? t.selHint : home ? t.homeHint : link ? <>{link.art ? t.artHint[link.art] : link.type ? t.tieHint[link.type] || `${t[link.type]}: ${t.tieHint.any}` : t.linkHint} {!link.art && placeName(lay, link.from)}{link.art && <button data-new-donor className="min-h-[36px] md:min-h-[28px] ml-2 font-bold text-indigo-700 underline" onClick={() => { act((d) => { setArt(d, link.from, link.art, null); return link.from; }); setLink(null); }}>{t.newPerson}</button>}<button className="min-h-[36px] md:min-h-[28px] ml-2 font-bold text-indigo-700 underline" onClick={() => setLink(null)}>{t.cancel}</button></> : null}</span>
             : part ? <span data-only-pill className="flex items-center gap-1.5 text-indigo-700">{part.part}<button data-only-off onClick={() => setOnly('')} className="min-h-[36px] md:min-h-[28px] ml-1 font-bold underline">{t.onlyAll}</button></span>
             : lit ? <span data-hl-pill className="flex items-center gap-1.5 text-indigo-700">{t.hl}: {hlName(doc, lay, hl, t)} ({lit.size})<button data-hl-off onClick={() => setHl(null)} aria-label={t.hlOff} title={t.hlOff} className="w-9 h-9 md:w-7 md:h-7 rounded-full flex items-center justify-center hover:bg-indigo-100"><Icon d={I.x} className="w-3.5 h-3.5" /></button></span>
-            : !(picked || line) && tips < TIPS ? t.hint : t.people(Object.values(doc.people).reduce((n, x) => n + x.count, 0))}</p>
+            : !(picked || line) && tips < TIPS ? t.hint : headCount(doc, t)}</p>
           <span data-save-state className="shrink-0 flex items-center gap-1.5">{unsaved && <i className={`w-2 h-2 rounded-full ${toast ? 'bg-white' : 'bg-orange-500'}`} />}{unsaved ? t.notSaved : filed ? t.allSaved : ''}</span>
           {wide && <ZoomBar t={t} bus={bus} api={view} light={!!toast} />}
           {full && <button data-full-off onClick={() => setFullScreen(false)} className={`${BTN} h-7 px-2.5 shrink-0`}><Icon d={I.x} className="w-3.5 h-3.5" />{t.fullOut}</button>}
