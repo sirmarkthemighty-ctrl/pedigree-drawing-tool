@@ -20,7 +20,7 @@ const MAX_MEMOS = 60, MEMO_TEXT = 300, STICKY = { yellow: ['#fef08a', '#ca8a04']
 
 const blankPerson = (id, sex) => ({
   id, sex, name: '', age: '', status: 'alive', aff: {}, gene: '', adopted: '', consultand: false,
-  count: 1, twin: '', zyg: '', notes: '', eth: '', place: '', reviewed: false, // * in the 2022 standard: documented evaluation, records reviewed
+  count: 1, many: false, twin: '', zyg: '', notes: '', eth: '', place: '', reviewed: false, // * in the 2022 standard: documented evaluation, records reviewed
   car: {}, birth: '', childless: '', reason: '', smoke: '', drink: '', job: '', lived: '', carer: false, color: '', nudge: 0,
   thA: '', thB: '', // thalassaemia types, see family.js
   health: '', neg: [], // health: ''|'well' (asked, nothing known)|'unknown'; neg: conditions asked about and not present, by code or in words
@@ -335,6 +335,7 @@ function parseDoc(text) {
     // older files used * for a study participant: keep that in words, never as reviewed records
     if (s.study) p.notes = [p.notes, 'Study participant'].filter(Boolean).join('; ');
     p.count = Math.min(99, Math.max(1, parseInt(s.count, 10) || 1));
+    if (s.many) { p.many = true; p.count = 2; } // number unknown (n): counted as two, the least it can be
     if (s.twin) p.twin = note(s.twin);
     d.conditions.forEach((c) => { if (s.aff && s.aff[c.id] != null) p.aff[c.id] = str(s.aff[c.id]); else if (s.car && s.car[c.id]) p.car[c.id] = 1; });
     // files from before carriers were recorded per condition
@@ -828,7 +829,7 @@ function layout(d, labels, grab) {
   const pos = {};
   rows.forEach((r, g) => {
     let n = 1;
-    r.forEach((p) => { const c = d.people[p].count; pos[p] = { x: x[p], y: y[g], gen: g, num: c > 1 ? `${n}-${n + c - 1}` : String(n) }; n += c; });
+    r.forEach((p) => { const c = d.people[p].count; pos[p] = { x: x[p], y: y[g], gen: g, num: c > 1 && !d.people[p].many ? `${n}-${n + c - 1}` : String(n) }; n += d.people[p].many ? 1 : c; });
   });
 
   // what each couple's lines need beyond the positions of the people

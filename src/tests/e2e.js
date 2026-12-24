@@ -251,6 +251,13 @@ window.__pedigreeTests = async () => {
     const o = parseDoc(JSON.stringify(g));
     ok('older carrier record becomes a carrier of the only condition', o.people.p1.car[id] === 1 && o.people.p1.gene === '');
     ok('carrier is written under the symbol', labelLines(o, o.people.p1, TEXT.en, true).join() === 'carrier: Thal');
+    ok('up to 8 conditions have their own carrier pattern', new Set(Array.from({ length: 8 }, (_, i) => carLines(i, 20))).size === 8);
+    o.conditions.push({ id: 'c99', name: 'A condition with a very long typed name', code: '' }); o.people.p1.car.c99 = 1;
+    { const m = marks(o, TEXT.en).map((x) => x[1]); ok('the legend names each carrier pattern', m[0] === 'carrier: Thal' && m[1].startsWith('carrier: A condition') && m[1].length <= 33 && m.length === 2, m.join('|')); }
+    ok('P only for an affected patient', !isProband(blankPerson('p1', 'F')) && !isProband(o.people.p1) && isProband({ ...o.people.p1, aff: { c99: '' } }) && !isProband({ ...o.people.p1, aff: { c99: '' }, consultand: true }));
+    const n = newDoc('F'), sib = addSibling(n, 'p1', 'U'), last = addSibling(n, sib, 'M'); Object.assign(n.people[sib], { many: true, count: 2 });
+    const back = parseDoc(JSON.stringify(n)), nl = lay(back);
+    ok('unknown number: saved, one number on the drawing, at least two people in the total', back.people[sib].many && placeName(nl, sib) === 'II-2' && placeName(nl, last) === 'II-3' && headCount(back, TEXT.en) === '6+ people', [placeName(nl, sib), placeName(nl, last), headCount(back, TEXT.en)].join());
     ok('up to 8 conditions have their own part', [1, 2, 3, 4, 5, 6, 7, 8].every((n) => new Set(Array.from({ length: n }, (_, i) => sector(i, n, 20))).size === n));
     ok('typed names are recognised in both languages', codeFor('CA breast') === 'breast' && codeFor('มะเร็งรังไข่') === 'ovary' && codeFor('gout') === '');
   }
