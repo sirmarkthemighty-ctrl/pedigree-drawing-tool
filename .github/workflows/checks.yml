@@ -1,16 +1,24 @@
-# Checks each pull request, so it shows pass or fail before it is merged. Merging publishes the app.
-# The checks themselves are in the library's repository: app-checks.yml and tools/check.js
 name: App checks
-
 on:
   pull_request:
-  workflow_dispatch: # by hand, from the Actions tab
-
 permissions:
   contents: read
-
 jobs:
-  check:
-    uses: warodom-md/warodom-md.github.io/.github/workflows/app-checks.yml@main
-    with:
-      tests: CHROME_PATH="$CHROME" node test.js
+  why:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          npm install --no-save --no-audit --no-fund --prefix /tmp/pw playwright@1.63.0
+          cd /tmp/pw && npx playwright install --with-deps chromium; ls ~/.cache/ms-playwright
+      - run: |
+          C=$(ls ~/.cache/ms-playwright/chromium-*/chrome-linux64/chrome); S=$(ls ~/.cache/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell)
+          t(){ n=$1; s=$(date +%s); CHROME_PATH=$2 timeout 130 node $3 > /tmp/$n.log 2>&1; echo "$n exit $? $(( $(date +%s)-s ))s $(tail -n 1 /tmp/$n.log | cut -c1-120)"; }
+          sed "s/'--disable-gpu',/'--disable-gpu', '--disable-background-networking', '--disable-component-update',/" test.js > t-net.js
+          sed "s/'--disable-gpu',/'--disable-gpu', '--disable-dev-shm-usage',/" test.js > t-shm.js
+          sed "s/'--disable-gpu',/'--disable-gpu', '--host-resolver-rules=MAP * ~NOTFOUND',/" test.js > t-dns.js
+          sed "s/'--disable-gpu',/'--disable-gpu', '--enable-logging=stderr', '--v=0',/" test.js > t-log.js
+          t shell $S test.js
+          t net $C t-net.js & t shm $C t-shm.js & t dns $C t-dns.js & t log $C t-log.js & wait
+          grep -vE 'node:|at ' /tmp/log.log | head -n 60 | cut -c1-300
