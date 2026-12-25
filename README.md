@@ -11,6 +11,7 @@ It is a drawing aid for healthcare professionals. Check the pedigree against the
 - The family-history criteria (FHS-7, Amsterdam II, AHA/ACC 2018 early heart disease) and their sources are in `src/model.js`.
 - Family templates, copying a symbol style, showing part of a family and the inheritance pattern check are in `src/tools.js`. The pattern check uses one-gene rules, with the papers they were checked against listed there, and is a teaching aid.
 - The made-up clinical families (thalassaemia, Huntington disease, Lynch syndrome, mitochondrial diabetes) and the practice questions, with their sources, are in `src/cases.js`. Practice shows a family without the disease name or carriers, and asks for the pattern or for a met criterion.
+- The version number, the update log and the month the sources were last checked are at the top of `src/app.jsx` (`LOG`, `CHECKED`). The Help tab, or the menu on a phone, shows them.
 - The donation QR picture is `src/donate-qr.jpg`; the build puts it into the page.
 - The chance for a couple’s next child (one gene, exact, also for related partners) and the family timeline are in `src/next.js`, with the assumptions and the source listed there. The chance is a teaching aid and does not replace genetic counselling. Their windows, sending to another app and the guided tour are in `src/next.jsx`.
 - On a phone inside another website (for example a whole-page embed in Google Sites) the toolbar stands at the top and the app fits the part of the frame that is on the screen (`watchFrame` in `src/app.jsx`).
